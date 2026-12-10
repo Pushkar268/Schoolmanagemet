@@ -46,8 +46,70 @@ export async function createSchool(
       data: { schoolId: school.id, userId: user.id, role: p.role },
     });
   }
-  await db.schoolModule.create({
-    data: { schoolId: school.id, moduleKey: 'admissions' },
+  await db.schoolModule.createMany({
+    data: [
+      { schoolId: school.id, moduleKey: 'admissions' },
+      { schoolId: school.id, moduleKey: 'students' },
+    ],
   });
   return { id: school.id, slug, users };
+}
+
+export interface SchoolStructure {
+  yearId: string;
+  classId: string;
+  otherClassId: string;
+  sectionA: string;
+  sectionB: string;
+  otherSection: string;
+}
+
+/**
+ * The current academic year 2026-27, "Class 1" with sections A (capacity 30,
+ * class teacher if given) and B (capacity 1), and "Class 2" with section A.
+ */
+export async function createStructure(
+  prisma: PrismaClient,
+  schoolId: string,
+  classTeacherUserId?: string,
+): Promise<SchoolStructure> {
+  const db = createScopedClient(prisma, { schoolId, platformAdmin: true });
+  const year = await db.academicYear.create({
+    data: {
+      schoolId,
+      name: '2026-27',
+      startDate: new Date('2026-04-01T00:00:00Z'),
+      endDate: new Date('2027-03-31T00:00:00Z'),
+      isCurrent: true,
+    },
+  });
+  const one = await db.schoolClass.create({
+    data: { schoolId, name: 'Class 1', sortOrder: 1 },
+  });
+  const two = await db.schoolClass.create({
+    data: { schoolId, name: 'Class 2', sortOrder: 2 },
+  });
+  const a = await db.section.create({
+    data: {
+      schoolId,
+      classId: one.id,
+      name: 'A',
+      capacity: 30,
+      classTeacherUserId: classTeacherUserId ?? null,
+    },
+  });
+  const b = await db.section.create({
+    data: { schoolId, classId: one.id, name: 'B', capacity: 1 },
+  });
+  const other = await db.section.create({
+    data: { schoolId, classId: two.id, name: 'A' },
+  });
+  return {
+    yearId: year.id,
+    classId: one.id,
+    otherClassId: two.id,
+    sectionA: a.id,
+    sectionB: b.id,
+    otherSection: other.id,
+  };
 }
