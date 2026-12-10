@@ -11,9 +11,10 @@ import { Reflector } from '@nestjs/core';
 import {
   isSchoolRole,
   permissionsForRoles,
+  type ModuleKey,
   type Permission,
 } from '@school/types';
-import { REQUIRED_PERMISSION } from '../common/decorators.js';
+import { REQUIRED_MODULE, REQUIRED_PERMISSION } from '../common/decorators.js';
 import type { AppRequest } from '../common/request-context.js';
 import { APP_CONFIG, type AppConfig } from '../config.js';
 import { PrismaService } from '../database/prisma.service.js';
@@ -71,11 +72,30 @@ export class SchoolAccessGuard implements CanActivate {
       );
     }
 
+    const module = this.reflector.getAllAndOverride<ModuleKey | undefined>(
+      REQUIRED_MODULE,
+      [context.getHandler(), context.getClass()],
+    );
+    if (module) {
+      const enabled = await db.schoolModule.findFirst({
+        where: { moduleKey: module, enabled: true },
+        select: { moduleKey: true },
+      });
+      if (!enabled) {
+        throw new ForbiddenException(
+          'This module is not switched on for your school',
+        );
+      }
+    }
+
+    const tenant = { schoolId: school.id, userId: user.id };
     request.schoolContext = {
       school: { id: school.id, slug: school.slug, name: school.name },
       roles,
       permissions,
+      userId: user.id,
       db,
+      transaction: (fn) => this.prisma.inTenantTransaction(tenant, fn),
     };
     return true;
   }

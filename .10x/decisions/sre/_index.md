@@ -1,3 +1,3 @@
 # SRE
 
-Active features: `foundation-skeleton`
+Active features: `foundation-skeleton`, `admissions-and-records`

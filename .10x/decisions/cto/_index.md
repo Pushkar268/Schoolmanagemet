@@ -4,4 +4,4 @@
 - Stack: TypeScript everywhere; NestJS, Next.js, Expo, PostgreSQL, Prisma, Better Auth. Hosting target AWS Mumbai (ap-south-1) for DPDP Act data residency.
 - Fees settle directly to each school's Razorpay account; the platform never holds school money.
 
-Active features: `foundation-skeleton`
+Active features: `foundation-skeleton`, `admissions-and-records`

@@ -2,12 +2,16 @@
 
 ## Current
 
-From: QA + Security -> next feature team (admissions)
+From: QA + Security -> reviewer, then fees team
 
-- Skeleton is ready for review. Follow `AGENTS.md` for every new module: `@SchoolRoute(permission)`, `ctx.db` only, RLS policy per table, cross-school test per route, audit entries for admissions changes.
-- Permissions for admissions already exist: `admissions.read`, `admissions.manage` (front office, school admin), `admissions.approve` (principal, school admin).
-- Open security items: `.10x/decisions/security/foundation-skeleton.md`.
+- Admissions and student records are ready for review. Fees (phase 2) can build on `students` and `enrolments` (ADR-004); invoices per enrolment.
+- Use `ctx.transaction()` for multi-table writes and set `schoolId` yourself inside it.
+- Open items: `decisions/security/admissions-and-records.md` (A1-A3), tech debt in `decisions/sde/admissions-and-records.md`.
+- Every new `/api/school/*` route must be added to the cross-school table in `apps/api/test/tenant-isolation.e2e-spec.ts` (a test enforces it).
 
 ## History
 
+- EM + Senior Engineer -> SDE (admissions-and-records): plan and ADR-004, ADR-005.
+
+- QA + Security -> admissions team: skeleton ready; permissions `admissions.*` and `students.*` already exist.
 - SDE (API) -> SDE (web, mobile): API complete; web uses the `/api` rewrite; mobile uses SecureStore.

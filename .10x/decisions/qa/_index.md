@@ -1,3 +1,3 @@
 # QA
 
-Active features: `foundation-skeleton` (passed)
+Active features: `foundation-skeleton`, `admissions-and-records`

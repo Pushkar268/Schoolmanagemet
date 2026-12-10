@@ -71,11 +71,8 @@ export default function DashboardPage() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {areas.map((area) => {
             const ready = area.phase <= BUILT_PHASE;
-            return (
-              <li
-                key={area.key}
-                className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-5 shadow-sm"
-              >
+            const body = (
+              <>
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-medium">{area.label}</h2>
                   <span
@@ -85,6 +82,22 @@ export default function DashboardPage() {
                   </span>
                 </div>
                 <p className="text-sm text-muted">{area.description}</p>
+              </>
+            );
+            const box =
+              'flex h-full flex-col gap-2 rounded-2xl border border-line bg-surface p-5 shadow-sm';
+            return (
+              <li key={area.key}>
+                {ready && area.href ? (
+                  <Link
+                    href={area.href}
+                    className={`${box} transition-colors hover:border-brand`}
+                  >
+                    {body}
+                  </Link>
+                ) : (
+                  <div className={box}>{body}</div>
+                )}
               </li>
             );
           })}

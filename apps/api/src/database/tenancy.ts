@@ -18,6 +18,17 @@ export const TENANT_MODELS: ReadonlySet<string> = new Set([
   'Membership',
   'SchoolModule',
   'AuditLog',
+  'AcademicYear',
+  'SchoolClass',
+  'Section',
+  'Enquiry',
+  'Application',
+  'Student',
+  'Guardian',
+  'StudentGuardian',
+  'Enrolment',
+  'Document',
+  'SchoolCounter',
 ]);
 
 export interface TenantContext {
@@ -127,6 +138,30 @@ function tenantSettingsQuery(
     set_config('app.school_id', ${ctx.schoolId ?? ''}, true),
     set_config('app.user_id', ${ctx.userId ?? ''}, true),
     set_config('app.platform_admin', ${ctx.platformAdmin ? 'on' : ''}, true)`;
+}
+
+/** A client inside an interactive transaction. */
+export type TenantTransaction = Parameters<
+  Parameters<PrismaClient['$transaction']>[0]
+>[0];
+
+/**
+ * Runs fn in one interactive transaction with the tenant settings set first,
+ * so Row-Level Security applies to every statement inside it. The school
+ * filter is NOT added automatically here: writes must set schoolId
+ * themselves (RLS refuses any other school), and reads are limited to the
+ * school by RLS.
+ */
+export async function runTenantTransaction<T>(
+  base: PrismaClient,
+  ctx: TenantContext,
+  fn: (tx: TenantTransaction) => Promise<T>,
+): Promise<T> {
+  if (!ctx.schoolId) throw new Error('A tenant transaction needs a school');
+  return base.$transaction(async (tx) => {
+    await setTenantSettings(tx, ctx);
+    return fn(tx);
+  });
 }
 
 /** For use as the first statement of an interactive transaction. */

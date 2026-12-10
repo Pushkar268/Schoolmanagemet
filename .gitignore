@@ -9,3 +9,8 @@ coverage/
 .DS_Store
 *.log
 src/generated/
+packages/*/src/**/*.js
+packages/*/src/**/*.js.map
+packages/*/src/**/*.d.ts
+packages/*/src/**/*.d.ts.map
+apps/api/storage/
