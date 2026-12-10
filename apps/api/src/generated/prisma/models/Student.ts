@@ -259,6 +259,10 @@ export type StudentWhereInput = {
   guardians?: Prisma.StudentGuardianListRelationFilter
   enrolments?: Prisma.EnrolmentListRelationFilter
   documents?: Prisma.DocumentListRelationFilter
+  concessions?: Prisma.FeeConcessionListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
+  payments?: Prisma.PaymentListRelationFilter
+  orders?: Prisma.PaymentOrderListRelationFilter
 }
 
 export type StudentOrderByWithRelationInput = {
@@ -281,6 +285,10 @@ export type StudentOrderByWithRelationInput = {
   guardians?: Prisma.StudentGuardianOrderByRelationAggregateInput
   enrolments?: Prisma.EnrolmentOrderByRelationAggregateInput
   documents?: Prisma.DocumentOrderByRelationAggregateInput
+  concessions?: Prisma.FeeConcessionOrderByRelationAggregateInput
+  invoices?: Prisma.InvoiceOrderByRelationAggregateInput
+  payments?: Prisma.PaymentOrderByRelationAggregateInput
+  orders?: Prisma.PaymentOrderOrderByRelationAggregateInput
 }
 
 export type StudentWhereUniqueInput = Prisma.AtLeast<{
@@ -308,6 +316,10 @@ export type StudentWhereUniqueInput = Prisma.AtLeast<{
   guardians?: Prisma.StudentGuardianListRelationFilter
   enrolments?: Prisma.EnrolmentListRelationFilter
   documents?: Prisma.DocumentListRelationFilter
+  concessions?: Prisma.FeeConcessionListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
+  payments?: Prisma.PaymentListRelationFilter
+  orders?: Prisma.PaymentOrderListRelationFilter
 }, "id" | "schoolId_id" | "schoolId_admissionNumber">
 
 export type StudentOrderByWithAggregationInput = {
@@ -369,6 +381,10 @@ export type StudentCreateInput = {
   guardians?: Prisma.StudentGuardianCreateNestedManyWithoutStudentInput
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutStudentInput
   documents?: Prisma.DocumentCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateInput = {
@@ -390,6 +406,10 @@ export type StudentUncheckedCreateInput = {
   guardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutStudentInput
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutStudentInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUpdateInput = {
@@ -411,6 +431,10 @@ export type StudentUpdateInput = {
   guardians?: Prisma.StudentGuardianUpdateManyWithoutStudentNestedInput
   enrolments?: Prisma.EnrolmentUpdateManyWithoutStudentNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateInput = {
@@ -432,6 +456,10 @@ export type StudentUncheckedUpdateInput = {
   guardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutStudentNestedInput
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutStudentNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateManyInput = {
@@ -671,6 +699,62 @@ export type StudentUpdateOneWithoutDocumentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutDocumentsInput, Prisma.StudentUpdateWithoutDocumentsInput>, Prisma.StudentUncheckedUpdateWithoutDocumentsInput>
 }
 
+export type StudentCreateNestedOneWithoutConcessionsInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutConcessionsInput, Prisma.StudentUncheckedCreateWithoutConcessionsInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutConcessionsInput
+  connect?: Prisma.StudentWhereUniqueInput
+}
+
+export type StudentUpdateOneRequiredWithoutConcessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutConcessionsInput, Prisma.StudentUncheckedCreateWithoutConcessionsInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutConcessionsInput
+  upsert?: Prisma.StudentUpsertWithoutConcessionsInput
+  connect?: Prisma.StudentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutConcessionsInput, Prisma.StudentUpdateWithoutConcessionsInput>, Prisma.StudentUncheckedUpdateWithoutConcessionsInput>
+}
+
+export type StudentCreateNestedOneWithoutInvoicesInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutInvoicesInput, Prisma.StudentUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutInvoicesInput
+  connect?: Prisma.StudentWhereUniqueInput
+}
+
+export type StudentUpdateOneRequiredWithoutInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutInvoicesInput, Prisma.StudentUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutInvoicesInput
+  upsert?: Prisma.StudentUpsertWithoutInvoicesInput
+  connect?: Prisma.StudentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutInvoicesInput, Prisma.StudentUpdateWithoutInvoicesInput>, Prisma.StudentUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type StudentCreateNestedOneWithoutPaymentsInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutPaymentsInput, Prisma.StudentUncheckedCreateWithoutPaymentsInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutPaymentsInput
+  connect?: Prisma.StudentWhereUniqueInput
+}
+
+export type StudentUpdateOneRequiredWithoutPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutPaymentsInput, Prisma.StudentUncheckedCreateWithoutPaymentsInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutPaymentsInput
+  upsert?: Prisma.StudentUpsertWithoutPaymentsInput
+  connect?: Prisma.StudentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutPaymentsInput, Prisma.StudentUpdateWithoutPaymentsInput>, Prisma.StudentUncheckedUpdateWithoutPaymentsInput>
+}
+
+export type StudentCreateNestedOneWithoutOrdersInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutOrdersInput, Prisma.StudentUncheckedCreateWithoutOrdersInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutOrdersInput
+  connect?: Prisma.StudentWhereUniqueInput
+}
+
+export type StudentUpdateOneRequiredWithoutOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutOrdersInput, Prisma.StudentUncheckedCreateWithoutOrdersInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutOrdersInput
+  upsert?: Prisma.StudentUpsertWithoutOrdersInput
+  connect?: Prisma.StudentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutOrdersInput, Prisma.StudentUpdateWithoutOrdersInput>, Prisma.StudentUncheckedUpdateWithoutOrdersInput>
+}
+
 export type StudentCreateWithoutSchoolInput = {
   id?: string
   admissionNumber: string
@@ -689,6 +773,10 @@ export type StudentCreateWithoutSchoolInput = {
   guardians?: Prisma.StudentGuardianCreateNestedManyWithoutStudentInput
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutStudentInput
   documents?: Prisma.DocumentCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutSchoolInput = {
@@ -709,6 +797,10 @@ export type StudentUncheckedCreateWithoutSchoolInput = {
   guardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutStudentInput
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutStudentInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutSchoolInput = {
@@ -775,6 +867,10 @@ export type StudentCreateWithoutApplicationInput = {
   guardians?: Prisma.StudentGuardianCreateNestedManyWithoutStudentInput
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutStudentInput
   documents?: Prisma.DocumentCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutApplicationInput = {
@@ -795,6 +891,10 @@ export type StudentUncheckedCreateWithoutApplicationInput = {
   guardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutStudentInput
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutStudentInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutApplicationInput = {
@@ -831,6 +931,10 @@ export type StudentUpdateWithoutApplicationInput = {
   guardians?: Prisma.StudentGuardianUpdateManyWithoutStudentNestedInput
   enrolments?: Prisma.EnrolmentUpdateManyWithoutStudentNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutApplicationInput = {
@@ -851,6 +955,10 @@ export type StudentUncheckedUpdateWithoutApplicationInput = {
   guardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutStudentNestedInput
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutStudentNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutGuardiansInput = {
@@ -871,6 +979,10 @@ export type StudentCreateWithoutGuardiansInput = {
   application?: Prisma.ApplicationCreateNestedOneWithoutStudentInput
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutStudentInput
   documents?: Prisma.DocumentCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutGuardiansInput = {
@@ -891,6 +1003,10 @@ export type StudentUncheckedCreateWithoutGuardiansInput = {
   application?: Prisma.ApplicationUncheckedCreateNestedOneWithoutStudentInput
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutStudentInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutGuardiansInput = {
@@ -927,6 +1043,10 @@ export type StudentUpdateWithoutGuardiansInput = {
   application?: Prisma.ApplicationUpdateOneWithoutStudentNestedInput
   enrolments?: Prisma.EnrolmentUpdateManyWithoutStudentNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutGuardiansInput = {
@@ -947,6 +1067,10 @@ export type StudentUncheckedUpdateWithoutGuardiansInput = {
   application?: Prisma.ApplicationUncheckedUpdateOneWithoutStudentNestedInput
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutStudentNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutEnrolmentsInput = {
@@ -967,6 +1091,10 @@ export type StudentCreateWithoutEnrolmentsInput = {
   application?: Prisma.ApplicationCreateNestedOneWithoutStudentInput
   guardians?: Prisma.StudentGuardianCreateNestedManyWithoutStudentInput
   documents?: Prisma.DocumentCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutEnrolmentsInput = {
@@ -987,6 +1115,10 @@ export type StudentUncheckedCreateWithoutEnrolmentsInput = {
   application?: Prisma.ApplicationUncheckedCreateNestedOneWithoutStudentInput
   guardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutStudentInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutEnrolmentsInput = {
@@ -1023,6 +1155,10 @@ export type StudentUpdateWithoutEnrolmentsInput = {
   application?: Prisma.ApplicationUpdateOneWithoutStudentNestedInput
   guardians?: Prisma.StudentGuardianUpdateManyWithoutStudentNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutEnrolmentsInput = {
@@ -1043,6 +1179,10 @@ export type StudentUncheckedUpdateWithoutEnrolmentsInput = {
   application?: Prisma.ApplicationUncheckedUpdateOneWithoutStudentNestedInput
   guardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutStudentNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutDocumentsInput = {
@@ -1063,6 +1203,10 @@ export type StudentCreateWithoutDocumentsInput = {
   application?: Prisma.ApplicationCreateNestedOneWithoutStudentInput
   guardians?: Prisma.StudentGuardianCreateNestedManyWithoutStudentInput
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutDocumentsInput = {
@@ -1083,6 +1227,10 @@ export type StudentUncheckedCreateWithoutDocumentsInput = {
   application?: Prisma.ApplicationUncheckedCreateNestedOneWithoutStudentInput
   guardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutStudentInput
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutDocumentsInput = {
@@ -1119,6 +1267,10 @@ export type StudentUpdateWithoutDocumentsInput = {
   application?: Prisma.ApplicationUpdateOneWithoutStudentNestedInput
   guardians?: Prisma.StudentGuardianUpdateManyWithoutStudentNestedInput
   enrolments?: Prisma.EnrolmentUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutDocumentsInput = {
@@ -1139,6 +1291,458 @@ export type StudentUncheckedUpdateWithoutDocumentsInput = {
   application?: Prisma.ApplicationUncheckedUpdateOneWithoutStudentNestedInput
   guardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutStudentNestedInput
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentCreateWithoutConcessionsInput = {
+  id?: string
+  admissionNumber: string
+  firstName: string
+  lastName?: string | null
+  dateOfBirth: Date | string
+  gender: $Enums.Gender
+  bloodGroup?: string | null
+  address?: string | null
+  previousSchool?: string | null
+  status?: $Enums.StudentStatus
+  admittedOn: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutStudentsInput
+  application?: Prisma.ApplicationCreateNestedOneWithoutStudentInput
+  guardians?: Prisma.StudentGuardianCreateNestedManyWithoutStudentInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutStudentInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderCreateNestedManyWithoutStudentInput
+}
+
+export type StudentUncheckedCreateWithoutConcessionsInput = {
+  id?: string
+  schoolId: string
+  admissionNumber: string
+  firstName: string
+  lastName?: string | null
+  dateOfBirth: Date | string
+  gender: $Enums.Gender
+  bloodGroup?: string | null
+  address?: string | null
+  previousSchool?: string | null
+  status?: $Enums.StudentStatus
+  admittedOn: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  application?: Prisma.ApplicationUncheckedCreateNestedOneWithoutStudentInput
+  guardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutStudentInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type StudentCreateOrConnectWithoutConcessionsInput = {
+  where: Prisma.StudentWhereUniqueInput
+  create: Prisma.XOR<Prisma.StudentCreateWithoutConcessionsInput, Prisma.StudentUncheckedCreateWithoutConcessionsInput>
+}
+
+export type StudentUpsertWithoutConcessionsInput = {
+  update: Prisma.XOR<Prisma.StudentUpdateWithoutConcessionsInput, Prisma.StudentUncheckedUpdateWithoutConcessionsInput>
+  create: Prisma.XOR<Prisma.StudentCreateWithoutConcessionsInput, Prisma.StudentUncheckedCreateWithoutConcessionsInput>
+  where?: Prisma.StudentWhereInput
+}
+
+export type StudentUpdateToOneWithWhereWithoutConcessionsInput = {
+  where?: Prisma.StudentWhereInput
+  data: Prisma.XOR<Prisma.StudentUpdateWithoutConcessionsInput, Prisma.StudentUncheckedUpdateWithoutConcessionsInput>
+}
+
+export type StudentUpdateWithoutConcessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousSchool?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
+  admittedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutStudentsNestedInput
+  application?: Prisma.ApplicationUpdateOneWithoutStudentNestedInput
+  guardians?: Prisma.StudentGuardianUpdateManyWithoutStudentNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentUncheckedUpdateWithoutConcessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousSchool?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
+  admittedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  application?: Prisma.ApplicationUncheckedUpdateOneWithoutStudentNestedInput
+  guardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutStudentNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentCreateWithoutInvoicesInput = {
+  id?: string
+  admissionNumber: string
+  firstName: string
+  lastName?: string | null
+  dateOfBirth: Date | string
+  gender: $Enums.Gender
+  bloodGroup?: string | null
+  address?: string | null
+  previousSchool?: string | null
+  status?: $Enums.StudentStatus
+  admittedOn: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutStudentsInput
+  application?: Prisma.ApplicationCreateNestedOneWithoutStudentInput
+  guardians?: Prisma.StudentGuardianCreateNestedManyWithoutStudentInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutStudentInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderCreateNestedManyWithoutStudentInput
+}
+
+export type StudentUncheckedCreateWithoutInvoicesInput = {
+  id?: string
+  schoolId: string
+  admissionNumber: string
+  firstName: string
+  lastName?: string | null
+  dateOfBirth: Date | string
+  gender: $Enums.Gender
+  bloodGroup?: string | null
+  address?: string | null
+  previousSchool?: string | null
+  status?: $Enums.StudentStatus
+  admittedOn: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  application?: Prisma.ApplicationUncheckedCreateNestedOneWithoutStudentInput
+  guardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutStudentInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type StudentCreateOrConnectWithoutInvoicesInput = {
+  where: Prisma.StudentWhereUniqueInput
+  create: Prisma.XOR<Prisma.StudentCreateWithoutInvoicesInput, Prisma.StudentUncheckedCreateWithoutInvoicesInput>
+}
+
+export type StudentUpsertWithoutInvoicesInput = {
+  update: Prisma.XOR<Prisma.StudentUpdateWithoutInvoicesInput, Prisma.StudentUncheckedUpdateWithoutInvoicesInput>
+  create: Prisma.XOR<Prisma.StudentCreateWithoutInvoicesInput, Prisma.StudentUncheckedCreateWithoutInvoicesInput>
+  where?: Prisma.StudentWhereInput
+}
+
+export type StudentUpdateToOneWithWhereWithoutInvoicesInput = {
+  where?: Prisma.StudentWhereInput
+  data: Prisma.XOR<Prisma.StudentUpdateWithoutInvoicesInput, Prisma.StudentUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type StudentUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousSchool?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
+  admittedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutStudentsNestedInput
+  application?: Prisma.ApplicationUpdateOneWithoutStudentNestedInput
+  guardians?: Prisma.StudentGuardianUpdateManyWithoutStudentNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentUncheckedUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousSchool?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
+  admittedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  application?: Prisma.ApplicationUncheckedUpdateOneWithoutStudentNestedInput
+  guardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutStudentNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentCreateWithoutPaymentsInput = {
+  id?: string
+  admissionNumber: string
+  firstName: string
+  lastName?: string | null
+  dateOfBirth: Date | string
+  gender: $Enums.Gender
+  bloodGroup?: string | null
+  address?: string | null
+  previousSchool?: string | null
+  status?: $Enums.StudentStatus
+  admittedOn: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutStudentsInput
+  application?: Prisma.ApplicationCreateNestedOneWithoutStudentInput
+  guardians?: Prisma.StudentGuardianCreateNestedManyWithoutStudentInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutStudentInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderCreateNestedManyWithoutStudentInput
+}
+
+export type StudentUncheckedCreateWithoutPaymentsInput = {
+  id?: string
+  schoolId: string
+  admissionNumber: string
+  firstName: string
+  lastName?: string | null
+  dateOfBirth: Date | string
+  gender: $Enums.Gender
+  bloodGroup?: string | null
+  address?: string | null
+  previousSchool?: string | null
+  status?: $Enums.StudentStatus
+  admittedOn: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  application?: Prisma.ApplicationUncheckedCreateNestedOneWithoutStudentInput
+  guardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutStudentInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  orders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type StudentCreateOrConnectWithoutPaymentsInput = {
+  where: Prisma.StudentWhereUniqueInput
+  create: Prisma.XOR<Prisma.StudentCreateWithoutPaymentsInput, Prisma.StudentUncheckedCreateWithoutPaymentsInput>
+}
+
+export type StudentUpsertWithoutPaymentsInput = {
+  update: Prisma.XOR<Prisma.StudentUpdateWithoutPaymentsInput, Prisma.StudentUncheckedUpdateWithoutPaymentsInput>
+  create: Prisma.XOR<Prisma.StudentCreateWithoutPaymentsInput, Prisma.StudentUncheckedCreateWithoutPaymentsInput>
+  where?: Prisma.StudentWhereInput
+}
+
+export type StudentUpdateToOneWithWhereWithoutPaymentsInput = {
+  where?: Prisma.StudentWhereInput
+  data: Prisma.XOR<Prisma.StudentUpdateWithoutPaymentsInput, Prisma.StudentUncheckedUpdateWithoutPaymentsInput>
+}
+
+export type StudentUpdateWithoutPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousSchool?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
+  admittedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutStudentsNestedInput
+  application?: Prisma.ApplicationUpdateOneWithoutStudentNestedInput
+  guardians?: Prisma.StudentGuardianUpdateManyWithoutStudentNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentUncheckedUpdateWithoutPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousSchool?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
+  admittedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  application?: Prisma.ApplicationUncheckedUpdateOneWithoutStudentNestedInput
+  guardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutStudentNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentCreateWithoutOrdersInput = {
+  id?: string
+  admissionNumber: string
+  firstName: string
+  lastName?: string | null
+  dateOfBirth: Date | string
+  gender: $Enums.Gender
+  bloodGroup?: string | null
+  address?: string | null
+  previousSchool?: string | null
+  status?: $Enums.StudentStatus
+  admittedOn: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutStudentsInput
+  application?: Prisma.ApplicationCreateNestedOneWithoutStudentInput
+  guardians?: Prisma.StudentGuardianCreateNestedManyWithoutStudentInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutStudentInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutStudentInput
+}
+
+export type StudentUncheckedCreateWithoutOrdersInput = {
+  id?: string
+  schoolId: string
+  admissionNumber: string
+  firstName: string
+  lastName?: string | null
+  dateOfBirth: Date | string
+  gender: $Enums.Gender
+  bloodGroup?: string | null
+  address?: string | null
+  previousSchool?: string | null
+  status?: $Enums.StudentStatus
+  admittedOn: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  application?: Prisma.ApplicationUncheckedCreateNestedOneWithoutStudentInput
+  guardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutStudentInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutStudentInput
+  concessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type StudentCreateOrConnectWithoutOrdersInput = {
+  where: Prisma.StudentWhereUniqueInput
+  create: Prisma.XOR<Prisma.StudentCreateWithoutOrdersInput, Prisma.StudentUncheckedCreateWithoutOrdersInput>
+}
+
+export type StudentUpsertWithoutOrdersInput = {
+  update: Prisma.XOR<Prisma.StudentUpdateWithoutOrdersInput, Prisma.StudentUncheckedUpdateWithoutOrdersInput>
+  create: Prisma.XOR<Prisma.StudentCreateWithoutOrdersInput, Prisma.StudentUncheckedCreateWithoutOrdersInput>
+  where?: Prisma.StudentWhereInput
+}
+
+export type StudentUpdateToOneWithWhereWithoutOrdersInput = {
+  where?: Prisma.StudentWhereInput
+  data: Prisma.XOR<Prisma.StudentUpdateWithoutOrdersInput, Prisma.StudentUncheckedUpdateWithoutOrdersInput>
+}
+
+export type StudentUpdateWithoutOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousSchool?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
+  admittedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutStudentsNestedInput
+  application?: Prisma.ApplicationUpdateOneWithoutStudentNestedInput
+  guardians?: Prisma.StudentGuardianUpdateManyWithoutStudentNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentUncheckedUpdateWithoutOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousSchool?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
+  admittedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  application?: Prisma.ApplicationUncheckedUpdateOneWithoutStudentNestedInput
+  guardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutStudentNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateManySchoolInput = {
@@ -1175,6 +1779,10 @@ export type StudentUpdateWithoutSchoolInput = {
   guardians?: Prisma.StudentGuardianUpdateManyWithoutStudentNestedInput
   enrolments?: Prisma.EnrolmentUpdateManyWithoutStudentNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutSchoolInput = {
@@ -1195,6 +1803,10 @@ export type StudentUncheckedUpdateWithoutSchoolInput = {
   guardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutStudentNestedInput
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutStudentNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutStudentNestedInput
+  concessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutStudentNestedInput
+  orders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateManyWithoutSchoolInput = {
@@ -1222,12 +1834,20 @@ export type StudentCountOutputType = {
   guardians: number
   enrolments: number
   documents: number
+  concessions: number
+  invoices: number
+  payments: number
+  orders: number
 }
 
 export type StudentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   guardians?: boolean | StudentCountOutputTypeCountGuardiansArgs
   enrolments?: boolean | StudentCountOutputTypeCountEnrolmentsArgs
   documents?: boolean | StudentCountOutputTypeCountDocumentsArgs
+  concessions?: boolean | StudentCountOutputTypeCountConcessionsArgs
+  invoices?: boolean | StudentCountOutputTypeCountInvoicesArgs
+  payments?: boolean | StudentCountOutputTypeCountPaymentsArgs
+  orders?: boolean | StudentCountOutputTypeCountOrdersArgs
 }
 
 /**
@@ -1261,6 +1881,34 @@ export type StudentCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.DocumentWhereInput
 }
 
+/**
+ * StudentCountOutputType without action
+ */
+export type StudentCountOutputTypeCountConcessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeConcessionWhereInput
+}
+
+/**
+ * StudentCountOutputType without action
+ */
+export type StudentCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
+}
+
+/**
+ * StudentCountOutputType without action
+ */
+export type StudentCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentWhereInput
+}
+
+/**
+ * StudentCountOutputType without action
+ */
+export type StudentCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentOrderWhereInput
+}
+
 
 export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1282,6 +1930,10 @@ export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   guardians?: boolean | Prisma.Student$guardiansArgs<ExtArgs>
   enrolments?: boolean | Prisma.Student$enrolmentsArgs<ExtArgs>
   documents?: boolean | Prisma.Student$documentsArgs<ExtArgs>
+  concessions?: boolean | Prisma.Student$concessionsArgs<ExtArgs>
+  invoices?: boolean | Prisma.Student$invoicesArgs<ExtArgs>
+  payments?: boolean | Prisma.Student$paymentsArgs<ExtArgs>
+  orders?: boolean | Prisma.Student$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["student"]>
 
@@ -1345,6 +1997,10 @@ export type StudentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   guardians?: boolean | Prisma.Student$guardiansArgs<ExtArgs>
   enrolments?: boolean | Prisma.Student$enrolmentsArgs<ExtArgs>
   documents?: boolean | Prisma.Student$documentsArgs<ExtArgs>
+  concessions?: boolean | Prisma.Student$concessionsArgs<ExtArgs>
+  invoices?: boolean | Prisma.Student$invoicesArgs<ExtArgs>
+  payments?: boolean | Prisma.Student$paymentsArgs<ExtArgs>
+  orders?: boolean | Prisma.Student$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StudentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1362,6 +2018,10 @@ export type $StudentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     guardians: Prisma.$StudentGuardianPayload<ExtArgs>[]
     enrolments: Prisma.$EnrolmentPayload<ExtArgs>[]
     documents: Prisma.$DocumentPayload<ExtArgs>[]
+    concessions: Prisma.$FeeConcessionPayload<ExtArgs>[]
+    invoices: Prisma.$InvoicePayload<ExtArgs>[]
+    payments: Prisma.$PaymentPayload<ExtArgs>[]
+    orders: Prisma.$PaymentOrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1777,6 +2437,10 @@ export interface Prisma__StudentClient<T, Null = never, ExtArgs extends runtime.
   guardians<T extends Prisma.Student$guardiansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$guardiansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentGuardianPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   enrolments<T extends Prisma.Student$enrolmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$enrolmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrolmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documents<T extends Prisma.Student$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  concessions<T extends Prisma.Student$concessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$concessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeConcessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoices<T extends Prisma.Student$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payments<T extends Prisma.Student$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  orders<T extends Prisma.Student$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2309,6 +2973,102 @@ export type Student$documentsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.DocumentScalarFieldEnum | Prisma.DocumentScalarFieldEnum[]
+}
+
+/**
+ * Student.concessions
+ */
+export type Student$concessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeConcession
+   */
+  select?: Prisma.FeeConcessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeConcession
+   */
+  omit?: Prisma.FeeConcessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeConcessionInclude<ExtArgs> | null
+  where?: Prisma.FeeConcessionWhereInput
+  orderBy?: Prisma.FeeConcessionOrderByWithRelationInput | Prisma.FeeConcessionOrderByWithRelationInput[]
+  cursor?: Prisma.FeeConcessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeConcessionScalarFieldEnum | Prisma.FeeConcessionScalarFieldEnum[]
+}
+
+/**
+ * Student.invoices
+ */
+export type Student$invoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
+}
+
+/**
+ * Student.payments
+ */
+export type Student$paymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Payment
+   */
+  select?: Prisma.PaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Payment
+   */
+  omit?: Prisma.PaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentInclude<ExtArgs> | null
+  where?: Prisma.PaymentWhereInput
+  orderBy?: Prisma.PaymentOrderByWithRelationInput | Prisma.PaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * Student.orders
+ */
+export type Student$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentOrder
+   */
+  select?: Prisma.PaymentOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentOrder
+   */
+  omit?: Prisma.PaymentOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentOrderInclude<ExtArgs> | null
+  where?: Prisma.PaymentOrderWhereInput
+  orderBy?: Prisma.PaymentOrderOrderByWithRelationInput | Prisma.PaymentOrderOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentOrderScalarFieldEnum | Prisma.PaymentOrderScalarFieldEnum[]
 }
 
 /**

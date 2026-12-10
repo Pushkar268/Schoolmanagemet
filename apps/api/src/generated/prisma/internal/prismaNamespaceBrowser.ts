@@ -69,7 +69,21 @@ export const ModelName = {
   StudentGuardian: 'StudentGuardian',
   Enrolment: 'Enrolment',
   Document: 'Document',
-  SchoolCounter: 'SchoolCounter'
+  SchoolCounter: 'SchoolCounter',
+  FeeHead: 'FeeHead',
+  FeeStructure: 'FeeStructure',
+  FeeInstalment: 'FeeInstalment',
+  FeeStructureItem: 'FeeStructureItem',
+  FeeConcession: 'FeeConcession',
+  Invoice: 'Invoice',
+  InvoiceLine: 'InvoiceLine',
+  Payment: 'Payment',
+  PaymentAllocation: 'PaymentAllocation',
+  PaymentReversal: 'PaymentReversal',
+  PaymentOrder: 'PaymentOrder',
+  PaymentOrderInvoice: 'PaymentOrderInvoice',
+  GatewayEvent: 'GatewayEvent',
+  PaymentGatewaySetting: 'PaymentGatewaySetting'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -370,6 +384,218 @@ export const SchoolCounterScalarFieldEnum = {
 } as const
 
 export type SchoolCounterScalarFieldEnum = (typeof SchoolCounterScalarFieldEnum)[keyof typeof SchoolCounterScalarFieldEnum]
+
+
+export const FeeHeadScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  name: 'name',
+  description: 'description',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type FeeHeadScalarFieldEnum = (typeof FeeHeadScalarFieldEnum)[keyof typeof FeeHeadScalarFieldEnum]
+
+
+export const FeeStructureScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  academicYearId: 'academicYearId',
+  classId: 'classId',
+  name: 'name',
+  lateFinePaise: 'lateFinePaise',
+  lateFineGraceDays: 'lateFineGraceDays',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FeeStructureScalarFieldEnum = (typeof FeeStructureScalarFieldEnum)[keyof typeof FeeStructureScalarFieldEnum]
+
+
+export const FeeInstalmentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  structureId: 'structureId',
+  name: 'name',
+  dueDate: 'dueDate',
+  createdAt: 'createdAt'
+} as const
+
+export type FeeInstalmentScalarFieldEnum = (typeof FeeInstalmentScalarFieldEnum)[keyof typeof FeeInstalmentScalarFieldEnum]
+
+
+export const FeeStructureItemScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  structureId: 'structureId',
+  instalmentId: 'instalmentId',
+  feeHeadId: 'feeHeadId',
+  amountPaise: 'amountPaise',
+  newAdmissionsOnly: 'newAdmissionsOnly',
+  createdAt: 'createdAt'
+} as const
+
+export type FeeStructureItemScalarFieldEnum = (typeof FeeStructureItemScalarFieldEnum)[keyof typeof FeeStructureItemScalarFieldEnum]
+
+
+export const FeeConcessionScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  academicYearId: 'academicYearId',
+  feeHeadId: 'feeHeadId',
+  category: 'category',
+  kind: 'kind',
+  value: 'value',
+  reason: 'reason',
+  status: 'status',
+  requestedById: 'requestedById',
+  decidedById: 'decidedById',
+  decidedAt: 'decidedAt',
+  decisionRemarks: 'decisionRemarks',
+  createdAt: 'createdAt'
+} as const
+
+export type FeeConcessionScalarFieldEnum = (typeof FeeConcessionScalarFieldEnum)[keyof typeof FeeConcessionScalarFieldEnum]
+
+
+export const InvoiceScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  invoiceNumber: 'invoiceNumber',
+  studentId: 'studentId',
+  academicYearId: 'academicYearId',
+  instalmentId: 'instalmentId',
+  dueDate: 'dueDate',
+  status: 'status',
+  totalPaise: 'totalPaise',
+  concessionPaise: 'concessionPaise',
+  finePaise: 'finePaise',
+  paidPaise: 'paidPaise',
+  cancelReason: 'cancelReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+export const InvoiceLineScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  invoiceId: 'invoiceId',
+  feeHeadId: 'feeHeadId',
+  kind: 'kind',
+  description: 'description',
+  amountPaise: 'amountPaise',
+  concessionPaise: 'concessionPaise',
+  sortOrder: 'sortOrder'
+} as const
+
+export type InvoiceLineScalarFieldEnum = (typeof InvoiceLineScalarFieldEnum)[keyof typeof InvoiceLineScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  receiptNumber: 'receiptNumber',
+  studentId: 'studentId',
+  amountPaise: 'amountPaise',
+  reversedPaise: 'reversedPaise',
+  method: 'method',
+  reference: 'reference',
+  bankName: 'bankName',
+  instrumentDate: 'instrumentDate',
+  receivedOn: 'receivedOn',
+  remarks: 'remarks',
+  gatewayPaymentId: 'gatewayPaymentId',
+  collectedById: 'collectedById',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
+
+
+export const PaymentAllocationScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  paymentId: 'paymentId',
+  invoiceId: 'invoiceId',
+  amountPaise: 'amountPaise',
+  reversedPaise: 'reversedPaise',
+  sortOrder: 'sortOrder'
+} as const
+
+export type PaymentAllocationScalarFieldEnum = (typeof PaymentAllocationScalarFieldEnum)[keyof typeof PaymentAllocationScalarFieldEnum]
+
+
+export const PaymentReversalScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  paymentId: 'paymentId',
+  kind: 'kind',
+  amountPaise: 'amountPaise',
+  reason: 'reason',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentReversalScalarFieldEnum = (typeof PaymentReversalScalarFieldEnum)[keyof typeof PaymentReversalScalarFieldEnum]
+
+
+export const PaymentOrderScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  provider: 'provider',
+  gatewayOrderId: 'gatewayOrderId',
+  amountPaise: 'amountPaise',
+  status: 'status',
+  paymentId: 'paymentId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentOrderScalarFieldEnum = (typeof PaymentOrderScalarFieldEnum)[keyof typeof PaymentOrderScalarFieldEnum]
+
+
+export const PaymentOrderInvoiceScalarFieldEnum = {
+  schoolId: 'schoolId',
+  orderId: 'orderId',
+  invoiceId: 'invoiceId',
+  amountPaise: 'amountPaise',
+  sortOrder: 'sortOrder'
+} as const
+
+export type PaymentOrderInvoiceScalarFieldEnum = (typeof PaymentOrderInvoiceScalarFieldEnum)[keyof typeof PaymentOrderInvoiceScalarFieldEnum]
+
+
+export const GatewayEventScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  provider: 'provider',
+  eventId: 'eventId',
+  eventType: 'eventType',
+  receivedAt: 'receivedAt'
+} as const
+
+export type GatewayEventScalarFieldEnum = (typeof GatewayEventScalarFieldEnum)[keyof typeof GatewayEventScalarFieldEnum]
+
+
+export const PaymentGatewaySettingScalarFieldEnum = {
+  schoolId: 'schoolId',
+  provider: 'provider',
+  enabled: 'enabled',
+  keyId: 'keyId',
+  keySecretEncrypted: 'keySecretEncrypted',
+  webhookSecretEncrypted: 'webhookSecretEncrypted',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentGatewaySettingScalarFieldEnum = (typeof PaymentGatewaySettingScalarFieldEnum)[keyof typeof PaymentGatewaySettingScalarFieldEnum]
 
 
 export const SortOrder = {

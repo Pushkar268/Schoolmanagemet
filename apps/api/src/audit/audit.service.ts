@@ -39,24 +39,27 @@ export class AuditService {
     });
   }
 
-  /** The same, inside ctx.transaction(), so the entry commits with the change. */
+  /**
+   * The same, inside ctx.transaction(), so the entry commits with the change.
+   * Without a request (a payment gateway's webhook) there is no actor.
+   */
   async recordInTransaction(
     tx: TenantTransaction,
-    request: AppRequest,
+    request: AppRequest | null,
     entry: AuditEntry,
     schoolId: string,
   ): Promise<void> {
     await tx.auditLog.create({
       data: {
         schoolId,
-        actorUserId: request.auth?.user.id ?? null,
+        actorUserId: request?.auth?.user.id ?? null,
         action: entry.action,
         entityType: entry.entityType,
         entityId: entry.entityId ?? null,
         before: entry.before,
         after: entry.after,
-        ipAddress: request.ip ?? null,
-        userAgent: request.headers['user-agent'] ?? null,
+        ipAddress: request?.ip ?? null,
+        userAgent: request?.headers['user-agent'] ?? null,
       },
     });
   }

@@ -2,7 +2,7 @@
 
 A multi-school management SaaS for schools in India: admissions, fees, attendance, academics and communication, on web for staff and on mobile for parents, students and teachers.
 
-Built so far: the **foundation** (monorepo, multi-school data separation, sign-in, roles and permissions, automated checks) and **phase 1, admissions and student records** (school setup, enquiries, applications with principal approval, admission numbers, student profiles, guardians and documents). The design is in the [architecture plan](https://claude.ai/artifact/MFecYo8e4D95h8Lx8BzqNf) and in [`.10x/`](.10x/) (spec, ADRs and role decisions).
+Built so far: the **foundation** (monorepo, multi-school data separation, sign-in, roles and permissions, automated checks) and **phase 1, admissions and student records** (school setup, enquiries, applications with principal approval, admission numbers, student profiles, guardians and documents) and **phase 2, fees and payments** (fee structures, concessions, invoices, counter and online payments, receipts, dues and reports). The design is in the [architecture plan](https://claude.ai/artifact/MFecYo8e4D95h8Lx8BzqNf) and in [`.10x/`](.10x/) (spec, ADRs and role decisions).
 
 ## What is inside
 
@@ -114,6 +114,23 @@ GitHub Actions runs all of these on every pull request (`.github/workflows/ci.ym
 | Teacher                                  | Sees this year's students in sections where they are class teacher                                                             | `/students`        |
 
 Admission gives the next number for the academic year (`2026-0001`), creates the student, links guardians by mobile number (so siblings share them), places the child in the section and moves the application's documents across, all in one transaction. Uploaded files go to `STORAGE_DIR` (local disk) in development; production needs the S3 driver (ADR-005). The seed adds the 2026-27 year, Classes 1 to 5 with sections A and B, and two enquiries.
+
+## Fees and payments
+
+| Who                    | Does what                                                                                                    | Where on the web      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------- |
+| Back office (accounts) | Fee heads, structures per class and year with instalments, raises invoices, late fines, requests concessions | `/fees/setup`         |
+| Principal              | Approves or refuses concessions (never one they requested), reads reports                                    | `/fees/concessions`   |
+| Front office, accounts | Collects cash, cheque, UPI, card, bank transfer or DD and prints the receipt; records refunds and bounces    | `/fees/students/<id>` |
+| Accounts, principal    | Dues by class, day book of collections, CSV export                                                           | `/fees/reports`       |
+| School admin           | Connects the school's own Razorpay account                                                                   | `/fees/settings`      |
+| Parent                 | Sees their children's invoices and receipts and pays online                                                  | `/fees`               |
+
+Money is stored in integer paise and never deleted: corrections are refunds or cheque bounces that reopen invoices. Invoice numbers run per academic year (`INV/2026-27/00001`) and receipt numbers per financial year (`RCT/2026-27/000001`). The design is in ADR-006.
+
+**Online payments.** Each school uses its own Razorpay account: the admin enters the key id, key secret and webhook secret in Fees > Settings (secrets are encrypted with `PAYMENT_SECRETS_KEY` and never shown again), and sets the Razorpay webhook to `https://<api-host>/api/webhooks/razorpay/<school-slug>` for `payment.captured`, `order.paid` and `payment.failed`. Use Razorpay test keys first. Outside production a school can pick the built-in test gateway instead, which needs no keys; the seeded demo school uses it.
+
+**Demo.** After `pnpm db:seed`, sign in as `accounts@demo.school`, open Fees > Setup and raise invoices for the "Class 1, 2026-27" structure; collect a payment for Arjun Nair as `frontoffice@demo.school`; then sign in as the parent (`9800000001`) and pay a term with the test gateway.
 
 ## Adding a module
 

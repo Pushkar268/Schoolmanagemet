@@ -6,7 +6,7 @@
  */
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { MODULES, type SchoolRole } from '@school/types';
+import { BUILT_PHASE, MODULES, type SchoolRole } from '@school/types';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { createScopedClient } from '../src/database/tenancy.js';
 import {
@@ -63,7 +63,7 @@ async function main() {
       platformAdmin: true,
     });
 
-    for (const m of MODULES.filter((m) => m.phase <= 1)) {
+    for (const m of MODULES.filter((m) => m.phase <= BUILT_PHASE)) {
       await db.schoolModule.upsert({
         where: {
           schoolId_moduleKey: { schoolId: school.id, moduleKey: m.key },
@@ -102,6 +102,7 @@ async function main() {
     }
 
     await seedAdmissionsSetup(db, school.id, people);
+    await seedFees(db, school.id, people);
 
     console.log(`Seeded school "${school.name}" (slug: ${school.slug}).`);
     console.log(`Staff and platform admin password: ${DEV_PASSWORD}`);
@@ -188,6 +189,143 @@ async function seedAdmissionsSetup(
     });
   }
   console.log(`Seeded academic year ${year.name}, Classes 1-5 and enquiries.`);
+}
+
+/**
+ * Fees for Class 1 (ADR-006): heads, a structure with two terms, Arjun Nair
+ * in Class 1 A with Priya Nair as his mother, and the test gateway switched
+ * on, so "Raise invoices" and online payment can be tried at once.
+ */
+async function seedFees(
+  db: ReturnType<typeof createScopedClient>,
+  schoolId: string,
+  people: { role: SchoolRole; user: { id: string } }[],
+) {
+  const adminId = people.find((p) => p.role === 'school_admin')!.user.id;
+  const year = await db.academicYear.findFirstOrThrow({
+    where: { name: '2026-27' },
+  });
+  const classOne = await db.schoolClass.findFirstOrThrow({
+    where: { name: 'Class 1' },
+  });
+  const sectionA = await db.section.findFirstOrThrow({
+    where: { classId: classOne.id, name: 'A' },
+  });
+
+  const heads: Record<string, string> = {};
+  for (const name of ['Tuition', 'Transport', 'Exam', 'Admission']) {
+    const head = await db.feeHead.upsert({
+      where: { schoolId_name: { schoolId, name } },
+      update: {},
+      create: { schoolId, name },
+    });
+    heads[name] = head.id;
+  }
+
+  if ((await db.feeStructure.count()) === 0) {
+    const structure = await db.feeStructure.create({
+      data: {
+        schoolId,
+        name: 'Class 1, 2026-27',
+        academicYearId: year.id,
+        classId: classOne.id,
+        lateFinePaise: 10000,
+        lateFineGraceDays: 7,
+      },
+    });
+    const terms = [
+      ['Term 1', '2026-04-15'],
+      ['Term 2', '2026-10-15'],
+      ['Term 3', '2027-01-15'],
+    ] as const;
+    for (const [name, due] of terms) {
+      const instalment = await db.feeInstalment.create({
+        data: {
+          schoolId,
+          structureId: structure.id,
+          name,
+          dueDate: new Date(`${due}T00:00:00Z`),
+        },
+      });
+      const items: [string, number, boolean][] = [
+        ['Tuition', 1500000, false],
+        ['Transport', 450000, false],
+      ];
+      if (name === 'Term 1') items.push(['Admission', 2500000, true]);
+      if (name !== 'Term 1') items.push(['Exam', 100000, false]);
+      for (const [head, amountPaise, newAdmissionsOnly] of items) {
+        await db.feeStructureItem.create({
+          data: {
+            schoolId,
+            structureId: structure.id,
+            instalmentId: instalment.id,
+            feeHeadId: heads[head]!,
+            amountPaise,
+            newAdmissionsOnly,
+          },
+        });
+      }
+    }
+  }
+
+  if (
+    (await db.student.count({ where: { admissionNumber: '2026-0001' } })) === 0
+  ) {
+    const student = await db.student.create({
+      data: {
+        schoolId,
+        admissionNumber: '2026-0001',
+        firstName: 'Arjun',
+        lastName: 'Nair',
+        dateOfBirth: new Date('2019-08-21T00:00:00Z'),
+        gender: 'male',
+        admittedOn: new Date('2026-04-01T00:00:00Z'),
+      },
+    });
+    const guardian = await db.guardian.upsert({
+      where: {
+        schoolId_phoneNumber: { schoolId, phoneNumber: '+919800000001' },
+      },
+      update: {},
+      create: {
+        schoolId,
+        name: 'Priya Nair',
+        relation: 'mother',
+        phoneNumber: '+919800000001',
+      },
+    });
+    await db.studentGuardian.create({
+      data: {
+        schoolId,
+        studentId: student.id,
+        guardianId: guardian.id,
+        isPrimary: true,
+      },
+    });
+    await db.enrolment.create({
+      data: {
+        schoolId,
+        studentId: student.id,
+        academicYearId: year.id,
+        sectionId: sectionA.id,
+        rollNumber: 1,
+      },
+    });
+    await db.schoolCounter.upsert({
+      where: { schoolId_key: { schoolId, key: `admission:${year.id}` } },
+      update: {},
+      create: { schoolId, key: `admission:${year.id}`, value: 1 },
+    });
+  }
+
+  await db.paymentGatewaySetting.upsert({
+    where: { schoolId },
+    update: {},
+    create: { schoolId, provider: 'test', enabled: true, updatedById: adminId },
+  });
+  console.log(
+    'Seeded fee heads, the Class 1 fee structure and the test gateway.',
+  );
 }
 
 await main();

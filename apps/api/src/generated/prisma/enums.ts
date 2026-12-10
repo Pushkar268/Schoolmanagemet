@@ -100,3 +100,87 @@ export const DocumentType = {
 } as const
 
 export type DocumentType = (typeof DocumentType)[keyof typeof DocumentType]
+
+
+export const InvoiceStatus = {
+  issued: 'issued',
+  partially_paid: 'partially_paid',
+  paid: 'paid',
+  cancelled: 'cancelled'
+} as const
+
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
+
+
+export const InvoiceLineKind = {
+  fee: 'fee',
+  fine: 'fine'
+} as const
+
+export type InvoiceLineKind = (typeof InvoiceLineKind)[keyof typeof InvoiceLineKind]
+
+
+export const ConcessionCategory = {
+  sibling: 'sibling',
+  staff_ward: 'staff_ward',
+  merit: 'merit',
+  need_based: 'need_based',
+  other: 'other'
+} as const
+
+export type ConcessionCategory = (typeof ConcessionCategory)[keyof typeof ConcessionCategory]
+
+
+export const ConcessionKind = {
+  percent: 'percent',
+  fixed: 'fixed'
+} as const
+
+export type ConcessionKind = (typeof ConcessionKind)[keyof typeof ConcessionKind]
+
+
+export const ConcessionStatus = {
+  requested: 'requested',
+  approved: 'approved',
+  rejected: 'rejected'
+} as const
+
+export type ConcessionStatus = (typeof ConcessionStatus)[keyof typeof ConcessionStatus]
+
+
+export const PaymentMethod = {
+  cash: 'cash',
+  cheque: 'cheque',
+  demand_draft: 'demand_draft',
+  bank_transfer: 'bank_transfer',
+  upi: 'upi',
+  card: 'card',
+  online: 'online'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
+export const ReversalKind = {
+  refund: 'refund',
+  cheque_bounced: 'cheque_bounced'
+} as const
+
+export type ReversalKind = (typeof ReversalKind)[keyof typeof ReversalKind]
+
+
+export const GatewayProvider = {
+  razorpay: 'razorpay',
+  test: 'test'
+} as const
+
+export type GatewayProvider = (typeof GatewayProvider)[keyof typeof GatewayProvider]
+
+
+export const OrderStatus = {
+  created: 'created',
+  paid: 'paid',
+  failed: 'failed'
+} as const
+
+export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]

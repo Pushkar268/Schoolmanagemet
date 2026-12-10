@@ -16,6 +16,8 @@ export function configureApp(app: INestApplication): INestApplication {
   server.disable('x-powered-by');
   server.use(helmet());
   server.all('/api/auth/{*splat}', toNodeHandler(auth));
+  // Payment webhooks are verified over the exact bytes received (ADR-006).
+  server.use('/api/webhooks', express.raw({ type: '*/*', limit: '256kb' }));
   server.use(express.json({ limit: '1mb' }));
   app.setGlobalPrefix('api');
   app.enableShutdownHooks();

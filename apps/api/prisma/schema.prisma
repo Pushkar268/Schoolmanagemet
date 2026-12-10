@@ -60,6 +60,21 @@ model School {
   documents        Document[]
   counters         SchoolCounter[]
 
+  feeHeads              FeeHead[]
+  feeStructures         FeeStructure[]
+  feeInstalments        FeeInstalment[]
+  feeStructureItems     FeeStructureItem[]
+  feeConcessions        FeeConcession[]
+  invoices              Invoice[]
+  invoiceLines          InvoiceLine[]
+  payments              Payment[]
+  paymentAllocations    PaymentAllocation[]
+  paymentReversals      PaymentReversal[]
+  paymentOrders         PaymentOrder[]
+  paymentOrderInvoices  PaymentOrderInvoice[]
+  gatewayEvents         GatewayEvent[]
+  paymentGatewaySetting PaymentGatewaySetting?
+
   @@map("schools")
 }
 
@@ -256,9 +271,12 @@ model AcademicYear {
   isCurrent Boolean  @default(false) @map("is_current")
   createdAt DateTime @default(now()) @map("created_at")
 
-  school       School        @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  school       School          @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   applications Application[]
   enrolments   Enrolment[]
+  structures   FeeStructure[]
+  concessions  FeeConcession[]
+  invoices     Invoice[]
 
   @@unique([schoolId, id])
   @@unique([schoolId, name])
@@ -272,10 +290,11 @@ model SchoolClass {
   sortOrder Int      @default(0) @map("sort_order")
   createdAt DateTime @default(now()) @map("created_at")
 
-  school       School        @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  school       School         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   sections     Section[]
   enquiries    Enquiry[]
   applications Application[]
+  structures   FeeStructure[]
 
   @@unique([schoolId, id])
   @@unique([schoolId, name])
@@ -390,6 +409,10 @@ model Student {
   guardians   StudentGuardian[]
   enrolments  Enrolment[]
   documents   Document[]
+  concessions FeeConcession[]
+  invoices    Invoice[]
+  payments    Payment[]
+  orders      PaymentOrder[]
 
   @@unique([schoolId, id])
   @@unique([schoolId, admissionNumber])
@@ -491,4 +514,369 @@ model SchoolCounter {
 
   @@id([schoolId, key])
   @@map("school_counters")
+}
+
+// ---------------------------------------------------------------------------
+// Fees and payments (ADR-006). Every amount is integer paise.
+// ---------------------------------------------------------------------------
+
+enum InvoiceStatus {
+  issued
+  partially_paid
+  paid
+  cancelled
+}
+
+enum InvoiceLineKind {
+  fee
+  fine
+}
+
+enum ConcessionCategory {
+  sibling
+  staff_ward
+  merit
+  need_based
+  other
+}
+
+enum ConcessionKind {
+  percent
+  fixed
+}
+
+enum ConcessionStatus {
+  requested
+  approved
+  rejected
+}
+
+enum PaymentMethod {
+  cash
+  cheque
+  demand_draft
+  bank_transfer
+  upi
+  card
+  online
+}
+
+enum ReversalKind {
+  refund
+  cheque_bounced
+}
+
+enum GatewayProvider {
+  razorpay
+  test
+}
+
+enum OrderStatus {
+  created
+  paid
+  failed
+}
+
+// A kind of charge: tuition, transport, exam, admission.
+model FeeHead {
+  id          String   @id @default(uuid()) @db.Uuid
+  schoolId    String   @map("school_id") @db.Uuid
+  name        String
+  description String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  school      School             @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  items       FeeStructureItem[]
+  concessions FeeConcession[]
+  lines       InvoiceLine[]
+
+  @@unique([schoolId, id])
+  @@unique([schoolId, name])
+  @@map("fee_heads")
+}
+
+// What a class pays in an academic year, with its late-fine rule.
+model FeeStructure {
+  id                String   @id @default(uuid()) @db.Uuid
+  schoolId          String   @map("school_id") @db.Uuid
+  academicYearId    String   @map("academic_year_id") @db.Uuid
+  classId           String   @map("class_id") @db.Uuid
+  name              String
+  lateFinePaise     Int      @default(0) @map("late_fine_paise")
+  lateFineGraceDays Int      @default(0) @map("late_fine_grace_days")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  school       School             @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  academicYear AcademicYear       @relation(fields: [schoolId, academicYearId], references: [schoolId, id], onDelete: Restrict)
+  schoolClass  SchoolClass        @relation(fields: [schoolId, classId], references: [schoolId, id], onDelete: Restrict)
+  instalments  FeeInstalment[]
+  items        FeeStructureItem[]
+
+  @@unique([schoolId, id])
+  @@unique([schoolId, academicYearId, classId])
+  @@map("fee_structures")
+}
+
+model FeeInstalment {
+  id          String   @id @default(uuid()) @db.Uuid
+  schoolId    String   @map("school_id") @db.Uuid
+  structureId String   @map("structure_id") @db.Uuid
+  name        String
+  dueDate     DateTime @map("due_date") @db.Date
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  school    School             @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  structure FeeStructure       @relation(fields: [schoolId, structureId], references: [schoolId, id], onDelete: Cascade)
+  items     FeeStructureItem[]
+  invoices  Invoice[]
+
+  @@unique([schoolId, id])
+  @@unique([structureId, name])
+  @@index([schoolId, structureId])
+  @@map("fee_instalments")
+}
+
+model FeeStructureItem {
+  id                String   @id @default(uuid()) @db.Uuid
+  schoolId          String   @map("school_id") @db.Uuid
+  structureId       String   @map("structure_id") @db.Uuid
+  instalmentId      String   @map("instalment_id") @db.Uuid
+  feeHeadId         String   @map("fee_head_id") @db.Uuid
+  amountPaise       Int      @map("amount_paise")
+  newAdmissionsOnly Boolean  @default(false) @map("new_admissions_only")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  school     School        @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  structure  FeeStructure  @relation(fields: [schoolId, structureId], references: [schoolId, id], onDelete: Cascade)
+  instalment FeeInstalment @relation(fields: [schoolId, instalmentId], references: [schoolId, id], onDelete: Cascade)
+  feeHead    FeeHead       @relation(fields: [schoolId, feeHeadId], references: [schoolId, id], onDelete: Restrict)
+
+  @@unique([instalmentId, feeHeadId])
+  @@index([schoolId, structureId])
+  @@map("fee_structure_items")
+}
+
+model FeeConcession {
+  id              String             @id @default(uuid()) @db.Uuid
+  schoolId        String             @map("school_id") @db.Uuid
+  studentId       String             @map("student_id") @db.Uuid
+  academicYearId  String             @map("academic_year_id") @db.Uuid
+  feeHeadId       String?            @map("fee_head_id") @db.Uuid
+  category        ConcessionCategory
+  kind            ConcessionKind
+  /// Percent (1-100) for percent, paise per instalment for fixed.
+  value           Int
+  reason          String
+  status          ConcessionStatus   @default(requested)
+  requestedById   String             @map("requested_by_id")
+  decidedById     String?            @map("decided_by_id")
+  decidedAt       DateTime?          @map("decided_at")
+  decisionRemarks String?            @map("decision_remarks")
+  createdAt       DateTime           @default(now()) @map("created_at")
+
+  school       School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student      Student      @relation(fields: [schoolId, studentId], references: [schoolId, id], onDelete: Cascade)
+  academicYear AcademicYear @relation(fields: [schoolId, academicYearId], references: [schoolId, id], onDelete: Restrict)
+  feeHead      FeeHead?     @relation(fields: [schoolId, feeHeadId], references: [schoolId, id], onDelete: Restrict)
+
+  @@index([schoolId, studentId, academicYearId])
+  @@index([schoolId, status])
+  @@map("fee_concessions")
+}
+
+// What one student owes for one instalment. payable = total - concession + fine.
+model Invoice {
+  id              String        @id @default(uuid()) @db.Uuid
+  schoolId        String        @map("school_id") @db.Uuid
+  invoiceNumber   String        @map("invoice_number")
+  studentId       String        @map("student_id") @db.Uuid
+  academicYearId  String        @map("academic_year_id") @db.Uuid
+  instalmentId    String        @map("instalment_id") @db.Uuid
+  dueDate         DateTime      @map("due_date") @db.Date
+  status          InvoiceStatus @default(issued)
+  totalPaise      Int           @map("total_paise")
+  concessionPaise Int           @default(0) @map("concession_paise")
+  finePaise       Int           @default(0) @map("fine_paise")
+  paidPaise       Int           @default(0) @map("paid_paise")
+  cancelReason    String?       @map("cancel_reason")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  school       School                @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student      Student               @relation(fields: [schoolId, studentId], references: [schoolId, id], onDelete: Restrict)
+  academicYear AcademicYear          @relation(fields: [schoolId, academicYearId], references: [schoolId, id], onDelete: Restrict)
+  instalment   FeeInstalment         @relation(fields: [schoolId, instalmentId], references: [schoolId, id], onDelete: Restrict)
+  lines        InvoiceLine[]
+  allocations  PaymentAllocation[]
+  orders       PaymentOrderInvoice[]
+
+  @@unique([schoolId, id])
+  @@unique([schoolId, invoiceNumber])
+  @@unique([studentId, instalmentId])
+  @@index([schoolId, studentId, dueDate])
+  @@index([schoolId, status, dueDate])
+  @@map("invoices")
+}
+
+model InvoiceLine {
+  id              String          @id @default(uuid()) @db.Uuid
+  schoolId        String          @map("school_id") @db.Uuid
+  invoiceId       String          @map("invoice_id") @db.Uuid
+  feeHeadId       String?         @map("fee_head_id") @db.Uuid
+  kind            InvoiceLineKind @default(fee)
+  description     String
+  amountPaise     Int             @map("amount_paise")
+  concessionPaise Int             @default(0) @map("concession_paise")
+  sortOrder       Int             @default(0) @map("sort_order")
+
+  school  School   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  invoice Invoice  @relation(fields: [schoolId, invoiceId], references: [schoolId, id], onDelete: Cascade)
+  feeHead FeeHead? @relation(fields: [schoolId, feeHeadId], references: [schoolId, id], onDelete: Restrict)
+
+  @@index([schoolId, invoiceId])
+  @@map("invoice_lines")
+}
+
+// Money received, with a numbered receipt. Never deleted; reversals undo it.
+model Payment {
+  id               String        @id @default(uuid()) @db.Uuid
+  schoolId         String        @map("school_id") @db.Uuid
+  receiptNumber    String        @map("receipt_number")
+  studentId        String        @map("student_id") @db.Uuid
+  amountPaise      Int           @map("amount_paise")
+  reversedPaise    Int           @default(0) @map("reversed_paise")
+  method           PaymentMethod
+  reference        String?
+  bankName         String?       @map("bank_name")
+  instrumentDate   DateTime?     @map("instrument_date") @db.Date
+  receivedOn       DateTime      @map("received_on") @db.Date
+  remarks          String?
+  gatewayPaymentId String?       @map("gateway_payment_id")
+  collectedById    String?       @map("collected_by_id")
+  createdAt        DateTime      @default(now()) @map("created_at")
+
+  school      School              @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student     Student             @relation(fields: [schoolId, studentId], references: [schoolId, id], onDelete: Restrict)
+  allocations PaymentAllocation[]
+  reversals   PaymentReversal[]
+  order       PaymentOrder?
+
+  @@unique([schoolId, id])
+  @@unique([schoolId, receiptNumber])
+  @@unique([schoolId, gatewayPaymentId])
+  @@index([schoolId, receivedOn])
+  @@index([schoolId, studentId])
+  @@map("payments")
+}
+
+// How much of a payment went to which invoice. A reversal lowers reversedPaise.
+model PaymentAllocation {
+  id            String @id @default(uuid()) @db.Uuid
+  schoolId      String @map("school_id") @db.Uuid
+  paymentId     String @map("payment_id") @db.Uuid
+  invoiceId     String @map("invoice_id") @db.Uuid
+  amountPaise   Int    @map("amount_paise")
+  reversedPaise Int    @default(0) @map("reversed_paise")
+  sortOrder     Int    @default(0) @map("sort_order")
+
+  school  School  @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  payment Payment @relation(fields: [schoolId, paymentId], references: [schoolId, id], onDelete: Restrict)
+  invoice Invoice @relation(fields: [schoolId, invoiceId], references: [schoolId, id], onDelete: Restrict)
+
+  @@unique([paymentId, invoiceId])
+  @@index([schoolId, invoiceId])
+  @@map("payment_allocations")
+}
+
+model PaymentReversal {
+  id          String       @id @default(uuid()) @db.Uuid
+  schoolId    String       @map("school_id") @db.Uuid
+  paymentId   String       @map("payment_id") @db.Uuid
+  kind        ReversalKind
+  amountPaise Int          @map("amount_paise")
+  reason      String
+  createdById String       @map("created_by_id")
+  createdAt   DateTime     @default(now()) @map("created_at")
+
+  school  School  @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  payment Payment @relation(fields: [schoolId, paymentId], references: [schoolId, id], onDelete: Restrict)
+
+  @@index([schoolId, createdAt])
+  @@index([schoolId, paymentId])
+  @@map("payment_reversals")
+}
+
+// An online payment attempt for some invoices; becomes a Payment once settled.
+model PaymentOrder {
+  id             String          @id @default(uuid()) @db.Uuid
+  schoolId       String          @map("school_id") @db.Uuid
+  studentId      String          @map("student_id") @db.Uuid
+  provider       GatewayProvider
+  gatewayOrderId String          @map("gateway_order_id")
+  amountPaise    Int             @map("amount_paise")
+  status         OrderStatus     @default(created)
+  paymentId      String?         @map("payment_id") @db.Uuid
+  createdById    String          @map("created_by_id")
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+
+  school   School                @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student  Student               @relation(fields: [schoolId, studentId], references: [schoolId, id], onDelete: Restrict)
+  payment  Payment?              @relation(fields: [schoolId, paymentId], references: [schoolId, id], onDelete: Restrict)
+  invoices PaymentOrderInvoice[]
+
+  @@unique([schoolId, id])
+  @@unique([schoolId, paymentId])
+  @@unique([provider, gatewayOrderId])
+  @@index([schoolId, studentId])
+  @@map("payment_orders")
+}
+
+model PaymentOrderInvoice {
+  schoolId    String @map("school_id") @db.Uuid
+  orderId     String @map("order_id") @db.Uuid
+  invoiceId   String @map("invoice_id") @db.Uuid
+  amountPaise Int    @map("amount_paise")
+  sortOrder   Int    @default(0) @map("sort_order")
+
+  school  School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  order   PaymentOrder @relation(fields: [schoolId, orderId], references: [schoolId, id], onDelete: Cascade)
+  invoice Invoice      @relation(fields: [schoolId, invoiceId], references: [schoolId, id], onDelete: Restrict)
+
+  @@id([orderId, invoiceId])
+  @@index([schoolId, invoiceId])
+  @@map("payment_order_invoices")
+}
+
+// Webhook events already processed, so a repeat delivery does nothing.
+model GatewayEvent {
+  id         String          @id @default(uuid()) @db.Uuid
+  schoolId   String          @map("school_id") @db.Uuid
+  provider   GatewayProvider
+  eventId    String          @map("event_id")
+  eventType  String          @map("event_type")
+  receivedAt DateTime        @default(now()) @map("received_at")
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([schoolId, provider, eventId])
+  @@map("gateway_events")
+}
+
+// The school's own Razorpay account. Secrets are AES-256-GCM encrypted.
+model PaymentGatewaySetting {
+  schoolId               String          @id @map("school_id") @db.Uuid
+  provider               GatewayProvider
+  enabled                Boolean         @default(false)
+  keyId                  String?         @map("key_id")
+  keySecretEncrypted     String?         @map("key_secret_encrypted")
+  webhookSecretEncrypted String?         @map("webhook_secret_encrypted")
+  updatedById            String          @map("updated_by_id")
+  updatedAt              DateTime        @updatedAt @map("updated_at")
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@map("payment_gateway_settings")
 }

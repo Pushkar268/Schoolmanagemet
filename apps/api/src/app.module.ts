@@ -5,6 +5,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { APP_CONFIG, loadConfig } from './config.js';
 import { DatabaseModule } from './database/database.module.js';
 import { DocumentsModule } from './documents/documents.module.js';
+import { FeesModule } from './fees/fees.module.js';
 import { HealthController } from './health/health.controller.js';
 import { MeController } from './me/me.controller.js';
 import { PlatformModule } from './platform/platform.module.js';
@@ -37,6 +38,7 @@ class ConfigModule {}
     AdmissionsModule,
     StudentsModule,
     DocumentsModule,
+    FeesModule,
   ],
   controllers: [HealthController, MeController],
 })

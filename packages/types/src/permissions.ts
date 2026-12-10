@@ -28,6 +28,7 @@ export const PERMISSIONS = [
   'fees.collect',
   'fees.concession.approve',
   'fees.refund',
+  'fees.pay',
   // Daily school life (phase 3)
   'attendance.read',
   'attendance.mark',
@@ -127,6 +128,7 @@ export const ROLE_PERMISSIONS: Record<SchoolRole, readonly Permission[]> = {
   parent: [
     'school.read',
     'fees.read',
+    'fees.pay',
     'attendance.read',
     'timetable.read',
     'notices.read',

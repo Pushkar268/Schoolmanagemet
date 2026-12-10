@@ -29,6 +29,20 @@ export const TENANT_MODELS: ReadonlySet<string> = new Set([
   'Enrolment',
   'Document',
   'SchoolCounter',
+  'FeeHead',
+  'FeeStructure',
+  'FeeInstalment',
+  'FeeStructureItem',
+  'FeeConcession',
+  'Invoice',
+  'InvoiceLine',
+  'Payment',
+  'PaymentAllocation',
+  'PaymentReversal',
+  'PaymentOrder',
+  'PaymentOrderInvoice',
+  'GatewayEvent',
+  'PaymentGatewaySetting',
 ]);
 
 export interface TenantContext {
@@ -156,12 +170,21 @@ export async function runTenantTransaction<T>(
   base: PrismaClient,
   ctx: TenantContext,
   fn: (tx: TenantTransaction) => Promise<T>,
+  options?: TenantTransactionOptions,
 ): Promise<T> {
   if (!ctx.schoolId) throw new Error('A tenant transaction needs a school');
-  return base.$transaction(async (tx) => {
-    await setTenantSettings(tx, ctx);
-    return fn(tx);
-  });
+  return base.$transaction(
+    async (tx) => {
+      await setTenantSettings(tx, ctx);
+      return fn(tx);
+    },
+    { timeout: options?.timeoutMs ?? 5_000, maxWait: 5_000 },
+  );
+}
+
+export interface TenantTransactionOptions {
+  /** For bulk work such as a year of invoices; the default is 5 seconds. */
+  timeoutMs?: number;
 }
 
 /** For use as the first statement of an interactive transaction. */

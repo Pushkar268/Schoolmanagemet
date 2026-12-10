@@ -1,4 +1,4 @@
-import { Test } from '@nestjs/testing';
+import { Test, type TestingModuleBuilder } from '@nestjs/testing';
 import { PrismaPg } from '@prisma/adapter-pg';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
@@ -11,10 +11,12 @@ import { PrismaClient } from '../src/generated/prisma/client.js';
 export const PASSWORD = 'Password123!';
 export const ORIGIN = 'http://localhost:3000';
 
-export async function createTestApp() {
-  const moduleRef = await Test.createTestingModule({
-    imports: [AppModule],
-  }).compile();
+export async function createTestApp(
+  customise: (b: TestingModuleBuilder) => TestingModuleBuilder = (b) => b,
+) {
+  const moduleRef = await customise(
+    Test.createTestingModule({ imports: [AppModule] }),
+  ).compile();
   const app = moduleRef.createNestApplication({ bodyParser: false });
   configureApp(app);
   await app.init();
@@ -67,4 +69,24 @@ export function phone(): string {
   const tail = `${Date.now() % 100_000_000}`.padStart(8, '0');
   const n = (Number(tail) + phoneCounter * 7919) % 100_000_000;
   return `+919${String(Math.floor(Math.random() * 10))}${String(n).padStart(8, '0')}`;
+}
+
+/** Signs a parent or student in with a one-time code; returns the cookie. */
+export async function signInWithPhone(
+  app: INestApplication,
+  otp: DevOtpSender,
+  phoneNumber: string,
+): Promise<string[]> {
+  await request(app.getHttpServer())
+    .post('/api/auth/phone-number/send-otp')
+    .set('Origin', ORIGIN)
+    .send({ phoneNumber })
+    .expect(200);
+  const res = await request(app.getHttpServer())
+    .post('/api/auth/phone-number/verify')
+    .set('Origin', ORIGIN)
+    .send({ phoneNumber, code: otp.lastCodes.get(phoneNumber) })
+    .expect(200);
+  const cookies = res.headers['set-cookie'];
+  return Array.isArray(cookies) ? cookies : [cookies as unknown as string];
 }

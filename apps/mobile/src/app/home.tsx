@@ -70,7 +70,9 @@ export default function Home() {
                 {item.label}
               </Text>
               <Muted>
-                {item.phase <= BUILT_PHASE ? 'Ready' : `Phase ${item.phase}`}
+                {item.phase <= BUILT_PHASE
+                  ? 'On the web'
+                  : `Phase ${item.phase}`}
               </Muted>
             </View>
             <Muted>{item.description}</Muted>

@@ -1,3 +1,3 @@
 # DevOps
 
-Active features: `foundation-skeleton`, `admissions-and-records`
+Active features: `foundation-skeleton`, `admissions-and-records`, `fees-and-payments`

@@ -50,6 +50,7 @@ export async function createSchool(
     data: [
       { schoolId: school.id, moduleKey: 'admissions' },
       { schoolId: school.id, moduleKey: 'students' },
+      { schoolId: school.id, moduleKey: 'fees' },
     ],
   });
   return { id: school.id, slug, users };
