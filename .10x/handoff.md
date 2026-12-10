@@ -2,12 +2,12 @@
 
 ## Current
 
-From: QA + Security -> next feature team (admissions)
+From: EM + Senior Engineer -> SDE (admissions-and-records)
 
-- Skeleton is ready for review. Follow `AGENTS.md` for every new module: `@SchoolRoute(permission)`, `ctx.db` only, RLS policy per table, cross-school test per route, audit entries for admissions changes.
-- Permissions for admissions already exist: `admissions.read`, `admissions.manage` (front office, school admin), `admissions.approve` (principal, school admin).
-- Open security items: `.10x/decisions/security/foundation-skeleton.md`.
+- Build in the order in `decisions/engineering-manager/admissions-and-records.md`, following `decisions/senior-engineer/admissions-and-records.md`.
+- ADR-004 (applications vs students, admission transaction, counters) and ADR-005 (documents).
 
 ## History
 
+- QA + Security -> admissions team: skeleton ready; permissions `admissions.*` and `students.*` already exist.
 - SDE (API) -> SDE (web, mobile): API complete; web uses the `/api` rewrite; mobile uses SecureStore.

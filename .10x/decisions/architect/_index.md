@@ -1,6 +1,6 @@
 # Architect decisions
 
 - Modular monolith API; web and mobile talk only to the API.
-- ADR-001 monorepo, ADR-002 tenancy with RLS, ADR-003 auth and permissions.
+- ADR-001 monorepo, ADR-002 tenancy with RLS, ADR-003 auth and permissions, ADR-004 admissions pipeline, ADR-005 document storage.
 
-Active features: `foundation-skeleton`
+Active features: `foundation-skeleton`, `admissions-and-records`
