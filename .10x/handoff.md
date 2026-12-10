@@ -2,6 +2,14 @@
 
 ## Current
 
+From: EM + Senior Engineer -> SDE (fees-and-payments)
+
+- Plan in `decisions/engineering-manager/fees-and-payments.md`, approach in `decisions/senior-engineer/fees-and-payments.md`, ADR-006.
+- Each school uses its own Razorpay account (test keys or the test gateway now).
+
+## Previous
+
+
 From: QA + Security -> reviewer, then fees team
 
 - Admissions and student records are ready for review. Fees (phase 2) can build on `students` and `enrolments` (ADR-004); invoices per enrolment.
