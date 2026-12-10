@@ -58,7 +58,18 @@ export const ModelName = {
   Verification: 'Verification',
   Membership: 'Membership',
   SchoolModule: 'SchoolModule',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  AcademicYear: 'AcademicYear',
+  SchoolClass: 'SchoolClass',
+  Section: 'Section',
+  Enquiry: 'Enquiry',
+  Application: 'Application',
+  Student: 'Student',
+  Guardian: 'Guardian',
+  StudentGuardian: 'StudentGuardian',
+  Enrolment: 'Enrolment',
+  Document: 'Document',
+  SchoolCounter: 'SchoolCounter'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -188,6 +199,179 @@ export const AuditLogScalarFieldEnum = {
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
 
 
+export const AcademicYearScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  name: 'name',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  isCurrent: 'isCurrent',
+  createdAt: 'createdAt'
+} as const
+
+export type AcademicYearScalarFieldEnum = (typeof AcademicYearScalarFieldEnum)[keyof typeof AcademicYearScalarFieldEnum]
+
+
+export const SchoolClassScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  name: 'name',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type SchoolClassScalarFieldEnum = (typeof SchoolClassScalarFieldEnum)[keyof typeof SchoolClassScalarFieldEnum]
+
+
+export const SectionScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  classId: 'classId',
+  name: 'name',
+  capacity: 'capacity',
+  classTeacherUserId: 'classTeacherUserId',
+  createdAt: 'createdAt'
+} as const
+
+export type SectionScalarFieldEnum = (typeof SectionScalarFieldEnum)[keyof typeof SectionScalarFieldEnum]
+
+
+export const EnquiryScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  childName: 'childName',
+  classId: 'classId',
+  guardianName: 'guardianName',
+  phoneNumber: 'phoneNumber',
+  email: 'email',
+  source: 'source',
+  status: 'status',
+  notes: 'notes',
+  followUpOn: 'followUpOn',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EnquiryScalarFieldEnum = (typeof EnquiryScalarFieldEnum)[keyof typeof EnquiryScalarFieldEnum]
+
+
+export const ApplicationScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  applicationNumber: 'applicationNumber',
+  enquiryId: 'enquiryId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  dateOfBirth: 'dateOfBirth',
+  gender: 'gender',
+  classId: 'classId',
+  academicYearId: 'academicYearId',
+  previousSchool: 'previousSchool',
+  address: 'address',
+  guardians: 'guardians',
+  status: 'status',
+  assessmentOn: 'assessmentOn',
+  assessmentNotes: 'assessmentNotes',
+  decisionRemarks: 'decisionRemarks',
+  decidedAt: 'decidedAt',
+  decidedById: 'decidedById',
+  studentId: 'studentId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ApplicationScalarFieldEnum = (typeof ApplicationScalarFieldEnum)[keyof typeof ApplicationScalarFieldEnum]
+
+
+export const StudentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  admissionNumber: 'admissionNumber',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  dateOfBirth: 'dateOfBirth',
+  gender: 'gender',
+  bloodGroup: 'bloodGroup',
+  address: 'address',
+  previousSchool: 'previousSchool',
+  status: 'status',
+  admittedOn: 'admittedOn',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudentScalarFieldEnum = (typeof StudentScalarFieldEnum)[keyof typeof StudentScalarFieldEnum]
+
+
+export const GuardianScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  name: 'name',
+  relation: 'relation',
+  phoneNumber: 'phoneNumber',
+  email: 'email',
+  occupation: 'occupation',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GuardianScalarFieldEnum = (typeof GuardianScalarFieldEnum)[keyof typeof GuardianScalarFieldEnum]
+
+
+export const StudentGuardianScalarFieldEnum = {
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  guardianId: 'guardianId',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt'
+} as const
+
+export type StudentGuardianScalarFieldEnum = (typeof StudentGuardianScalarFieldEnum)[keyof typeof StudentGuardianScalarFieldEnum]
+
+
+export const EnrolmentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  academicYearId: 'academicYearId',
+  sectionId: 'sectionId',
+  rollNumber: 'rollNumber',
+  createdAt: 'createdAt'
+} as const
+
+export type EnrolmentScalarFieldEnum = (typeof EnrolmentScalarFieldEnum)[keyof typeof EnrolmentScalarFieldEnum]
+
+
+export const DocumentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  applicationId: 'applicationId',
+  studentId: 'studentId',
+  type: 'type',
+  fileName: 'fileName',
+  contentType: 'contentType',
+  sizeBytes: 'sizeBytes',
+  storageKey: 'storageKey',
+  uploadedById: 'uploadedById',
+  verifiedAt: 'verifiedAt',
+  verifiedById: 'verifiedById',
+  createdAt: 'createdAt'
+} as const
+
+export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
+export const SchoolCounterScalarFieldEnum = {
+  schoolId: 'schoolId',
+  key: 'key',
+  value: 'value'
+} as const
+
+export type SchoolCounterScalarFieldEnum = (typeof SchoolCounterScalarFieldEnum)[keyof typeof SchoolCounterScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -202,6 +386,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

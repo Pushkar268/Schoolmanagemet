@@ -152,3 +152,25 @@ export function hasPermission(
 ): boolean {
   return roles.some((role) => ROLE_PERMISSIONS[role].includes(permission));
 }
+
+const SCOPE_BREADTH: readonly AccessScope[] = [
+  'school',
+  'own_classes',
+  'own_children',
+  'self',
+];
+
+/**
+ * The widest scope any of the person's roles gives them for a permission, or
+ * null when none of their roles grants it. A principal who is also a parent
+ * reads students school-wide; a teacher reads only their own classes.
+ */
+export function scopeFor(
+  roles: readonly SchoolRole[],
+  permission: Permission,
+): AccessScope | null {
+  const scopes = roles
+    .filter((role) => ROLE_PERMISSIONS[role].includes(permission))
+    .map((role) => ROLE_SCOPE[role]);
+  return SCOPE_BREADTH.find((s) => scopes.includes(s)) ?? null;
+}

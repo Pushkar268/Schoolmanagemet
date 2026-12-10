@@ -4,8 +4,10 @@ import { PrismaClient } from '../generated/prisma/client.js';
 import { APP_CONFIG, type AppConfig } from '../config.js';
 import {
   createScopedClient,
+  runTenantTransaction,
   type ScopedClient,
   type TenantContext,
+  type TenantTransaction,
 } from './tenancy.js';
 
 /**
@@ -26,6 +28,14 @@ export class PrismaService extends PrismaClient implements OnModuleDestroy {
 
   forTenant(ctx: TenantContext): ScopedClient {
     return createScopedClient(this, ctx);
+  }
+
+  /** One all-or-nothing unit of work for one school (ADR-004). */
+  inTenantTransaction<T>(
+    ctx: TenantContext,
+    fn: (tx: TenantTransaction) => Promise<T>,
+  ): Promise<T> {
+    return runTenantTransaction(this, ctx, fn);
   }
 
   async onModuleDestroy(): Promise<void> {

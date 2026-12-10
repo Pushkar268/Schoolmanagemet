@@ -12,6 +12,8 @@ export interface Area {
   description: string;
   permission: Permission;
   phase: number;
+  /** Web page for the area, once it is built. */
+  href?: string;
 }
 
 export const AREAS: readonly Area[] = [
@@ -30,11 +32,20 @@ export const AREAS: readonly Area[] = [
     phase: 0,
   },
   {
+    key: 'setup',
+    label: 'School setup',
+    description: 'Academic years, classes, sections and class teachers',
+    permission: 'school.settings.manage',
+    phase: 1,
+    href: '/setup',
+  },
+  {
     key: 'admissions',
     label: 'Admissions',
     description: 'Enquiries, applications and approvals',
     permission: 'admissions.read',
     phase: 1,
+    href: '/admissions',
   },
   {
     key: 'students',
@@ -42,6 +53,7 @@ export const AREAS: readonly Area[] = [
     description: 'Profiles, guardians and documents',
     permission: 'students.read',
     phase: 1,
+    href: '/students',
   },
   {
     key: 'fees',
@@ -100,4 +112,4 @@ export function areasFor(permissions: readonly Permission[]): Area[] {
 }
 
 /** The last phase that has been built. Areas after it are not ready yet. */
-export const BUILT_PHASE = 0;
+export const BUILT_PHASE = 1;

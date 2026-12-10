@@ -7,11 +7,11 @@
 // - Add each new tenant model to TENANT_MODELS in src/database/tenancy.ts.
 
 generator client {
-  provider               = "prisma-client"
-  output                 = "../src/generated/prisma"
-  moduleFormat           = "esm"
-  runtime                = "nodejs"
-  importFileExtension    = "js"
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  runtime             = "nodejs"
+  importFileExtension = "js"
 }
 
 datasource db {
@@ -45,9 +45,20 @@ model School {
   createdAt DateTime     @default(now()) @map("created_at")
   updatedAt DateTime     @updatedAt @map("updated_at")
 
-  memberships Membership[]
-  modules     SchoolModule[]
-  auditLogs   AuditLog[]
+  memberships      Membership[]
+  modules          SchoolModule[]
+  auditLogs        AuditLog[]
+  academicYears    AcademicYear[]
+  classes          SchoolClass[]
+  sections         Section[]
+  enquiries        Enquiry[]
+  applications     Application[]
+  students         Student[]
+  guardians        Guardian[]
+  studentGuardians StudentGuardian[]
+  enrolments       Enrolment[]
+  documents        Document[]
+  counters         SchoolCounter[]
 
   @@map("schools")
 }
@@ -55,22 +66,23 @@ model School {
 // One login per person. Roles are granted per school through Membership.
 // The first block of fields is the Better Auth core user table.
 model User {
-  id                  String    @id
+  id                  String   @id
   name                String
-  email               String    @unique
-  emailVerified       Boolean   @default(false) @map("email_verified")
+  email               String   @unique
+  emailVerified       Boolean  @default(false) @map("email_verified")
   image               String?
-  phoneNumber         String?   @unique @map("phone_number")
-  phoneNumberVerified Boolean?  @map("phone_number_verified")
-  createdAt           DateTime  @default(now()) @map("created_at")
-  updatedAt           DateTime  @updatedAt @map("updated_at")
+  phoneNumber         String?  @unique @map("phone_number")
+  phoneNumberVerified Boolean? @map("phone_number_verified")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
 
   // Our own fields
   isPlatformAdmin Boolean @default(false) @map("is_platform_admin")
 
-  sessions    Session[]
-  accounts    Account[]
-  memberships Membership[]
+  sessions       Session[]
+  accounts       Account[]
+  memberships    Membership[]
+  classTeacherOf Section[]
 
   @@map("users")
 }
@@ -174,4 +186,309 @@ model AuditLog {
 
   @@index([schoolId, createdAt])
   @@map("audit_logs")
+}
+
+// ---------------------------------------------------------------------------
+// School setup, admissions and student records (ADR-004, ADR-005)
+//
+// Relations between two tenant tables use composite keys (school_id, id), so
+// the database itself refuses to link a row to another school's row.
+// ---------------------------------------------------------------------------
+
+enum Gender {
+  male
+  female
+  other
+}
+
+enum GuardianRelation {
+  father
+  mother
+  guardian
+  grandparent
+  other
+}
+
+enum EnquirySource {
+  walk_in
+  phone
+  website
+  referral
+  other
+}
+
+enum EnquiryStatus {
+  open
+  converted
+  closed
+}
+
+enum ApplicationStatus {
+  submitted
+  approved
+  rejected
+  admitted
+  withdrawn
+}
+
+enum StudentStatus {
+  active
+  left
+}
+
+enum DocumentType {
+  birth_certificate
+  transfer_certificate
+  report_card
+  photo
+  address_proof
+  id_proof
+  other
+}
+
+model AcademicYear {
+  id        String   @id @default(uuid()) @db.Uuid
+  schoolId  String   @map("school_id") @db.Uuid
+  name      String
+  startDate DateTime @map("start_date") @db.Date
+  endDate   DateTime @map("end_date") @db.Date
+  // At most one current year per school (partial unique index in SQL).
+  isCurrent Boolean  @default(false) @map("is_current")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  school       School        @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  applications Application[]
+  enrolments   Enrolment[]
+
+  @@unique([schoolId, id])
+  @@unique([schoolId, name])
+  @@map("academic_years")
+}
+
+model SchoolClass {
+  id        String   @id @default(uuid()) @db.Uuid
+  schoolId  String   @map("school_id") @db.Uuid
+  name      String
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  school       School        @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  sections     Section[]
+  enquiries    Enquiry[]
+  applications Application[]
+
+  @@unique([schoolId, id])
+  @@unique([schoolId, name])
+  @@map("classes")
+}
+
+model Section {
+  id                 String   @id @default(uuid()) @db.Uuid
+  schoolId           String   @map("school_id") @db.Uuid
+  classId            String   @map("class_id") @db.Uuid
+  name               String
+  capacity           Int?
+  classTeacherUserId String?  @map("class_teacher_user_id")
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  school       School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  schoolClass  SchoolClass @relation(fields: [schoolId, classId], references: [schoolId, id], onDelete: Restrict)
+  classTeacher User?       @relation(fields: [classTeacherUserId], references: [id], onDelete: SetNull)
+  enrolments   Enrolment[]
+
+  @@unique([schoolId, id])
+  @@unique([schoolId, classId, name])
+  @@index([schoolId, classTeacherUserId])
+  @@map("sections")
+}
+
+model Enquiry {
+  id           String        @id @default(uuid()) @db.Uuid
+  schoolId     String        @map("school_id") @db.Uuid
+  childName    String        @map("child_name")
+  classId      String?       @map("class_id") @db.Uuid
+  guardianName String        @map("guardian_name")
+  phoneNumber  String        @map("phone_number")
+  email        String?
+  source       EnquirySource @default(walk_in)
+  status       EnquiryStatus @default(open)
+  notes        String?
+  followUpOn   DateTime?     @map("follow_up_on") @db.Date
+  createdById  String        @map("created_by_id")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  school      School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  schoolClass SchoolClass? @relation(fields: [schoolId, classId], references: [schoolId, id], onDelete: Restrict)
+  application Application?
+
+  @@unique([schoolId, id])
+  @@index([schoolId, status, followUpOn])
+  @@index([schoolId, phoneNumber])
+  @@map("enquiries")
+}
+
+model Application {
+  id                String            @id @default(uuid()) @db.Uuid
+  schoolId          String            @map("school_id") @db.Uuid
+  applicationNumber String            @map("application_number")
+  enquiryId         String?           @map("enquiry_id") @db.Uuid
+  firstName         String            @map("first_name")
+  lastName          String?           @map("last_name")
+  dateOfBirth       DateTime          @map("date_of_birth") @db.Date
+  gender            Gender
+  classId           String            @map("class_id") @db.Uuid
+  academicYearId    String            @map("academic_year_id") @db.Uuid
+  previousSchool    String?           @map("previous_school")
+  address           String?
+  /// GuardianInput[] validated by @school/validation until admission.
+  guardians         Json
+  status            ApplicationStatus @default(submitted)
+  assessmentOn      DateTime?         @map("assessment_on") @db.Date
+  assessmentNotes   String?           @map("assessment_notes")
+  decisionRemarks   String?           @map("decision_remarks")
+  decidedAt         DateTime?         @map("decided_at")
+  decidedById       String?           @map("decided_by_id")
+  studentId         String?           @map("student_id") @db.Uuid
+  createdById       String            @map("created_by_id")
+  createdAt         DateTime          @default(now()) @map("created_at")
+  updatedAt         DateTime          @updatedAt @map("updated_at")
+
+  school       School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  enquiry      Enquiry?     @relation(fields: [schoolId, enquiryId], references: [schoolId, id], onDelete: Restrict)
+  schoolClass  SchoolClass  @relation(fields: [schoolId, classId], references: [schoolId, id], onDelete: Restrict)
+  academicYear AcademicYear @relation(fields: [schoolId, academicYearId], references: [schoolId, id], onDelete: Restrict)
+  student      Student?     @relation(fields: [schoolId, studentId], references: [schoolId, id], onDelete: Restrict)
+  documents    Document[]
+
+  @@unique([schoolId, id])
+  @@unique([schoolId, applicationNumber])
+  @@unique([schoolId, enquiryId])
+  @@unique([schoolId, studentId])
+  @@index([schoolId, status, createdAt])
+  @@map("applications")
+}
+
+model Student {
+  id              String        @id @default(uuid()) @db.Uuid
+  schoolId        String        @map("school_id") @db.Uuid
+  admissionNumber String        @map("admission_number")
+  firstName       String        @map("first_name")
+  lastName        String?       @map("last_name")
+  dateOfBirth     DateTime      @map("date_of_birth") @db.Date
+  gender          Gender
+  bloodGroup      String?       @map("blood_group")
+  address         String?
+  previousSchool  String?       @map("previous_school")
+  status          StudentStatus @default(active)
+  admittedOn      DateTime      @map("admitted_on") @db.Date
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  school      School            @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  application Application?
+  guardians   StudentGuardian[]
+  enrolments  Enrolment[]
+  documents   Document[]
+
+  @@unique([schoolId, id])
+  @@unique([schoolId, admissionNumber])
+  @@index([schoolId, status, firstName])
+  @@map("students")
+}
+
+// One row per parent or guardian per school, matched by mobile number, so
+// siblings share their guardians.
+model Guardian {
+  id          String           @id @default(uuid()) @db.Uuid
+  schoolId    String           @map("school_id") @db.Uuid
+  name        String
+  relation    GuardianRelation
+  phoneNumber String           @map("phone_number")
+  email       String?
+  occupation  String?
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+
+  school   School            @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  students StudentGuardian[]
+
+  @@unique([schoolId, id])
+  @@unique([schoolId, phoneNumber])
+  @@map("guardians")
+}
+
+model StudentGuardian {
+  schoolId   String   @map("school_id") @db.Uuid
+  studentId  String   @map("student_id") @db.Uuid
+  guardianId String   @map("guardian_id") @db.Uuid
+  isPrimary  Boolean  @default(false) @map("is_primary")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  school   School   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student  Student  @relation(fields: [schoolId, studentId], references: [schoolId, id], onDelete: Cascade)
+  guardian Guardian @relation(fields: [schoolId, guardianId], references: [schoolId, id], onDelete: Cascade)
+
+  @@id([studentId, guardianId])
+  @@index([schoolId, guardianId])
+  @@map("student_guardians")
+}
+
+// Which section a student is in for an academic year. Promotions add rows.
+model Enrolment {
+  id             String   @id @default(uuid()) @db.Uuid
+  schoolId       String   @map("school_id") @db.Uuid
+  studentId      String   @map("student_id") @db.Uuid
+  academicYearId String   @map("academic_year_id") @db.Uuid
+  sectionId      String   @map("section_id") @db.Uuid
+  rollNumber     Int?     @map("roll_number")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  school       School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student      Student      @relation(fields: [schoolId, studentId], references: [schoolId, id], onDelete: Cascade)
+  academicYear AcademicYear @relation(fields: [schoolId, academicYearId], references: [schoolId, id], onDelete: Restrict)
+  section      Section      @relation(fields: [schoolId, sectionId], references: [schoolId, id], onDelete: Restrict)
+
+  @@unique([studentId, academicYearId])
+  @@unique([sectionId, rollNumber])
+  @@index([schoolId, sectionId])
+  @@index([schoolId, academicYearId])
+  @@map("enrolments")
+}
+
+// A file belongs to an application or, after admission, to a student.
+model Document {
+  id            String       @id @default(uuid()) @db.Uuid
+  schoolId      String       @map("school_id") @db.Uuid
+  applicationId String?      @map("application_id") @db.Uuid
+  studentId     String?      @map("student_id") @db.Uuid
+  type          DocumentType
+  fileName      String       @map("file_name")
+  contentType   String       @map("content_type")
+  sizeBytes     Int          @map("size_bytes")
+  storageKey    String       @unique @map("storage_key")
+  uploadedById  String       @map("uploaded_by_id")
+  verifiedAt    DateTime?    @map("verified_at")
+  verifiedById  String?      @map("verified_by_id")
+  createdAt     DateTime     @default(now()) @map("created_at")
+
+  school      School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  application Application? @relation(fields: [schoolId, applicationId], references: [schoolId, id], onDelete: Restrict)
+  student     Student?     @relation(fields: [schoolId, studentId], references: [schoolId, id], onDelete: Restrict)
+
+  @@index([schoolId, studentId])
+  @@index([schoolId, applicationId])
+  @@map("documents")
+}
+
+// Gap-free running numbers per school (admission and application numbers).
+model SchoolCounter {
+  schoolId String @map("school_id") @db.Uuid
+  key      String
+  value    Int    @default(0)
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@id([schoolId, key])
+  @@map("school_counters")
 }

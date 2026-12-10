@@ -20,6 +20,12 @@ const envSchema = z.object({
         .filter(Boolean),
     ),
   ROOT_DOMAIN: z.string().default('localhost'),
+  /** Folder for uploaded documents with the local storage driver. */
+  STORAGE_DIR: z.string().default('./storage'),
+  ALLOW_LOCAL_STORAGE: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
 });
 
 export type AppConfig = z.infer<typeof envSchema>;

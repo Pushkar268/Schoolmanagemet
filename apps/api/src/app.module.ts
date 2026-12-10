@@ -1,12 +1,17 @@
 import { Global, Module } from '@nestjs/common';
+import { AdmissionsModule } from './admissions/admissions.module.js';
 import { AuditModule } from './audit/audit.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { APP_CONFIG, loadConfig } from './config.js';
 import { DatabaseModule } from './database/database.module.js';
+import { DocumentsModule } from './documents/documents.module.js';
 import { HealthController } from './health/health.controller.js';
 import { MeController } from './me/me.controller.js';
 import { PlatformModule } from './platform/platform.module.js';
 import { SchoolModule } from './school/school.module.js';
+import { SetupModule } from './setup/setup.module.js';
+import { StorageModule } from './storage/storage.module.js';
+import { StudentsModule } from './students/students.module.js';
 
 @Global()
 @Module({
@@ -25,8 +30,13 @@ class ConfigModule {}
     DatabaseModule,
     AuthModule,
     AuditModule,
+    StorageModule,
     SchoolModule,
     PlatformModule,
+    SetupModule,
+    AdmissionsModule,
+    StudentsModule,
+    DocumentsModule,
   ],
   controllers: [HealthController, MeController],
 })
