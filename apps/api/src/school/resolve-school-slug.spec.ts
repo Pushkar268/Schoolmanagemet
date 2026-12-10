@@ -17,7 +17,13 @@ describe('resolveSchoolSlug', () => {
   });
 
   it('ignores the bare domain, www, api and deeper subdomains', () => {
-    for (const host of ['example.in', 'www.example.in', 'api.example.in', 'a.b.example.in', 'evil.com']) {
+    for (const host of [
+      'example.in',
+      'www.example.in',
+      'api.example.in',
+      'a.b.example.in',
+      'evil.com',
+    ]) {
       expect(resolveSchoolSlug({ host }, 'example.in')).toBeNull();
     }
   });

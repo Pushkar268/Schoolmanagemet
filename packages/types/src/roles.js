@@ -7,33 +7,28 @@
  * flag on the user and is checked separately.
  */
 export const SCHOOL_ROLES = [
-    'school_admin',
-    'principal',
-    'front_office',
-    'back_office',
-    'teacher',
-    'student',
-    'parent',
+  'school_admin',
+  'principal',
+  'front_office',
+  'back_office',
+  'teacher',
+  'student',
+  'parent',
 ];
 export const ROLE_LABELS = {
-    school_admin: 'School admin',
-    principal: 'Principal',
-    front_office: 'Front office',
-    back_office: 'Back office (accounts)',
-    teacher: 'Teacher',
-    student: 'Student',
-    parent: 'Parent',
+  school_admin: 'School admin',
+  principal: 'Principal',
+  front_office: 'Front office',
+  back_office: 'Back office (accounts)',
+  teacher: 'Teacher',
+  student: 'Student',
+  parent: 'Parent',
 };
 /** Roles that sign in with a mobile number and a one-time code. */
 export const OTP_ROLES = ['student', 'parent'];
 /** Roles that will need a one-time code as a second factor (not yet enforced). */
-export const SECOND_FACTOR_ROLES = [
-    'school_admin',
-    'principal',
-    'back_office',
-];
+export const SECOND_FACTOR_ROLES = ['school_admin', 'principal', 'back_office'];
 export function isSchoolRole(value) {
-    return (typeof value === 'string' &&
-        SCHOOL_ROLES.includes(value));
+  return typeof value === 'string' && SCHOOL_ROLES.includes(value);
 }
 //# sourceMappingURL=roles.js.map

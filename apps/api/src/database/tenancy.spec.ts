@@ -9,7 +9,13 @@ describe('scopeArgs', () => {
   });
 
   it('adds the school to reads, updates and deletes', () => {
-    for (const op of ['findMany', 'findFirst', 'count', 'updateMany', 'deleteMany']) {
+    for (const op of [
+      'findMany',
+      'findFirst',
+      'count',
+      'updateMany',
+      'deleteMany',
+    ]) {
       expect(
         scopeArgs('Membership', op, { where: { role: 'teacher' } }, SCHOOL),
       ).toEqual({ where: { role: 'teacher', schoolId: SCHOOL } });

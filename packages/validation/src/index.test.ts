@@ -30,9 +30,15 @@ describe('schoolSlugSchema', () => {
 
 describe('addMemberSchema', () => {
   it('needs exactly one of email or phone', () => {
-    expect(addMemberSchema.safeParse({ name: 'Asha', role: 'teacher' }).success).toBe(false);
     expect(
-      addMemberSchema.safeParse({ name: 'Asha', role: 'teacher', email: 'a@b.in' }).success,
+      addMemberSchema.safeParse({ name: 'Asha', role: 'teacher' }).success,
+    ).toBe(false);
+    expect(
+      addMemberSchema.safeParse({
+        name: 'Asha',
+        role: 'teacher',
+        email: 'a@b.in',
+      }).success,
     ).toBe(true);
     expect(
       addMemberSchema.safeParse({

@@ -6,7 +6,15 @@
  * The platform admin (us, the SaaS operator) is not a school role: it is a
  * flag on the user and is checked separately.
  */
-export declare const SCHOOL_ROLES: readonly ["school_admin", "principal", "front_office", "back_office", "teacher", "student", "parent"];
+export declare const SCHOOL_ROLES: readonly [
+  'school_admin',
+  'principal',
+  'front_office',
+  'back_office',
+  'teacher',
+  'student',
+  'parent',
+];
 export type SchoolRole = (typeof SCHOOL_ROLES)[number];
 export declare const ROLE_LABELS: Record<SchoolRole, string>;
 /** Roles that sign in with a mobile number and a one-time code. */

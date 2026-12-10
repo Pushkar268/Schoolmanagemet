@@ -20,7 +20,11 @@ export const DEMO_SCHOOL_SLUG = 'demo';
 const staff: { role: SchoolRole; name: string; email: string }[] = [
   { role: 'school_admin', name: 'Anita Rao', email: 'admin@demo.school' },
   { role: 'principal', name: 'Dr. Meera Iyer', email: 'principal@demo.school' },
-  { role: 'front_office', name: 'Rahul Verma', email: 'frontoffice@demo.school' },
+  {
+    role: 'front_office',
+    name: 'Rahul Verma',
+    email: 'frontoffice@demo.school',
+  },
   { role: 'back_office', name: 'Sunita Shah', email: 'accounts@demo.school' },
   { role: 'teacher', name: 'Vikram Singh', email: 'teacher@demo.school' },
 ];
@@ -61,7 +65,9 @@ async function main() {
 
     for (const m of MODULES.filter((m) => m.phase <= 1)) {
       await db.schoolModule.upsert({
-        where: { schoolId_moduleKey: { schoolId: school.id, moduleKey: m.key } },
+        where: {
+          schoolId_moduleKey: { schoolId: school.id, moduleKey: m.key },
+        },
         update: {},
         create: { schoolId: school.id, moduleKey: m.key },
       });
@@ -71,7 +77,10 @@ async function main() {
       ...(await Promise.all(
         staff.map(async (s) => ({
           role: s.role,
-          user: await findOrCreateEmailUser(prisma, { ...s, password: DEV_PASSWORD }),
+          user: await findOrCreateEmailUser(prisma, {
+            ...s,
+            password: DEV_PASSWORD,
+          }),
         })),
       )),
       ...(await Promise.all(

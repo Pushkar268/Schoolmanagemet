@@ -24,11 +24,31 @@ describe('sign-in and roles', () => {
   beforeAll(async () => {
     owner = ownerClient();
     school = await createSchool(owner, slug('roles'), [
-      { key: 'admin', login: email('admin', slug('roles')), role: 'school_admin' },
-      { key: 'principal', login: email('principal', slug('roles')), role: 'principal' },
-      { key: 'front', login: email('front', slug('roles')), role: 'front_office' },
-      { key: 'accounts', login: email('accounts', slug('roles')), role: 'back_office' },
-      { key: 'teacher', login: email('teacher', slug('roles')), role: 'teacher' },
+      {
+        key: 'admin',
+        login: email('admin', slug('roles')),
+        role: 'school_admin',
+      },
+      {
+        key: 'principal',
+        login: email('principal', slug('roles')),
+        role: 'principal',
+      },
+      {
+        key: 'front',
+        login: email('front', slug('roles')),
+        role: 'front_office',
+      },
+      {
+        key: 'accounts',
+        login: email('accounts', slug('roles')),
+        role: 'back_office',
+      },
+      {
+        key: 'teacher',
+        login: email('teacher', slug('roles')),
+        role: 'teacher',
+      },
       { key: 'parent', login: PARENT_PHONE, role: 'parent' },
     ]);
     ({ app, otp } = await createTestApp());
@@ -54,7 +74,10 @@ describe('sign-in and roles', () => {
     await request(server())
       .post('/api/auth/sign-in/email')
       .set('Origin', ORIGIN)
-      .send({ email: email('teacher', slug('roles')), password: 'wrong-password' })
+      .send({
+        email: email('teacher', slug('roles')),
+        password: 'wrong-password',
+      })
       .expect(401);
   });
 
@@ -62,11 +85,38 @@ describe('sign-in and roles', () => {
     const res = await request(server())
       .post('/api/auth/sign-up/email')
       .set('Origin', ORIGIN)
-      .send({ email: email('new', slug('roles')), password: PASSWORD, name: 'New' });
+      .send({
+        email: email('new', slug('roles')),
+        password: PASSWORD,
+        name: 'New',
+      });
     expect(res.status).toBeGreaterThanOrEqual(400);
     expect(
-      await owner.user.findUnique({ where: { email: email('new', slug('roles')) } }),
+      await owner.user.findUnique({
+        where: { email: email('new', slug('roles')) },
+      }),
     ).toBeNull();
+  });
+
+  it('does not let people promote themselves or take over a number', async () => {
+    const cookie = await signInWithEmail(app, email('teacher', slug('roles')));
+    for (const body of [
+      { isPlatformAdmin: true },
+      { phoneNumber: phone() },
+      { phoneNumberVerified: true },
+      { email: email('other', slug('roles')) },
+    ]) {
+      await request(server())
+        .post('/api/auth/update-user')
+        .set('Origin', ORIGIN)
+        .set('Cookie', cookie)
+        .send(body)
+        .expect((r) => expect(r.status).toBeGreaterThanOrEqual(400));
+    }
+    const user = await owner.user.findUnique({
+      where: { id: school.users.teacher },
+    });
+    expect(user).toMatchObject({ isPlatformAdmin: false, phoneNumber: null });
   });
 
   it.each([
@@ -93,7 +143,11 @@ describe('sign-in and roles', () => {
       .post('/api/school/members')
       .set('Cookie', teacher)
       .set('x-school-slug', school.slug)
-      .send({ name: 'New Teacher', email: email('new.teacher', slug('roles')), role: 'teacher' })
+      .send({
+        name: 'New Teacher',
+        email: email('new.teacher', slug('roles')),
+        role: 'teacher',
+      })
       .expect(403);
 
     const admin = await signInWithEmail(app, email('admin', slug('roles')));
@@ -101,12 +155,20 @@ describe('sign-in and roles', () => {
       .post('/api/school/members')
       .set('Cookie', admin)
       .set('x-school-slug', school.slug)
-      .send({ name: 'New Teacher', email: email('new.teacher', slug('roles')), role: 'teacher' })
+      .send({
+        name: 'New Teacher',
+        email: email('new.teacher', slug('roles')),
+        role: 'teacher',
+      })
       .expect(201);
     expect(res.body.temporaryPassword).toEqual(expect.any(String));
 
     // The new teacher can sign in with the temporary password.
-    await signInWithEmail(app, email('new.teacher', slug('roles')), res.body.temporaryPassword);
+    await signInWithEmail(
+      app,
+      email('new.teacher', slug('roles')),
+      res.body.temporaryPassword,
+    );
 
     const logs = await request(server())
       .get('/api/school/audit-logs')
@@ -124,7 +186,11 @@ describe('sign-in and roles', () => {
     const admin = await signInWithEmail(app, email('admin', slug('roles')));
     for (const body of [
       { name: 'No contact', role: 'teacher' },
-      { name: 'Parent by email', email: email('p', slug('roles')), role: 'parent' },
+      {
+        name: 'Parent by email',
+        email: email('p', slug('roles')),
+        role: 'parent',
+      },
       { name: 'Bad role', email: email('b', slug('roles')), role: 'owner' },
     ]) {
       await request(server())

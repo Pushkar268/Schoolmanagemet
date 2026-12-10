@@ -42,3 +42,18 @@ describe('role permissions', () => {
     expect(merged).toContain('fees.read');
   });
 });
+
+describe('home screen areas', async () => {
+  const { areasFor } = await import('./areas.js');
+  it('shows parents fees but not users', () => {
+    const keys = areasFor(permissionsForRoles(['parent'])).map((a) => a.key);
+    expect(keys).toContain('fees');
+    expect(keys).not.toContain('users');
+  });
+  it('shows the school admin every area', async () => {
+    const { AREAS } = await import('./areas.js');
+    expect(areasFor(permissionsForRoles(['school_admin']))).toHaveLength(
+      AREAS.length,
+    );
+  });
+});

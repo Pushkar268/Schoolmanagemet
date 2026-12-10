@@ -1,6 +1,7 @@
 # foundation-skeleton (EM)
 
 Tasks, in order:
+
 1. Monorepo root, shared packages.
 2. API scaffold, Prisma schema, init migration with RLS and `school_app` role.
 3. Auth (Better Auth), guards, permissions, audit, platform and school routes, seed.

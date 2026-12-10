@@ -7,17 +7,11 @@ import {
   Post,
   Req,
 } from '@nestjs/common';
-import {
-  OTP_ROLES,
-  type SchoolContextResponse,
-} from '@school/types';
+import { OTP_ROLES, type SchoolContextResponse } from '@school/types';
 import { addMemberSchema } from '@school/validation';
 import { AuditService } from '../audit/audit.service.js';
 import { CurrentSchool, SchoolRoute } from '../common/decorators.js';
-import type {
-  AppRequest,
-  SchoolContext,
-} from '../common/request-context.js';
+import type { AppRequest, SchoolContext } from '../common/request-context.js';
 import { PrismaService } from '../database/prisma.service.js';
 import {
   findOrCreateEmailUser,

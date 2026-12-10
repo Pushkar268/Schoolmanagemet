@@ -32,7 +32,10 @@ export async function createSchool(
   const users: Record<string, string> = {};
   for (const p of people) {
     const user = p.login.startsWith('+')
-      ? await findOrCreatePhoneUser(prisma, { name: p.key, phoneNumber: p.login })
+      ? await findOrCreatePhoneUser(prisma, {
+          name: p.key,
+          phoneNumber: p.login,
+        })
       : await findOrCreateEmailUser(prisma, {
           name: p.key,
           email: p.login,

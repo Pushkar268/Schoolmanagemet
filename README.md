@@ -1,0 +1,112 @@
+# School Manager
+
+A multi-school management SaaS for schools in India: admissions, fees, attendance, academics and communication, on web for staff and on mobile for parents, students and teachers.
+
+This repository is the **foundation skeleton**: the monorepo, multi-school data separation, sign-in, roles and permissions, and automated checks. Feature modules are built on top of it, starting with admissions. The design is in the [architecture plan](https://claude.ai/artifact/MFecYo8e4D95h8Lx8BzqNf) and in [`.10x/`](.10x/) (spec, ADRs and role decisions).
+
+## What is inside
+
+| Path                  | What it is                                                              |
+| --------------------- | ----------------------------------------------------------------------- |
+| `apps/api`            | NestJS API on PostgreSQL (Prisma). Sign-in, schools, roles, audit log.  |
+| `apps/web`            | Next.js web app for staff, plus a parent/student web view.              |
+| `apps/mobile`         | Expo (React Native) app for parents, students and teachers.             |
+| `packages/types`      | Roles, permissions, product areas and API response types.               |
+| `packages/validation` | Zod schemas shared by all three apps (phone numbers, sign-in, members). |
+| `packages/ui`         | Shared colours and spacing.                                             |
+| `.10x/`               | Team decisions: spec, ADRs, status and reviews.                         |
+
+## How schools are kept apart
+
+Every school-owned row has a `school_id`, and two independent layers stop one school from seeing another's data:
+
+1. **The API** works out the school from the subdomain (`dps-noida.example.in`) or the `x-school-slug` header, checks the person has a role there, and gives the request a database client that adds the school to every query.
+2. **PostgreSQL Row-Level Security** only returns rows for the school set at the start of each transaction. The API connects as `school_app`, a role that cannot bypass these rules, so a query that forgets its filter returns nothing.
+
+Automated tests attack both layers on every pull request.
+
+## Roles
+
+| Role                   | Signs in with        | Can (today, and as modules arrive)                         |
+| ---------------------- | -------------------- | ---------------------------------------------------------- |
+| Platform admin (us)    | Email + password     | Onboard schools                                            |
+| School admin           | Email + password     | Everything in their school, including users and roles      |
+| Principal              | Email + password     | Read everything; approve admissions, concessions, results  |
+| Front office           | Email + password     | Admissions, student records, fee collection at the counter |
+| Back office (accounts) | Email + password     | Fee structures, concessions, refunds, staff records        |
+| Teacher                | Email + password     | Attendance, homework, marks for their classes              |
+| Student                | Mobile number + code | Their own timetable, homework, results                     |
+| Parent                 | Mobile number + code | Their children's fees, attendance, results                 |
+
+Roles are granted per school: the same person can be a teacher at one school and a parent at another. Each role is a bundle of permissions defined in [`packages/types/src/permissions.ts`](packages/types/src/permissions.ts). Nobody can sign themselves up; a school adds people.
+
+## Getting started
+
+You need Node.js 22, pnpm 10 and either Docker or a local PostgreSQL 16.
+
+```bash
+pnpm install
+
+# 1. Database
+docker compose up -d            # PostgreSQL (with the school_app role) and Redis
+cp apps/api/.env.example apps/api/.env
+pnpm db:migrate                 # apply migrations
+pnpm db:seed                    # demo school with one person in every role
+
+# 2. Run API and web together
+cp apps/web/.env.example apps/web/.env
+pnpm dev                        # API on :4000, web on :3000, mobile bundler on :8081
+```
+
+Without Docker, create the API's role once in your own PostgreSQL before migrating:
+
+```sql
+CREATE ROLE school_app LOGIN PASSWORD 'school_app' NOSUPERUSER NOBYPASSRLS;
+CREATE DATABASE school;
+CREATE DATABASE school_test;
+```
+
+### Demo sign-ins (after `pnpm db:seed`)
+
+Open http://localhost:3000. Staff password: `Password123!`
+
+| Role           | Sign in                                   |
+| -------------- | ----------------------------------------- |
+| School admin   | `admin@demo.school`                       |
+| Principal      | `principal@demo.school`                   |
+| Front office   | `frontoffice@demo.school`                 |
+| Back office    | `accounts@demo.school`                    |
+| Teacher        | `teacher@demo.school`                     |
+| Platform admin | `platform@school.dev`                     |
+| Parent         | `9800000001`, code printed in the API log |
+| Student        | `9800000002`, code printed in the API log |
+
+In development, sign-in codes are printed to the API log. In production the API refuses to send codes until an SMS gateway is connected.
+
+### Mobile
+
+```bash
+cp apps/mobile/.env.example apps/mobile/.env   # set your computer's LAN address
+pnpm --filter mobile dev
+```
+
+## Checks
+
+| Command                 | What it runs                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------- |
+| `pnpm lint`             | oxlint (API), ESLint (web, mobile), type checks for packages                          |
+| `pnpm typecheck`        | TypeScript in every app and package                                                   |
+| `pnpm test`             | Unit tests                                                                            |
+| `pnpm test:integration` | API tests against PostgreSQL (`school_test` database), including cross-school attacks |
+| `pnpm build`            | Builds the API, web app and packages                                                  |
+| `pnpm format:check`     | Prettier                                                                              |
+
+GitHub Actions runs all of these on every pull request (`.github/workflows/ci.yml`).
+
+## Adding a module
+
+Read [`AGENTS.md`](AGENTS.md). In short: one folder per module under `apps/api/src`, `@SchoolRoute('<permission>')` on every route, `school_id` plus a Row-Level Security policy on every new table, shared Zod schemas in `packages/validation`, and an audit entry for changes to money, marks, admissions and roles.
+
+## Not built yet
+
+SMS/WhatsApp gateway, second-factor codes for admin, principal and accounts, invite emails (new staff get a temporary password shown once), staging and production deployment, background jobs. See [`.10x/status.md`](.10x/status.md).

@@ -77,7 +77,8 @@ export function scopeArgs(
   }
   if (operation === 'create' || operation === 'upsert') {
     if (operation === 'create') scoped.data = withSchool(scoped.data, schoolId);
-    if (operation === 'upsert') scoped.create = withSchool(scoped.create, schoolId);
+    if (operation === 'upsert')
+      scoped.create = withSchool(scoped.create, schoolId);
   }
   if (operation === 'createMany' || operation === 'createManyAndReturn') {
     const rows = scoped.data;

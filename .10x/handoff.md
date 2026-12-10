@@ -1,8 +1,13 @@
 # Handoff
 
-From: SDE (API) -> SDE (web, mobile)
+## Current
 
-- API is complete for the skeleton: see `apps/api/README.md` for routes.
-- Web must call the API through `/api/*` (Next.js rewrite) and send `x-school-slug` for school routes.
-- Mobile uses `@better-auth/expo` with SecureStore; base URL from `EXPO_PUBLIC_API_URL`.
-- Demo logins come from `pnpm db:seed` (password `Password123!`, parent `+919800000001`, student `+919800000002`; codes appear in the API log).
+From: QA + Security -> next feature team (admissions)
+
+- Skeleton is ready for review. Follow `AGENTS.md` for every new module: `@SchoolRoute(permission)`, `ctx.db` only, RLS policy per table, cross-school test per route, audit entries for admissions changes.
+- Permissions for admissions already exist: `admissions.read`, `admissions.manage` (front office, school admin), `admissions.approve` (principal, school admin).
+- Open security items: `.10x/decisions/security/foundation-skeleton.md`.
+
+## History
+
+- SDE (API) -> SDE (web, mobile): API complete; web uses the `/api` rewrite; mobile uses SecureStore.

@@ -3,7 +3,14 @@ import request from 'supertest';
 import type { PrismaClient } from '../src/generated/prisma/client.js';
 import { findOrCreateEmailUser } from '../src/users/accounts.js';
 import { createSchool } from './fixtures.js';
-import { PASSWORD, createTestApp, ownerClient, signInWithEmail, email, slug } from './helpers.js';
+import {
+  PASSWORD,
+  createTestApp,
+  ownerClient,
+  signInWithEmail,
+  email,
+  slug,
+} from './helpers.js';
 
 describe('platform admin', () => {
   let app: INestApplication;
@@ -21,7 +28,11 @@ describe('platform admin', () => {
       data: { isPlatformAdmin: true },
     });
     await createSchool(owner, slug('plat-existing'), [
-      { key: 'admin', login: email('admin', slug('plat-existing')), role: 'school_admin' },
+      {
+        key: 'admin',
+        login: email('admin', slug('plat-existing')),
+        role: 'school_admin',
+      },
     ]);
     ({ app } = await createTestApp());
   });
@@ -32,7 +43,10 @@ describe('platform admin', () => {
   });
 
   it('school admins cannot use platform routes', async () => {
-    const cookie = await signInWithEmail(app, email('admin', slug('plat-existing')));
+    const cookie = await signInWithEmail(
+      app,
+      email('admin', slug('plat-existing')),
+    );
     await request(app.getHttpServer())
       .get('/api/platform/schools')
       .set('Cookie', cookie)
@@ -47,7 +61,10 @@ describe('platform admin', () => {
       .send({
         name: 'Green Valley School',
         slug: slug('green-valley'),
-        admin: { name: 'GV Admin', email: email('admin', slug('green-valley')) },
+        admin: {
+          name: 'GV Admin',
+          email: email('admin', slug('green-valley')),
+        },
       })
       .expect(201);
 

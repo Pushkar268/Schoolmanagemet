@@ -31,11 +31,23 @@ describe('tenant isolation', () => {
     owner = ownerClient();
     appRole = appRoleClient();
     a = await createSchool(owner, slug('iso-a'), [
-      { key: 'adminA', login: email('admin', slug('iso-a')), role: 'school_admin' },
-      { key: 'teacherA', login: email('teacher', slug('iso-a')), role: 'teacher' },
+      {
+        key: 'adminA',
+        login: email('admin', slug('iso-a')),
+        role: 'school_admin',
+      },
+      {
+        key: 'teacherA',
+        login: email('teacher', slug('iso-a')),
+        role: 'teacher',
+      },
     ]);
     b = await createSchool(owner, slug('iso-b'), [
-      { key: 'adminB', login: email('admin', slug('iso-b')), role: 'school_admin' },
+      {
+        key: 'adminB',
+        login: email('admin', slug('iso-b')),
+        role: 'school_admin',
+      },
     ]);
     ({ app } = await createTestApp());
   });
@@ -58,7 +70,10 @@ describe('tenant isolation', () => {
     it.each(schoolRoutes)(
       '%s %s refuses an admin of another school',
       async (method, path) => {
-        const cookie = await signInWithEmail(app, email('admin', slug('iso-a')));
+        const cookie = await signInWithEmail(
+          app,
+          email('admin', slug('iso-a')),
+        );
         await request(app.getHttpServer())
           [method](path)
           .set('Cookie', cookie)
@@ -105,7 +120,10 @@ describe('tenant isolation', () => {
     });
 
     it('/me lists only the schools the person belongs to', async () => {
-      const cookie = await signInWithEmail(app, email('teacher', slug('iso-a')));
+      const cookie = await signInWithEmail(
+        app,
+        email('teacher', slug('iso-a')),
+      );
       const res = await request(app.getHttpServer())
         .get('/api/me')
         .set('Cookie', cookie)

@@ -29,7 +29,13 @@ export class PlatformController {
   async listSchools() {
     return this.prisma.school.findMany({
       orderBy: { createdAt: 'desc' },
-      select: { id: true, slug: true, name: true, status: true, createdAt: true },
+      select: {
+        id: true,
+        slug: true,
+        name: true,
+        status: true,
+        createdAt: true,
+      },
     });
   }
 
