@@ -132,6 +132,151 @@ describe('tenant isolation', () => {
     await dbB.schoolCounter.create({
       data: { schoolId: b.id, key: 'admission:x', value: 1 },
     });
+    // A year of fees for B's student, touching every fee table.
+    const head = await dbB.feeHead.create({
+      data: { schoolId: b.id, name: 'Tuition' },
+    });
+    const structure = await dbB.feeStructure.create({
+      data: {
+        schoolId: b.id,
+        name: 'Class 1 fees',
+        academicYearId: sb.yearId,
+        classId: sb.classId,
+      },
+    });
+    const instalment = await dbB.feeInstalment.create({
+      data: {
+        schoolId: b.id,
+        structureId: structure.id,
+        name: 'Term 1',
+        dueDate: new Date('2026-04-10'),
+      },
+    });
+    await dbB.feeStructureItem.create({
+      data: {
+        schoolId: b.id,
+        structureId: structure.id,
+        instalmentId: instalment.id,
+        feeHeadId: head.id,
+        amountPaise: 100000,
+      },
+    });
+    const concession = await dbB.feeConcession.create({
+      data: {
+        schoolId: b.id,
+        studentId: student.id,
+        academicYearId: sb.yearId,
+        category: 'sibling',
+        kind: 'percent',
+        value: 10,
+        reason: 'Sibling',
+        requestedById: b.users.adminB!,
+      },
+    });
+    const invoice = await dbB.invoice.create({
+      data: {
+        schoolId: b.id,
+        invoiceNumber: 'INV-B-1',
+        studentId: student.id,
+        academicYearId: sb.yearId,
+        instalmentId: instalment.id,
+        dueDate: new Date('2026-04-10'),
+        totalPaise: 100000,
+        paidPaise: 50000,
+        status: 'partially_paid',
+      },
+    });
+    await dbB.invoiceLine.create({
+      data: {
+        schoolId: b.id,
+        invoiceId: invoice.id,
+        feeHeadId: head.id,
+        description: 'Tuition',
+        amountPaise: 100000,
+      },
+    });
+    const payment = await dbB.payment.create({
+      data: {
+        schoolId: b.id,
+        receiptNumber: 'RCT-B-1',
+        studentId: student.id,
+        amountPaise: 50000,
+        method: 'cash',
+        receivedOn: new Date('2026-04-05'),
+        collectedById: b.users.adminB!,
+      },
+    });
+    await dbB.paymentAllocation.create({
+      data: {
+        schoolId: b.id,
+        paymentId: payment.id,
+        invoiceId: invoice.id,
+        amountPaise: 50000,
+      },
+    });
+    await dbB.paymentReversal.create({
+      data: {
+        schoolId: b.id,
+        paymentId: payment.id,
+        kind: 'refund',
+        amountPaise: 1,
+        reason: 'Test',
+        createdById: b.users.adminB!,
+      },
+    });
+    await dbB.payment.update({
+      where: { id: payment.id },
+      data: { reversedPaise: 1 },
+    });
+    await dbB.paymentAllocation.updateMany({
+      where: { paymentId: payment.id },
+      data: { reversedPaise: 1 },
+    });
+    await dbB.invoice.update({
+      where: { id: invoice.id },
+      data: { paidPaise: 49999 },
+    });
+    const order = await dbB.paymentOrder.create({
+      data: {
+        schoolId: b.id,
+        studentId: student.id,
+        provider: 'test',
+        gatewayOrderId: `test_order_${crypto.randomUUID()}`,
+        amountPaise: 50001,
+        createdById: b.users.adminB!,
+      },
+    });
+    await dbB.paymentOrderInvoice.create({
+      data: {
+        schoolId: b.id,
+        orderId: order.id,
+        invoiceId: invoice.id,
+        amountPaise: 50001,
+      },
+    });
+    await dbB.gatewayEvent.create({
+      data: {
+        schoolId: b.id,
+        provider: 'razorpay',
+        eventId: `evt_${crypto.randomUUID()}`,
+        eventType: 'payment.failed',
+      },
+    });
+    await dbB.paymentGatewaySetting.create({
+      data: {
+        schoolId: b.id,
+        provider: 'test',
+        enabled: true,
+        updatedById: b.users.adminB!,
+      },
+    });
+    Object.assign(bRows, {
+      feeStructure: structure.id,
+      concession: concession.id,
+      invoice: invoice.id,
+      payment: payment.id,
+      order: order.id,
+    });
     Object.assign(bRows, {
       enquiry: enquiry.id,
       application: application.id,
@@ -194,6 +339,40 @@ describe('tenant isolation', () => {
       ['post', `/api/school/students/${ID}/documents`],
       ['get', `/api/school/students/${ID}/documents/${ID}/file`],
       ['post', `/api/school/students/${ID}/documents/${ID}/verify`],
+      // Fees
+      ['get', '/api/school/fees/setup/heads'],
+      ['post', '/api/school/fees/setup/heads'],
+      ['patch', `/api/school/fees/setup/heads/${ID}`],
+      ['get', '/api/school/fees/setup/structures'],
+      ['post', '/api/school/fees/setup/structures'],
+      ['get', `/api/school/fees/setup/structures/${ID}`],
+      ['patch', `/api/school/fees/setup/structures/${ID}`],
+      ['post', `/api/school/fees/setup/structures/${ID}/instalments`],
+      ['delete', `/api/school/fees/setup/instalments/${ID}`],
+      ['post', `/api/school/fees/setup/structures/${ID}/items`],
+      ['patch', `/api/school/fees/setup/items/${ID}`],
+      ['delete', `/api/school/fees/setup/items/${ID}`],
+      ['post', `/api/school/fees/setup/structures/${ID}/generate-invoices`],
+      ['get', '/api/school/fees/summary'],
+      ['get', '/api/school/fees/invoices'],
+      ['get', `/api/school/fees/invoices/${ID}`],
+      ['post', `/api/school/fees/invoices/${ID}/cancel`],
+      ['post', '/api/school/fees/late-fines'],
+      ['get', `/api/school/fees/students/${ID}/ledger`],
+      ['get', '/api/school/fees/concessions'],
+      ['post', '/api/school/fees/concessions'],
+      ['post', `/api/school/fees/concessions/${ID}/decision`],
+      ['post', '/api/school/fees/payments'],
+      ['get', `/api/school/fees/payments/${ID}`],
+      ['post', `/api/school/fees/payments/${ID}/reversals`],
+      ['get', '/api/school/fees/reports/dues'],
+      ['get', '/api/school/fees/reports/collections'],
+      ['get', '/api/school/fees/settings/gateway'],
+      ['put', '/api/school/fees/settings/gateway'],
+      ['get', '/api/school/my-fees'],
+      ['post', '/api/school/my-fees/orders'],
+      ['post', `/api/school/my-fees/orders/${ID}/confirm`],
+      ['post', `/api/school/my-fees/orders/${ID}/test-complete`],
     ] as const;
 
     it.each(schoolRoutes)(
@@ -226,7 +405,7 @@ describe('tenant isolation', () => {
           ),
         );
       const tested = new Set(schoolRoutes.map(([m, p]) => `${m} ${p}`));
-      expect(routes.length).toBeGreaterThan(30);
+      expect(routes.length).toBeGreaterThan(60);
       expect(routes.filter((r) => !tested.has(r))).toEqual([]);
     });
 
@@ -301,6 +480,89 @@ describe('tenant isolation', () => {
         where: { id: bRows.application },
       });
       expect(untouched.status).toBe('approved');
+    });
+
+    it("never lets one school's staff read or move another school's money", async () => {
+      const cookie = await signInWithEmail(app, email('admin', slug('iso-a')));
+      const call = (method: 'get' | 'post', path: string, body?: object) =>
+        request(app.getHttpServer())
+          [method](path)
+          .set('Cookie', cookie)
+          .set('x-school-slug', a.slug)
+          .send(body);
+      await call('get', `/api/school/fees/invoices/${bRows.invoice}`).expect(
+        404,
+      );
+      await call('get', `/api/school/fees/payments/${bRows.payment}`).expect(
+        404,
+      );
+      await call(
+        'get',
+        `/api/school/fees/students/${bRows.student}/ledger`,
+      ).expect(404);
+      await call(
+        'get',
+        `/api/school/fees/setup/structures/${bRows.feeStructure}`,
+      ).expect(404);
+      const invoices = await call('get', '/api/school/fees/invoices').expect(
+        200,
+      );
+      expect(invoices.body.total).toBe(0);
+      const dues = await call('get', '/api/school/fees/reports/dues').expect(
+        200,
+      );
+      expect(dues.body.students).toEqual([]);
+      const summary = await call('get', '/api/school/fees/summary').expect(200);
+      expect(summary.body.outstandingPaise).toBe(0);
+
+      await call('post', '/api/school/fees/payments', {
+        studentId: bRows.student,
+        amountPaise: 100,
+        method: 'cash',
+      }).expect(400);
+      await call(
+        'post',
+        `/api/school/fees/payments/${bRows.payment}/reversals`,
+        {
+          kind: 'refund',
+          amountPaise: 100,
+          reason: 'Cross-school',
+        },
+      ).expect(404);
+      await call('post', `/api/school/fees/invoices/${bRows.invoice}/cancel`, {
+        reason: 'Cross-school',
+      }).expect(404);
+      await call(
+        'post',
+        `/api/school/fees/concessions/${bRows.concession}/decision`,
+        {
+          decision: 'approved',
+        },
+      ).expect(404);
+      await call('post', '/api/school/fees/concessions', {
+        studentId: bRows.student,
+        academicYearId: sb.yearId,
+        category: 'merit',
+        kind: 'percent',
+        value: 50,
+        reason: 'Cross-school',
+      }).expect(400);
+      await call(
+        'post',
+        `/api/school/fees/setup/structures/${bRows.feeStructure}/generate-invoices`,
+      ).expect(404);
+
+      const untouched = await owner.invoice.findUniqueOrThrow({
+        where: { id: bRows.invoice },
+      });
+      expect(untouched).toMatchObject({
+        paidPaise: 49999,
+        status: 'partially_paid',
+      });
+      const concession = await owner.feeConcession.findUniqueOrThrow({
+        where: { id: bRows.concession },
+      });
+      expect(concession.status).toBe('requested');
     });
 
     it('resolves the school from the subdomain as well', async () => {
@@ -402,6 +664,20 @@ describe('tenant isolation', () => {
       'enrolments',
       'documents',
       'school_counters',
+      'fee_heads',
+      'fee_structures',
+      'fee_instalments',
+      'fee_structure_items',
+      'fee_concessions',
+      'invoices',
+      'invoice_lines',
+      'payments',
+      'payment_allocations',
+      'payment_reversals',
+      'payment_orders',
+      'payment_order_invoices',
+      'gateway_events',
+      'payment_gateway_settings',
     ];
 
     it.each(NEW_TABLES)('%s has forced row-level security', async (table) => {

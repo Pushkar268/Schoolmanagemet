@@ -61,6 +61,7 @@ export const AREAS: readonly Area[] = [
     description: 'Invoices, payments, receipts and dues',
     permission: 'fees.read',
     phase: 2,
+    href: '/fees',
   },
   {
     key: 'attendance',
@@ -112,4 +113,4 @@ export function areasFor(permissions: readonly Permission[]): Area[] {
 }
 
 /** The last phase that has been built. Areas after it are not ready yet. */
-export const BUILT_PHASE = 1;
+export const BUILT_PHASE = 2;

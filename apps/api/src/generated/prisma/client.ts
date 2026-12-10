@@ -136,3 +136,73 @@ export type Document = Prisma.DocumentModel
  * 
  */
 export type SchoolCounter = Prisma.SchoolCounterModel
+/**
+ * Model FeeHead
+ * 
+ */
+export type FeeHead = Prisma.FeeHeadModel
+/**
+ * Model FeeStructure
+ * 
+ */
+export type FeeStructure = Prisma.FeeStructureModel
+/**
+ * Model FeeInstalment
+ * 
+ */
+export type FeeInstalment = Prisma.FeeInstalmentModel
+/**
+ * Model FeeStructureItem
+ * 
+ */
+export type FeeStructureItem = Prisma.FeeStructureItemModel
+/**
+ * Model FeeConcession
+ * 
+ */
+export type FeeConcession = Prisma.FeeConcessionModel
+/**
+ * Model Invoice
+ * 
+ */
+export type Invoice = Prisma.InvoiceModel
+/**
+ * Model InvoiceLine
+ * 
+ */
+export type InvoiceLine = Prisma.InvoiceLineModel
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel
+/**
+ * Model PaymentAllocation
+ * 
+ */
+export type PaymentAllocation = Prisma.PaymentAllocationModel
+/**
+ * Model PaymentReversal
+ * 
+ */
+export type PaymentReversal = Prisma.PaymentReversalModel
+/**
+ * Model PaymentOrder
+ * 
+ */
+export type PaymentOrder = Prisma.PaymentOrderModel
+/**
+ * Model PaymentOrderInvoice
+ * 
+ */
+export type PaymentOrderInvoice = Prisma.PaymentOrderInvoiceModel
+/**
+ * Model GatewayEvent
+ * 
+ */
+export type GatewayEvent = Prisma.GatewayEventModel
+/**
+ * Model PaymentGatewaySetting
+ * 
+ */
+export type PaymentGatewaySetting = Prisma.PaymentGatewaySettingModel

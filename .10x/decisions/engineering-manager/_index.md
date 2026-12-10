@@ -2,4 +2,4 @@
 
 Sequence agreed with the person: 1 architecture plan (done), 2 skeleton (this), 3 admissions module.
 
-Active features: `foundation-skeleton`, `admissions-and-records`
+Active features: `foundation-skeleton`, `admissions-and-records`, `fees-and-payments`

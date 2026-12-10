@@ -204,6 +204,20 @@ export type SchoolWhereInput = {
   enrolments?: Prisma.EnrolmentListRelationFilter
   documents?: Prisma.DocumentListRelationFilter
   counters?: Prisma.SchoolCounterListRelationFilter
+  feeHeads?: Prisma.FeeHeadListRelationFilter
+  feeStructures?: Prisma.FeeStructureListRelationFilter
+  feeInstalments?: Prisma.FeeInstalmentListRelationFilter
+  feeStructureItems?: Prisma.FeeStructureItemListRelationFilter
+  feeConcessions?: Prisma.FeeConcessionListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
+  invoiceLines?: Prisma.InvoiceLineListRelationFilter
+  payments?: Prisma.PaymentListRelationFilter
+  paymentAllocations?: Prisma.PaymentAllocationListRelationFilter
+  paymentReversals?: Prisma.PaymentReversalListRelationFilter
+  paymentOrders?: Prisma.PaymentOrderListRelationFilter
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceListRelationFilter
+  gatewayEvents?: Prisma.GatewayEventListRelationFilter
+  paymentGatewaySetting?: Prisma.XOR<Prisma.PaymentGatewaySettingNullableScalarRelationFilter, Prisma.PaymentGatewaySettingWhereInput> | null
 }
 
 export type SchoolOrderByWithRelationInput = {
@@ -227,6 +241,20 @@ export type SchoolOrderByWithRelationInput = {
   enrolments?: Prisma.EnrolmentOrderByRelationAggregateInput
   documents?: Prisma.DocumentOrderByRelationAggregateInput
   counters?: Prisma.SchoolCounterOrderByRelationAggregateInput
+  feeHeads?: Prisma.FeeHeadOrderByRelationAggregateInput
+  feeStructures?: Prisma.FeeStructureOrderByRelationAggregateInput
+  feeInstalments?: Prisma.FeeInstalmentOrderByRelationAggregateInput
+  feeStructureItems?: Prisma.FeeStructureItemOrderByRelationAggregateInput
+  feeConcessions?: Prisma.FeeConcessionOrderByRelationAggregateInput
+  invoices?: Prisma.InvoiceOrderByRelationAggregateInput
+  invoiceLines?: Prisma.InvoiceLineOrderByRelationAggregateInput
+  payments?: Prisma.PaymentOrderByRelationAggregateInput
+  paymentAllocations?: Prisma.PaymentAllocationOrderByRelationAggregateInput
+  paymentReversals?: Prisma.PaymentReversalOrderByRelationAggregateInput
+  paymentOrders?: Prisma.PaymentOrderOrderByRelationAggregateInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceOrderByRelationAggregateInput
+  gatewayEvents?: Prisma.GatewayEventOrderByRelationAggregateInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingOrderByWithRelationInput
 }
 
 export type SchoolWhereUniqueInput = Prisma.AtLeast<{
@@ -253,6 +281,20 @@ export type SchoolWhereUniqueInput = Prisma.AtLeast<{
   enrolments?: Prisma.EnrolmentListRelationFilter
   documents?: Prisma.DocumentListRelationFilter
   counters?: Prisma.SchoolCounterListRelationFilter
+  feeHeads?: Prisma.FeeHeadListRelationFilter
+  feeStructures?: Prisma.FeeStructureListRelationFilter
+  feeInstalments?: Prisma.FeeInstalmentListRelationFilter
+  feeStructureItems?: Prisma.FeeStructureItemListRelationFilter
+  feeConcessions?: Prisma.FeeConcessionListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
+  invoiceLines?: Prisma.InvoiceLineListRelationFilter
+  payments?: Prisma.PaymentListRelationFilter
+  paymentAllocations?: Prisma.PaymentAllocationListRelationFilter
+  paymentReversals?: Prisma.PaymentReversalListRelationFilter
+  paymentOrders?: Prisma.PaymentOrderListRelationFilter
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceListRelationFilter
+  gatewayEvents?: Prisma.GatewayEventListRelationFilter
+  paymentGatewaySetting?: Prisma.XOR<Prisma.PaymentGatewaySettingNullableScalarRelationFilter, Prisma.PaymentGatewaySettingWhereInput> | null
 }, "id" | "slug">
 
 export type SchoolOrderByWithAggregationInput = {
@@ -300,6 +342,20 @@ export type SchoolCreateInput = {
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateInput = {
@@ -323,6 +379,20 @@ export type SchoolUncheckedCreateInput = {
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUpdateInput = {
@@ -346,6 +416,20 @@ export type SchoolUpdateInput = {
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateInput = {
@@ -369,6 +453,20 @@ export type SchoolUncheckedUpdateInput = {
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateManyInput = {
@@ -645,6 +743,202 @@ export type SchoolUpdateOneRequiredWithoutCountersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutCountersInput, Prisma.SchoolUpdateWithoutCountersInput>, Prisma.SchoolUncheckedUpdateWithoutCountersInput>
 }
 
+export type SchoolCreateNestedOneWithoutFeeHeadsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutFeeHeadsInput, Prisma.SchoolUncheckedCreateWithoutFeeHeadsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutFeeHeadsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutFeeHeadsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutFeeHeadsInput, Prisma.SchoolUncheckedCreateWithoutFeeHeadsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutFeeHeadsInput
+  upsert?: Prisma.SchoolUpsertWithoutFeeHeadsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutFeeHeadsInput, Prisma.SchoolUpdateWithoutFeeHeadsInput>, Prisma.SchoolUncheckedUpdateWithoutFeeHeadsInput>
+}
+
+export type SchoolCreateNestedOneWithoutFeeStructuresInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutFeeStructuresInput, Prisma.SchoolUncheckedCreateWithoutFeeStructuresInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutFeeStructuresInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutFeeStructuresNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutFeeStructuresInput, Prisma.SchoolUncheckedCreateWithoutFeeStructuresInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutFeeStructuresInput
+  upsert?: Prisma.SchoolUpsertWithoutFeeStructuresInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutFeeStructuresInput, Prisma.SchoolUpdateWithoutFeeStructuresInput>, Prisma.SchoolUncheckedUpdateWithoutFeeStructuresInput>
+}
+
+export type SchoolCreateNestedOneWithoutFeeInstalmentsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutFeeInstalmentsInput, Prisma.SchoolUncheckedCreateWithoutFeeInstalmentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutFeeInstalmentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutFeeInstalmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutFeeInstalmentsInput, Prisma.SchoolUncheckedCreateWithoutFeeInstalmentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutFeeInstalmentsInput
+  upsert?: Prisma.SchoolUpsertWithoutFeeInstalmentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutFeeInstalmentsInput, Prisma.SchoolUpdateWithoutFeeInstalmentsInput>, Prisma.SchoolUncheckedUpdateWithoutFeeInstalmentsInput>
+}
+
+export type SchoolCreateNestedOneWithoutFeeStructureItemsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutFeeStructureItemsInput, Prisma.SchoolUncheckedCreateWithoutFeeStructureItemsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutFeeStructureItemsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutFeeStructureItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutFeeStructureItemsInput, Prisma.SchoolUncheckedCreateWithoutFeeStructureItemsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutFeeStructureItemsInput
+  upsert?: Prisma.SchoolUpsertWithoutFeeStructureItemsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutFeeStructureItemsInput, Prisma.SchoolUpdateWithoutFeeStructureItemsInput>, Prisma.SchoolUncheckedUpdateWithoutFeeStructureItemsInput>
+}
+
+export type SchoolCreateNestedOneWithoutFeeConcessionsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutFeeConcessionsInput, Prisma.SchoolUncheckedCreateWithoutFeeConcessionsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutFeeConcessionsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutFeeConcessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutFeeConcessionsInput, Prisma.SchoolUncheckedCreateWithoutFeeConcessionsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutFeeConcessionsInput
+  upsert?: Prisma.SchoolUpsertWithoutFeeConcessionsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutFeeConcessionsInput, Prisma.SchoolUpdateWithoutFeeConcessionsInput>, Prisma.SchoolUncheckedUpdateWithoutFeeConcessionsInput>
+}
+
+export type SchoolCreateNestedOneWithoutInvoicesInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutInvoicesInput, Prisma.SchoolUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutInvoicesInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutInvoicesInput, Prisma.SchoolUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutInvoicesInput
+  upsert?: Prisma.SchoolUpsertWithoutInvoicesInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutInvoicesInput, Prisma.SchoolUpdateWithoutInvoicesInput>, Prisma.SchoolUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type SchoolCreateNestedOneWithoutInvoiceLinesInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutInvoiceLinesInput, Prisma.SchoolUncheckedCreateWithoutInvoiceLinesInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutInvoiceLinesInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutInvoiceLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutInvoiceLinesInput, Prisma.SchoolUncheckedCreateWithoutInvoiceLinesInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutInvoiceLinesInput
+  upsert?: Prisma.SchoolUpsertWithoutInvoiceLinesInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutInvoiceLinesInput, Prisma.SchoolUpdateWithoutInvoiceLinesInput>, Prisma.SchoolUncheckedUpdateWithoutInvoiceLinesInput>
+}
+
+export type SchoolCreateNestedOneWithoutPaymentsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentsInput, Prisma.SchoolUncheckedCreateWithoutPaymentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPaymentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentsInput, Prisma.SchoolUncheckedCreateWithoutPaymentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPaymentsInput
+  upsert?: Prisma.SchoolUpsertWithoutPaymentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutPaymentsInput, Prisma.SchoolUpdateWithoutPaymentsInput>, Prisma.SchoolUncheckedUpdateWithoutPaymentsInput>
+}
+
+export type SchoolCreateNestedOneWithoutPaymentAllocationsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentAllocationsInput, Prisma.SchoolUncheckedCreateWithoutPaymentAllocationsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPaymentAllocationsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutPaymentAllocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentAllocationsInput, Prisma.SchoolUncheckedCreateWithoutPaymentAllocationsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPaymentAllocationsInput
+  upsert?: Prisma.SchoolUpsertWithoutPaymentAllocationsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutPaymentAllocationsInput, Prisma.SchoolUpdateWithoutPaymentAllocationsInput>, Prisma.SchoolUncheckedUpdateWithoutPaymentAllocationsInput>
+}
+
+export type SchoolCreateNestedOneWithoutPaymentReversalsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentReversalsInput, Prisma.SchoolUncheckedCreateWithoutPaymentReversalsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPaymentReversalsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutPaymentReversalsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentReversalsInput, Prisma.SchoolUncheckedCreateWithoutPaymentReversalsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPaymentReversalsInput
+  upsert?: Prisma.SchoolUpsertWithoutPaymentReversalsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutPaymentReversalsInput, Prisma.SchoolUpdateWithoutPaymentReversalsInput>, Prisma.SchoolUncheckedUpdateWithoutPaymentReversalsInput>
+}
+
+export type SchoolCreateNestedOneWithoutPaymentOrdersInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentOrdersInput, Prisma.SchoolUncheckedCreateWithoutPaymentOrdersInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPaymentOrdersInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutPaymentOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentOrdersInput, Prisma.SchoolUncheckedCreateWithoutPaymentOrdersInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPaymentOrdersInput
+  upsert?: Prisma.SchoolUpsertWithoutPaymentOrdersInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutPaymentOrdersInput, Prisma.SchoolUpdateWithoutPaymentOrdersInput>, Prisma.SchoolUncheckedUpdateWithoutPaymentOrdersInput>
+}
+
+export type SchoolCreateNestedOneWithoutPaymentOrderInvoicesInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentOrderInvoicesInput, Prisma.SchoolUncheckedCreateWithoutPaymentOrderInvoicesInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPaymentOrderInvoicesInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutPaymentOrderInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentOrderInvoicesInput, Prisma.SchoolUncheckedCreateWithoutPaymentOrderInvoicesInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPaymentOrderInvoicesInput
+  upsert?: Prisma.SchoolUpsertWithoutPaymentOrderInvoicesInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutPaymentOrderInvoicesInput, Prisma.SchoolUpdateWithoutPaymentOrderInvoicesInput>, Prisma.SchoolUncheckedUpdateWithoutPaymentOrderInvoicesInput>
+}
+
+export type SchoolCreateNestedOneWithoutGatewayEventsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutGatewayEventsInput, Prisma.SchoolUncheckedCreateWithoutGatewayEventsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutGatewayEventsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutGatewayEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutGatewayEventsInput, Prisma.SchoolUncheckedCreateWithoutGatewayEventsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutGatewayEventsInput
+  upsert?: Prisma.SchoolUpsertWithoutGatewayEventsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutGatewayEventsInput, Prisma.SchoolUpdateWithoutGatewayEventsInput>, Prisma.SchoolUncheckedUpdateWithoutGatewayEventsInput>
+}
+
+export type SchoolCreateNestedOneWithoutPaymentGatewaySettingInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentGatewaySettingInput, Prisma.SchoolUncheckedCreateWithoutPaymentGatewaySettingInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPaymentGatewaySettingInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutPaymentGatewaySettingNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentGatewaySettingInput, Prisma.SchoolUncheckedCreateWithoutPaymentGatewaySettingInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutPaymentGatewaySettingInput
+  upsert?: Prisma.SchoolUpsertWithoutPaymentGatewaySettingInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutPaymentGatewaySettingInput, Prisma.SchoolUpdateWithoutPaymentGatewaySettingInput>, Prisma.SchoolUncheckedUpdateWithoutPaymentGatewaySettingInput>
+}
+
 export type SchoolCreateWithoutMembershipsInput = {
   id?: string
   slug: string
@@ -665,6 +959,20 @@ export type SchoolCreateWithoutMembershipsInput = {
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutMembershipsInput = {
@@ -687,6 +995,20 @@ export type SchoolUncheckedCreateWithoutMembershipsInput = {
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutMembershipsInput = {
@@ -725,6 +1047,20 @@ export type SchoolUpdateWithoutMembershipsInput = {
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutMembershipsInput = {
@@ -747,6 +1083,20 @@ export type SchoolUncheckedUpdateWithoutMembershipsInput = {
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutModulesInput = {
@@ -769,6 +1119,20 @@ export type SchoolCreateWithoutModulesInput = {
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutModulesInput = {
@@ -791,6 +1155,20 @@ export type SchoolUncheckedCreateWithoutModulesInput = {
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutModulesInput = {
@@ -829,6 +1207,20 @@ export type SchoolUpdateWithoutModulesInput = {
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutModulesInput = {
@@ -851,6 +1243,20 @@ export type SchoolUncheckedUpdateWithoutModulesInput = {
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAuditLogsInput = {
@@ -873,6 +1279,20 @@ export type SchoolCreateWithoutAuditLogsInput = {
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAuditLogsInput = {
@@ -895,6 +1315,20 @@ export type SchoolUncheckedCreateWithoutAuditLogsInput = {
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAuditLogsInput = {
@@ -933,6 +1367,20 @@ export type SchoolUpdateWithoutAuditLogsInput = {
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAuditLogsInput = {
@@ -955,6 +1403,20 @@ export type SchoolUncheckedUpdateWithoutAuditLogsInput = {
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicYearsInput = {
@@ -977,6 +1439,20 @@ export type SchoolCreateWithoutAcademicYearsInput = {
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicYearsInput = {
@@ -999,6 +1475,20 @@ export type SchoolUncheckedCreateWithoutAcademicYearsInput = {
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicYearsInput = {
@@ -1037,6 +1527,20 @@ export type SchoolUpdateWithoutAcademicYearsInput = {
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicYearsInput = {
@@ -1059,6 +1563,20 @@ export type SchoolUncheckedUpdateWithoutAcademicYearsInput = {
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutClassesInput = {
@@ -1081,6 +1599,20 @@ export type SchoolCreateWithoutClassesInput = {
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutClassesInput = {
@@ -1103,6 +1635,20 @@ export type SchoolUncheckedCreateWithoutClassesInput = {
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutClassesInput = {
@@ -1141,6 +1687,20 @@ export type SchoolUpdateWithoutClassesInput = {
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutClassesInput = {
@@ -1163,6 +1723,20 @@ export type SchoolUncheckedUpdateWithoutClassesInput = {
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSectionsInput = {
@@ -1185,6 +1759,20 @@ export type SchoolCreateWithoutSectionsInput = {
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSectionsInput = {
@@ -1207,6 +1795,20 @@ export type SchoolUncheckedCreateWithoutSectionsInput = {
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSectionsInput = {
@@ -1245,6 +1847,20 @@ export type SchoolUpdateWithoutSectionsInput = {
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSectionsInput = {
@@ -1267,6 +1883,20 @@ export type SchoolUncheckedUpdateWithoutSectionsInput = {
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutEnquiriesInput = {
@@ -1289,6 +1919,20 @@ export type SchoolCreateWithoutEnquiriesInput = {
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutEnquiriesInput = {
@@ -1311,6 +1955,20 @@ export type SchoolUncheckedCreateWithoutEnquiriesInput = {
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutEnquiriesInput = {
@@ -1349,6 +2007,20 @@ export type SchoolUpdateWithoutEnquiriesInput = {
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutEnquiriesInput = {
@@ -1371,6 +2043,20 @@ export type SchoolUncheckedUpdateWithoutEnquiriesInput = {
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutApplicationsInput = {
@@ -1393,6 +2079,20 @@ export type SchoolCreateWithoutApplicationsInput = {
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutApplicationsInput = {
@@ -1415,6 +2115,20 @@ export type SchoolUncheckedCreateWithoutApplicationsInput = {
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutApplicationsInput = {
@@ -1453,6 +2167,20 @@ export type SchoolUpdateWithoutApplicationsInput = {
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutApplicationsInput = {
@@ -1475,6 +2203,20 @@ export type SchoolUncheckedUpdateWithoutApplicationsInput = {
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutStudentsInput = {
@@ -1497,6 +2239,20 @@ export type SchoolCreateWithoutStudentsInput = {
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutStudentsInput = {
@@ -1519,6 +2275,20 @@ export type SchoolUncheckedCreateWithoutStudentsInput = {
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutStudentsInput = {
@@ -1557,6 +2327,20 @@ export type SchoolUpdateWithoutStudentsInput = {
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutStudentsInput = {
@@ -1579,6 +2363,20 @@ export type SchoolUncheckedUpdateWithoutStudentsInput = {
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutGuardiansInput = {
@@ -1601,6 +2399,20 @@ export type SchoolCreateWithoutGuardiansInput = {
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutGuardiansInput = {
@@ -1623,6 +2435,20 @@ export type SchoolUncheckedCreateWithoutGuardiansInput = {
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutGuardiansInput = {
@@ -1661,6 +2487,20 @@ export type SchoolUpdateWithoutGuardiansInput = {
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutGuardiansInput = {
@@ -1683,6 +2523,20 @@ export type SchoolUncheckedUpdateWithoutGuardiansInput = {
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutStudentGuardiansInput = {
@@ -1705,6 +2559,20 @@ export type SchoolCreateWithoutStudentGuardiansInput = {
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutStudentGuardiansInput = {
@@ -1727,6 +2595,20 @@ export type SchoolUncheckedCreateWithoutStudentGuardiansInput = {
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutStudentGuardiansInput = {
@@ -1765,6 +2647,20 @@ export type SchoolUpdateWithoutStudentGuardiansInput = {
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutStudentGuardiansInput = {
@@ -1787,6 +2683,20 @@ export type SchoolUncheckedUpdateWithoutStudentGuardiansInput = {
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutEnrolmentsInput = {
@@ -1809,6 +2719,20 @@ export type SchoolCreateWithoutEnrolmentsInput = {
   studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutEnrolmentsInput = {
@@ -1831,6 +2755,20 @@ export type SchoolUncheckedCreateWithoutEnrolmentsInput = {
   studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutEnrolmentsInput = {
@@ -1869,6 +2807,20 @@ export type SchoolUpdateWithoutEnrolmentsInput = {
   studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutEnrolmentsInput = {
@@ -1891,6 +2843,20 @@ export type SchoolUncheckedUpdateWithoutEnrolmentsInput = {
   studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutDocumentsInput = {
@@ -1913,6 +2879,20 @@ export type SchoolCreateWithoutDocumentsInput = {
   studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutDocumentsInput = {
@@ -1935,6 +2915,20 @@ export type SchoolUncheckedCreateWithoutDocumentsInput = {
   studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutDocumentsInput = {
@@ -1973,6 +2967,20 @@ export type SchoolUpdateWithoutDocumentsInput = {
   studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutDocumentsInput = {
@@ -1995,6 +3003,20 @@ export type SchoolUncheckedUpdateWithoutDocumentsInput = {
   studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutCountersInput = {
@@ -2017,6 +3039,20 @@ export type SchoolCreateWithoutCountersInput = {
   studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
   enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutCountersInput = {
@@ -2039,6 +3075,20 @@ export type SchoolUncheckedCreateWithoutCountersInput = {
   studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
   enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutCountersInput = {
@@ -2077,6 +3127,20 @@ export type SchoolUpdateWithoutCountersInput = {
   studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
   enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutCountersInput = {
@@ -2099,6 +3163,2260 @@ export type SchoolUncheckedUpdateWithoutCountersInput = {
   studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
   enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutFeeHeadsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutFeeHeadsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutFeeHeadsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutFeeHeadsInput, Prisma.SchoolUncheckedCreateWithoutFeeHeadsInput>
+}
+
+export type SchoolUpsertWithoutFeeHeadsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutFeeHeadsInput, Prisma.SchoolUncheckedUpdateWithoutFeeHeadsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutFeeHeadsInput, Prisma.SchoolUncheckedCreateWithoutFeeHeadsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutFeeHeadsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutFeeHeadsInput, Prisma.SchoolUncheckedUpdateWithoutFeeHeadsInput>
+}
+
+export type SchoolUpdateWithoutFeeHeadsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutFeeHeadsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutFeeStructuresInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutFeeStructuresInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutFeeStructuresInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutFeeStructuresInput, Prisma.SchoolUncheckedCreateWithoutFeeStructuresInput>
+}
+
+export type SchoolUpsertWithoutFeeStructuresInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutFeeStructuresInput, Prisma.SchoolUncheckedUpdateWithoutFeeStructuresInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutFeeStructuresInput, Prisma.SchoolUncheckedCreateWithoutFeeStructuresInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutFeeStructuresInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutFeeStructuresInput, Prisma.SchoolUncheckedUpdateWithoutFeeStructuresInput>
+}
+
+export type SchoolUpdateWithoutFeeStructuresInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutFeeStructuresInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutFeeInstalmentsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutFeeInstalmentsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutFeeInstalmentsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutFeeInstalmentsInput, Prisma.SchoolUncheckedCreateWithoutFeeInstalmentsInput>
+}
+
+export type SchoolUpsertWithoutFeeInstalmentsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutFeeInstalmentsInput, Prisma.SchoolUncheckedUpdateWithoutFeeInstalmentsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutFeeInstalmentsInput, Prisma.SchoolUncheckedCreateWithoutFeeInstalmentsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutFeeInstalmentsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutFeeInstalmentsInput, Prisma.SchoolUncheckedUpdateWithoutFeeInstalmentsInput>
+}
+
+export type SchoolUpdateWithoutFeeInstalmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutFeeInstalmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutFeeStructureItemsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutFeeStructureItemsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutFeeStructureItemsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutFeeStructureItemsInput, Prisma.SchoolUncheckedCreateWithoutFeeStructureItemsInput>
+}
+
+export type SchoolUpsertWithoutFeeStructureItemsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutFeeStructureItemsInput, Prisma.SchoolUncheckedUpdateWithoutFeeStructureItemsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutFeeStructureItemsInput, Prisma.SchoolUncheckedCreateWithoutFeeStructureItemsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutFeeStructureItemsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutFeeStructureItemsInput, Prisma.SchoolUncheckedUpdateWithoutFeeStructureItemsInput>
+}
+
+export type SchoolUpdateWithoutFeeStructureItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutFeeStructureItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutFeeConcessionsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutFeeConcessionsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutFeeConcessionsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutFeeConcessionsInput, Prisma.SchoolUncheckedCreateWithoutFeeConcessionsInput>
+}
+
+export type SchoolUpsertWithoutFeeConcessionsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutFeeConcessionsInput, Prisma.SchoolUncheckedUpdateWithoutFeeConcessionsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutFeeConcessionsInput, Prisma.SchoolUncheckedCreateWithoutFeeConcessionsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutFeeConcessionsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutFeeConcessionsInput, Prisma.SchoolUncheckedUpdateWithoutFeeConcessionsInput>
+}
+
+export type SchoolUpdateWithoutFeeConcessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutFeeConcessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutInvoicesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutInvoicesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutInvoicesInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutInvoicesInput, Prisma.SchoolUncheckedCreateWithoutInvoicesInput>
+}
+
+export type SchoolUpsertWithoutInvoicesInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutInvoicesInput, Prisma.SchoolUncheckedUpdateWithoutInvoicesInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutInvoicesInput, Prisma.SchoolUncheckedCreateWithoutInvoicesInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutInvoicesInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutInvoicesInput, Prisma.SchoolUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type SchoolUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutInvoiceLinesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutInvoiceLinesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutInvoiceLinesInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutInvoiceLinesInput, Prisma.SchoolUncheckedCreateWithoutInvoiceLinesInput>
+}
+
+export type SchoolUpsertWithoutInvoiceLinesInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutInvoiceLinesInput, Prisma.SchoolUncheckedUpdateWithoutInvoiceLinesInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutInvoiceLinesInput, Prisma.SchoolUncheckedCreateWithoutInvoiceLinesInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutInvoiceLinesInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutInvoiceLinesInput, Prisma.SchoolUncheckedUpdateWithoutInvoiceLinesInput>
+}
+
+export type SchoolUpdateWithoutInvoiceLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutInvoiceLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutPaymentsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutPaymentsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutPaymentsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentsInput, Prisma.SchoolUncheckedCreateWithoutPaymentsInput>
+}
+
+export type SchoolUpsertWithoutPaymentsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutPaymentsInput, Prisma.SchoolUncheckedUpdateWithoutPaymentsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentsInput, Prisma.SchoolUncheckedCreateWithoutPaymentsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutPaymentsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutPaymentsInput, Prisma.SchoolUncheckedUpdateWithoutPaymentsInput>
+}
+
+export type SchoolUpdateWithoutPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutPaymentAllocationsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutPaymentAllocationsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutPaymentAllocationsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentAllocationsInput, Prisma.SchoolUncheckedCreateWithoutPaymentAllocationsInput>
+}
+
+export type SchoolUpsertWithoutPaymentAllocationsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutPaymentAllocationsInput, Prisma.SchoolUncheckedUpdateWithoutPaymentAllocationsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentAllocationsInput, Prisma.SchoolUncheckedCreateWithoutPaymentAllocationsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutPaymentAllocationsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutPaymentAllocationsInput, Prisma.SchoolUncheckedUpdateWithoutPaymentAllocationsInput>
+}
+
+export type SchoolUpdateWithoutPaymentAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutPaymentAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutPaymentReversalsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutPaymentReversalsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutPaymentReversalsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentReversalsInput, Prisma.SchoolUncheckedCreateWithoutPaymentReversalsInput>
+}
+
+export type SchoolUpsertWithoutPaymentReversalsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutPaymentReversalsInput, Prisma.SchoolUncheckedUpdateWithoutPaymentReversalsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentReversalsInput, Prisma.SchoolUncheckedCreateWithoutPaymentReversalsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutPaymentReversalsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutPaymentReversalsInput, Prisma.SchoolUncheckedUpdateWithoutPaymentReversalsInput>
+}
+
+export type SchoolUpdateWithoutPaymentReversalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutPaymentReversalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutPaymentOrdersInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutPaymentOrdersInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutPaymentOrdersInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentOrdersInput, Prisma.SchoolUncheckedCreateWithoutPaymentOrdersInput>
+}
+
+export type SchoolUpsertWithoutPaymentOrdersInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutPaymentOrdersInput, Prisma.SchoolUncheckedUpdateWithoutPaymentOrdersInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentOrdersInput, Prisma.SchoolUncheckedCreateWithoutPaymentOrdersInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutPaymentOrdersInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutPaymentOrdersInput, Prisma.SchoolUncheckedUpdateWithoutPaymentOrdersInput>
+}
+
+export type SchoolUpdateWithoutPaymentOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutPaymentOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutPaymentOrderInvoicesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutPaymentOrderInvoicesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutPaymentOrderInvoicesInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentOrderInvoicesInput, Prisma.SchoolUncheckedCreateWithoutPaymentOrderInvoicesInput>
+}
+
+export type SchoolUpsertWithoutPaymentOrderInvoicesInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutPaymentOrderInvoicesInput, Prisma.SchoolUncheckedUpdateWithoutPaymentOrderInvoicesInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentOrderInvoicesInput, Prisma.SchoolUncheckedCreateWithoutPaymentOrderInvoicesInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutPaymentOrderInvoicesInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutPaymentOrderInvoicesInput, Prisma.SchoolUncheckedUpdateWithoutPaymentOrderInvoicesInput>
+}
+
+export type SchoolUpdateWithoutPaymentOrderInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutPaymentOrderInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutGatewayEventsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutGatewayEventsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedCreateNestedOneWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutGatewayEventsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutGatewayEventsInput, Prisma.SchoolUncheckedCreateWithoutGatewayEventsInput>
+}
+
+export type SchoolUpsertWithoutGatewayEventsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutGatewayEventsInput, Prisma.SchoolUncheckedUpdateWithoutGatewayEventsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutGatewayEventsInput, Prisma.SchoolUncheckedCreateWithoutGatewayEventsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutGatewayEventsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutGatewayEventsInput, Prisma.SchoolUncheckedUpdateWithoutGatewayEventsInput>
+}
+
+export type SchoolUpdateWithoutGatewayEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutGatewayEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentGatewaySetting?: Prisma.PaymentGatewaySettingUncheckedUpdateOneWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutPaymentGatewaySettingInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutPaymentGatewaySettingInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.SchoolStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutSchoolInput
+  modules?: Prisma.SchoolModuleUncheckedCreateNestedManyWithoutSchoolInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.SchoolClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutSchoolInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  guardians?: Prisma.GuardianUncheckedCreateNestedManyWithoutSchoolInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedCreateNestedManyWithoutSchoolInput
+  enrolments?: Prisma.EnrolmentUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  counters?: Prisma.SchoolCounterUncheckedCreateNestedManyWithoutSchoolInput
+  feeHeads?: Prisma.FeeHeadUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedCreateNestedManyWithoutSchoolInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutSchoolInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSchoolInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSchoolInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutSchoolInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedCreateNestedManyWithoutSchoolInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedCreateNestedManyWithoutSchoolInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutPaymentGatewaySettingInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentGatewaySettingInput, Prisma.SchoolUncheckedCreateWithoutPaymentGatewaySettingInput>
+}
+
+export type SchoolUpsertWithoutPaymentGatewaySettingInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutPaymentGatewaySettingInput, Prisma.SchoolUncheckedUpdateWithoutPaymentGatewaySettingInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutPaymentGatewaySettingInput, Prisma.SchoolUncheckedCreateWithoutPaymentGatewaySettingInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutPaymentGatewaySettingInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutPaymentGatewaySettingInput, Prisma.SchoolUncheckedUpdateWithoutPaymentGatewaySettingInput>
+}
+
+export type SchoolUpdateWithoutPaymentGatewaySettingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutPaymentGatewaySettingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSchoolStatusFieldUpdateOperationsInput | $Enums.SchoolStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  modules?: Prisma.SchoolModuleUncheckedUpdateManyWithoutSchoolNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutSchoolNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  guardians?: Prisma.GuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  studentGuardians?: Prisma.StudentGuardianUncheckedUpdateManyWithoutSchoolNestedInput
+  enrolments?: Prisma.EnrolmentUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  counters?: Prisma.SchoolCounterUncheckedUpdateManyWithoutSchoolNestedInput
+  feeHeads?: Prisma.FeeHeadUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  feeInstalments?: Prisma.FeeInstalmentUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructureItems?: Prisma.FeeStructureItemUncheckedUpdateManyWithoutSchoolNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutSchoolNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSchoolNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentReversals?: Prisma.PaymentReversalUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrders?: Prisma.PaymentOrderUncheckedUpdateManyWithoutSchoolNestedInput
+  paymentOrderInvoices?: Prisma.PaymentOrderInvoiceUncheckedUpdateManyWithoutSchoolNestedInput
+  gatewayEvents?: Prisma.GatewayEventUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 
@@ -2121,6 +5439,19 @@ export type SchoolCountOutputType = {
   enrolments: number
   documents: number
   counters: number
+  feeHeads: number
+  feeStructures: number
+  feeInstalments: number
+  feeStructureItems: number
+  feeConcessions: number
+  invoices: number
+  invoiceLines: number
+  payments: number
+  paymentAllocations: number
+  paymentReversals: number
+  paymentOrders: number
+  paymentOrderInvoices: number
+  gatewayEvents: number
 }
 
 export type SchoolCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2138,6 +5469,19 @@ export type SchoolCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   enrolments?: boolean | SchoolCountOutputTypeCountEnrolmentsArgs
   documents?: boolean | SchoolCountOutputTypeCountDocumentsArgs
   counters?: boolean | SchoolCountOutputTypeCountCountersArgs
+  feeHeads?: boolean | SchoolCountOutputTypeCountFeeHeadsArgs
+  feeStructures?: boolean | SchoolCountOutputTypeCountFeeStructuresArgs
+  feeInstalments?: boolean | SchoolCountOutputTypeCountFeeInstalmentsArgs
+  feeStructureItems?: boolean | SchoolCountOutputTypeCountFeeStructureItemsArgs
+  feeConcessions?: boolean | SchoolCountOutputTypeCountFeeConcessionsArgs
+  invoices?: boolean | SchoolCountOutputTypeCountInvoicesArgs
+  invoiceLines?: boolean | SchoolCountOutputTypeCountInvoiceLinesArgs
+  payments?: boolean | SchoolCountOutputTypeCountPaymentsArgs
+  paymentAllocations?: boolean | SchoolCountOutputTypeCountPaymentAllocationsArgs
+  paymentReversals?: boolean | SchoolCountOutputTypeCountPaymentReversalsArgs
+  paymentOrders?: boolean | SchoolCountOutputTypeCountPaymentOrdersArgs
+  paymentOrderInvoices?: boolean | SchoolCountOutputTypeCountPaymentOrderInvoicesArgs
+  gatewayEvents?: boolean | SchoolCountOutputTypeCountGatewayEventsArgs
 }
 
 /**
@@ -2248,6 +5592,97 @@ export type SchoolCountOutputTypeCountCountersArgs<ExtArgs extends runtime.Types
   where?: Prisma.SchoolCounterWhereInput
 }
 
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountFeeHeadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeHeadWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountFeeStructuresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeStructureWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountFeeInstalmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeInstalmentWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountFeeStructureItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeStructureItemWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountFeeConcessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeConcessionWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountInvoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceLineWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountPaymentAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentAllocationWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountPaymentReversalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentReversalWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountPaymentOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentOrderWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountPaymentOrderInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentOrderInvoiceWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountGatewayEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GatewayEventWhereInput
+}
+
 
 export type SchoolSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2270,6 +5705,20 @@ export type SchoolSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   enrolments?: boolean | Prisma.School$enrolmentsArgs<ExtArgs>
   documents?: boolean | Prisma.School$documentsArgs<ExtArgs>
   counters?: boolean | Prisma.School$countersArgs<ExtArgs>
+  feeHeads?: boolean | Prisma.School$feeHeadsArgs<ExtArgs>
+  feeStructures?: boolean | Prisma.School$feeStructuresArgs<ExtArgs>
+  feeInstalments?: boolean | Prisma.School$feeInstalmentsArgs<ExtArgs>
+  feeStructureItems?: boolean | Prisma.School$feeStructureItemsArgs<ExtArgs>
+  feeConcessions?: boolean | Prisma.School$feeConcessionsArgs<ExtArgs>
+  invoices?: boolean | Prisma.School$invoicesArgs<ExtArgs>
+  invoiceLines?: boolean | Prisma.School$invoiceLinesArgs<ExtArgs>
+  payments?: boolean | Prisma.School$paymentsArgs<ExtArgs>
+  paymentAllocations?: boolean | Prisma.School$paymentAllocationsArgs<ExtArgs>
+  paymentReversals?: boolean | Prisma.School$paymentReversalsArgs<ExtArgs>
+  paymentOrders?: boolean | Prisma.School$paymentOrdersArgs<ExtArgs>
+  paymentOrderInvoices?: boolean | Prisma.School$paymentOrderInvoicesArgs<ExtArgs>
+  gatewayEvents?: boolean | Prisma.School$gatewayEventsArgs<ExtArgs>
+  paymentGatewaySetting?: boolean | Prisma.School$paymentGatewaySettingArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["school"]>
 
@@ -2316,6 +5765,20 @@ export type SchoolInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   enrolments?: boolean | Prisma.School$enrolmentsArgs<ExtArgs>
   documents?: boolean | Prisma.School$documentsArgs<ExtArgs>
   counters?: boolean | Prisma.School$countersArgs<ExtArgs>
+  feeHeads?: boolean | Prisma.School$feeHeadsArgs<ExtArgs>
+  feeStructures?: boolean | Prisma.School$feeStructuresArgs<ExtArgs>
+  feeInstalments?: boolean | Prisma.School$feeInstalmentsArgs<ExtArgs>
+  feeStructureItems?: boolean | Prisma.School$feeStructureItemsArgs<ExtArgs>
+  feeConcessions?: boolean | Prisma.School$feeConcessionsArgs<ExtArgs>
+  invoices?: boolean | Prisma.School$invoicesArgs<ExtArgs>
+  invoiceLines?: boolean | Prisma.School$invoiceLinesArgs<ExtArgs>
+  payments?: boolean | Prisma.School$paymentsArgs<ExtArgs>
+  paymentAllocations?: boolean | Prisma.School$paymentAllocationsArgs<ExtArgs>
+  paymentReversals?: boolean | Prisma.School$paymentReversalsArgs<ExtArgs>
+  paymentOrders?: boolean | Prisma.School$paymentOrdersArgs<ExtArgs>
+  paymentOrderInvoices?: boolean | Prisma.School$paymentOrderInvoicesArgs<ExtArgs>
+  gatewayEvents?: boolean | Prisma.School$gatewayEventsArgs<ExtArgs>
+  paymentGatewaySetting?: boolean | Prisma.School$paymentGatewaySettingArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SchoolIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2338,6 +5801,20 @@ export type $SchoolPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     enrolments: Prisma.$EnrolmentPayload<ExtArgs>[]
     documents: Prisma.$DocumentPayload<ExtArgs>[]
     counters: Prisma.$SchoolCounterPayload<ExtArgs>[]
+    feeHeads: Prisma.$FeeHeadPayload<ExtArgs>[]
+    feeStructures: Prisma.$FeeStructurePayload<ExtArgs>[]
+    feeInstalments: Prisma.$FeeInstalmentPayload<ExtArgs>[]
+    feeStructureItems: Prisma.$FeeStructureItemPayload<ExtArgs>[]
+    feeConcessions: Prisma.$FeeConcessionPayload<ExtArgs>[]
+    invoices: Prisma.$InvoicePayload<ExtArgs>[]
+    invoiceLines: Prisma.$InvoiceLinePayload<ExtArgs>[]
+    payments: Prisma.$PaymentPayload<ExtArgs>[]
+    paymentAllocations: Prisma.$PaymentAllocationPayload<ExtArgs>[]
+    paymentReversals: Prisma.$PaymentReversalPayload<ExtArgs>[]
+    paymentOrders: Prisma.$PaymentOrderPayload<ExtArgs>[]
+    paymentOrderInvoices: Prisma.$PaymentOrderInvoicePayload<ExtArgs>[]
+    gatewayEvents: Prisma.$GatewayEventPayload<ExtArgs>[]
+    paymentGatewaySetting: Prisma.$PaymentGatewaySettingPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2754,6 +6231,20 @@ export interface Prisma__SchoolClient<T, Null = never, ExtArgs extends runtime.T
   enrolments<T extends Prisma.School$enrolmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$enrolmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrolmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documents<T extends Prisma.School$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   counters<T extends Prisma.School$countersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$countersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SchoolCounterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeHeads<T extends Prisma.School$feeHeadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$feeHeadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeHeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeStructures<T extends Prisma.School$feeStructuresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$feeStructuresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeStructurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeInstalments<T extends Prisma.School$feeInstalmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$feeInstalmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeInstalmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeStructureItems<T extends Prisma.School$feeStructureItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$feeStructureItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeStructureItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeConcessions<T extends Prisma.School$feeConcessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$feeConcessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeConcessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoices<T extends Prisma.School$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceLines<T extends Prisma.School$invoiceLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$invoiceLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payments<T extends Prisma.School$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  paymentAllocations<T extends Prisma.School$paymentAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$paymentAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  paymentReversals<T extends Prisma.School$paymentReversalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$paymentReversalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentReversalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  paymentOrders<T extends Prisma.School$paymentOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$paymentOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  paymentOrderInvoices<T extends Prisma.School$paymentOrderInvoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$paymentOrderInvoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentOrderInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  gatewayEvents<T extends Prisma.School$gatewayEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$gatewayEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GatewayEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  paymentGatewaySetting<T extends Prisma.School$paymentGatewaySettingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$paymentGatewaySettingArgs<ExtArgs>>): Prisma.Prisma__PaymentGatewaySettingClient<runtime.Types.Result.GetResult<Prisma.$PaymentGatewaySettingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3515,6 +7006,337 @@ export type School$countersArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.SchoolCounterScalarFieldEnum | Prisma.SchoolCounterScalarFieldEnum[]
+}
+
+/**
+ * School.feeHeads
+ */
+export type School$feeHeadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeHead
+   */
+  select?: Prisma.FeeHeadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeHead
+   */
+  omit?: Prisma.FeeHeadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeHeadInclude<ExtArgs> | null
+  where?: Prisma.FeeHeadWhereInput
+  orderBy?: Prisma.FeeHeadOrderByWithRelationInput | Prisma.FeeHeadOrderByWithRelationInput[]
+  cursor?: Prisma.FeeHeadWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeHeadScalarFieldEnum | Prisma.FeeHeadScalarFieldEnum[]
+}
+
+/**
+ * School.feeStructures
+ */
+export type School$feeStructuresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeStructure
+   */
+  select?: Prisma.FeeStructureSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeStructure
+   */
+  omit?: Prisma.FeeStructureOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeStructureInclude<ExtArgs> | null
+  where?: Prisma.FeeStructureWhereInput
+  orderBy?: Prisma.FeeStructureOrderByWithRelationInput | Prisma.FeeStructureOrderByWithRelationInput[]
+  cursor?: Prisma.FeeStructureWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeStructureScalarFieldEnum | Prisma.FeeStructureScalarFieldEnum[]
+}
+
+/**
+ * School.feeInstalments
+ */
+export type School$feeInstalmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeInstalment
+   */
+  select?: Prisma.FeeInstalmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeInstalment
+   */
+  omit?: Prisma.FeeInstalmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeInstalmentInclude<ExtArgs> | null
+  where?: Prisma.FeeInstalmentWhereInput
+  orderBy?: Prisma.FeeInstalmentOrderByWithRelationInput | Prisma.FeeInstalmentOrderByWithRelationInput[]
+  cursor?: Prisma.FeeInstalmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeInstalmentScalarFieldEnum | Prisma.FeeInstalmentScalarFieldEnum[]
+}
+
+/**
+ * School.feeStructureItems
+ */
+export type School$feeStructureItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeStructureItem
+   */
+  select?: Prisma.FeeStructureItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeStructureItem
+   */
+  omit?: Prisma.FeeStructureItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeStructureItemInclude<ExtArgs> | null
+  where?: Prisma.FeeStructureItemWhereInput
+  orderBy?: Prisma.FeeStructureItemOrderByWithRelationInput | Prisma.FeeStructureItemOrderByWithRelationInput[]
+  cursor?: Prisma.FeeStructureItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeStructureItemScalarFieldEnum | Prisma.FeeStructureItemScalarFieldEnum[]
+}
+
+/**
+ * School.feeConcessions
+ */
+export type School$feeConcessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeConcession
+   */
+  select?: Prisma.FeeConcessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeConcession
+   */
+  omit?: Prisma.FeeConcessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeConcessionInclude<ExtArgs> | null
+  where?: Prisma.FeeConcessionWhereInput
+  orderBy?: Prisma.FeeConcessionOrderByWithRelationInput | Prisma.FeeConcessionOrderByWithRelationInput[]
+  cursor?: Prisma.FeeConcessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeConcessionScalarFieldEnum | Prisma.FeeConcessionScalarFieldEnum[]
+}
+
+/**
+ * School.invoices
+ */
+export type School$invoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
+}
+
+/**
+ * School.invoiceLines
+ */
+export type School$invoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceLine
+   */
+  select?: Prisma.InvoiceLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceLine
+   */
+  omit?: Prisma.InvoiceLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceLineInclude<ExtArgs> | null
+  where?: Prisma.InvoiceLineWhereInput
+  orderBy?: Prisma.InvoiceLineOrderByWithRelationInput | Prisma.InvoiceLineOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceLineScalarFieldEnum | Prisma.InvoiceLineScalarFieldEnum[]
+}
+
+/**
+ * School.payments
+ */
+export type School$paymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Payment
+   */
+  select?: Prisma.PaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Payment
+   */
+  omit?: Prisma.PaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentInclude<ExtArgs> | null
+  where?: Prisma.PaymentWhereInput
+  orderBy?: Prisma.PaymentOrderByWithRelationInput | Prisma.PaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * School.paymentAllocations
+ */
+export type School$paymentAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentAllocation
+   */
+  select?: Prisma.PaymentAllocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentAllocation
+   */
+  omit?: Prisma.PaymentAllocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentAllocationInclude<ExtArgs> | null
+  where?: Prisma.PaymentAllocationWhereInput
+  orderBy?: Prisma.PaymentAllocationOrderByWithRelationInput | Prisma.PaymentAllocationOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentAllocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentAllocationScalarFieldEnum | Prisma.PaymentAllocationScalarFieldEnum[]
+}
+
+/**
+ * School.paymentReversals
+ */
+export type School$paymentReversalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentReversal
+   */
+  select?: Prisma.PaymentReversalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentReversal
+   */
+  omit?: Prisma.PaymentReversalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentReversalInclude<ExtArgs> | null
+  where?: Prisma.PaymentReversalWhereInput
+  orderBy?: Prisma.PaymentReversalOrderByWithRelationInput | Prisma.PaymentReversalOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentReversalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentReversalScalarFieldEnum | Prisma.PaymentReversalScalarFieldEnum[]
+}
+
+/**
+ * School.paymentOrders
+ */
+export type School$paymentOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentOrder
+   */
+  select?: Prisma.PaymentOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentOrder
+   */
+  omit?: Prisma.PaymentOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentOrderInclude<ExtArgs> | null
+  where?: Prisma.PaymentOrderWhereInput
+  orderBy?: Prisma.PaymentOrderOrderByWithRelationInput | Prisma.PaymentOrderOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentOrderScalarFieldEnum | Prisma.PaymentOrderScalarFieldEnum[]
+}
+
+/**
+ * School.paymentOrderInvoices
+ */
+export type School$paymentOrderInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentOrderInvoice
+   */
+  select?: Prisma.PaymentOrderInvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentOrderInvoice
+   */
+  omit?: Prisma.PaymentOrderInvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentOrderInvoiceInclude<ExtArgs> | null
+  where?: Prisma.PaymentOrderInvoiceWhereInput
+  orderBy?: Prisma.PaymentOrderInvoiceOrderByWithRelationInput | Prisma.PaymentOrderInvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentOrderInvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentOrderInvoiceScalarFieldEnum | Prisma.PaymentOrderInvoiceScalarFieldEnum[]
+}
+
+/**
+ * School.gatewayEvents
+ */
+export type School$gatewayEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GatewayEvent
+   */
+  select?: Prisma.GatewayEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GatewayEvent
+   */
+  omit?: Prisma.GatewayEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GatewayEventInclude<ExtArgs> | null
+  where?: Prisma.GatewayEventWhereInput
+  orderBy?: Prisma.GatewayEventOrderByWithRelationInput | Prisma.GatewayEventOrderByWithRelationInput[]
+  cursor?: Prisma.GatewayEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GatewayEventScalarFieldEnum | Prisma.GatewayEventScalarFieldEnum[]
+}
+
+/**
+ * School.paymentGatewaySetting
+ */
+export type School$paymentGatewaySettingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentGatewaySetting
+   */
+  select?: Prisma.PaymentGatewaySettingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentGatewaySetting
+   */
+  omit?: Prisma.PaymentGatewaySettingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentGatewaySettingInclude<ExtArgs> | null
+  where?: Prisma.PaymentGatewaySettingWhereInput
 }
 
 /**

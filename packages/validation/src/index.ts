@@ -4,6 +4,7 @@ import { phoneNumberSchema } from './phone.js';
 
 export { phoneNumberSchema } from './phone.js';
 export * from './admissions.js';
+export * from './fees.js';
 
 export const otpSchema = z
   .string()

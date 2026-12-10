@@ -1,7 +1,11 @@
 import type { Permission, SchoolRole } from '@school/types';
 import type { Request } from 'express';
 import type { AuthSession, AuthUser } from '../auth/auth.js';
-import type { ScopedClient, TenantTransaction } from '../database/tenancy.js';
+import type {
+  ScopedClient,
+  TenantTransaction,
+  TenantTransactionOptions,
+} from '../database/tenancy.js';
 
 export interface SchoolContext {
   school: { id: string; slug: string; name: string };
@@ -15,7 +19,10 @@ export interface SchoolContext {
    * Several writes as one transaction, under Row-Level Security for this
    * school. Inside it, set schoolId on every create yourself.
    */
-  transaction<T>(fn: (tx: TenantTransaction) => Promise<T>): Promise<T>;
+  transaction<T>(
+    fn: (tx: TenantTransaction) => Promise<T>,
+    options?: TenantTransactionOptions,
+  ): Promise<T>;
 }
 
 export interface AppRequest extends Request {

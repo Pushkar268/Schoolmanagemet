@@ -11,10 +11,16 @@ import { Reflector } from '@nestjs/core';
 import {
   isSchoolRole,
   permissionsForRoles,
+  scopeFor,
+  type AccessScope,
   type ModuleKey,
   type Permission,
 } from '@school/types';
-import { REQUIRED_MODULE, REQUIRED_PERMISSION } from '../common/decorators.js';
+import {
+  REQUIRED_MODULE,
+  REQUIRED_PERMISSION,
+  REQUIRED_SCOPE,
+} from '../common/decorators.js';
 import type { AppRequest } from '../common/request-context.js';
 import { APP_CONFIG, type AppConfig } from '../config.js';
 import { PrismaService } from '../database/prisma.service.js';
@@ -71,6 +77,15 @@ export class SchoolAccessGuard implements CanActivate {
         'Your role at this school does not allow this',
       );
     }
+    const scope = this.reflector.getAllAndOverride<AccessScope | undefined>(
+      REQUIRED_SCOPE,
+      [context.getHandler(), context.getClass()],
+    );
+    if (required && scope && scopeFor(roles, required) !== scope) {
+      throw new ForbiddenException(
+        'Your role at this school does not allow this',
+      );
+    }
 
     const module = this.reflector.getAllAndOverride<ModuleKey | undefined>(
       REQUIRED_MODULE,
@@ -95,7 +110,8 @@ export class SchoolAccessGuard implements CanActivate {
       permissions,
       userId: user.id,
       db,
-      transaction: (fn) => this.prisma.inTenantTransaction(tenant, fn),
+      transaction: (fn, options) =>
+        this.prisma.inTenantTransaction(tenant, fn, options),
     };
     return true;
   }
