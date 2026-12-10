@@ -2,7 +2,7 @@
 
 A multi-school management SaaS for schools in India: admissions, fees, attendance, academics and communication, on web for staff and on mobile for parents, students and teachers.
 
-This repository is the **foundation skeleton**: the monorepo, multi-school data separation, sign-in, roles and permissions, and automated checks. Feature modules are built on top of it, starting with admissions. The design is in the [architecture plan](https://claude.ai/artifact/MFecYo8e4D95h8Lx8BzqNf) and in [`.10x/`](.10x/) (spec, ADRs and role decisions).
+Built so far: the **foundation** (monorepo, multi-school data separation, sign-in, roles and permissions, automated checks) and **phase 1, admissions and student records** (school setup, enquiries, applications with principal approval, admission numbers, student profiles, guardians and documents). The design is in the [architecture plan](https://claude.ai/artifact/MFecYo8e4D95h8Lx8BzqNf) and in [`.10x/`](.10x/) (spec, ADRs and role decisions).
 
 ## What is inside
 
@@ -103,10 +103,22 @@ pnpm --filter mobile dev
 
 GitHub Actions runs all of these on every pull request (`.github/workflows/ci.yml`).
 
+## Admissions and student records
+
+| Who                                      | Does what                                                                                                                      | Where on the web   |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| School admin                             | Academic years, classes, sections and class teachers                                                                           | `/setup`           |
+| Front office                             | Logs enquiries, starts applications, uploads documents, records the test or interview, admits approved children into a section | `/admissions`      |
+| Principal                                | Approves or rejects applications                                                                                               | `/admissions/<id>` |
+| Front office, admin, accounts, principal | Find and keep student records, guardians and documents                                                                         | `/students`        |
+| Teacher                                  | Sees this year's students in sections where they are class teacher                                                             | `/students`        |
+
+Admission gives the next number for the academic year (`2026-0001`), creates the student, links guardians by mobile number (so siblings share them), places the child in the section and moves the application's documents across, all in one transaction. Uploaded files go to `STORAGE_DIR` (local disk) in development; production needs the S3 driver (ADR-005). The seed adds the 2026-27 year, Classes 1 to 5 with sections A and B, and two enquiries.
+
 ## Adding a module
 
 Read [`AGENTS.md`](AGENTS.md). In short: one folder per module under `apps/api/src`, `@SchoolRoute('<permission>')` on every route, `school_id` plus a Row-Level Security policy on every new table, shared Zod schemas in `packages/validation`, and an audit entry for changes to money, marks, admissions and roles.
 
 ## Not built yet
 
-SMS/WhatsApp gateway, second-factor codes for admin, principal and accounts, invite emails (new staff get a temporary password shown once), staging and production deployment, background jobs. See [`.10x/status.md`](.10x/status.md).
+S3 storage for documents, parent online application form, Excel import, promotions and transfer certificates, SMS/WhatsApp gateway, second-factor codes for admin, principal and accounts, invite emails (new staff get a temporary password shown once), staging and production deployment, background jobs. See [`.10x/status.md`](.10x/status.md).

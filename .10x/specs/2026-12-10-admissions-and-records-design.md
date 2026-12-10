@@ -7,16 +7,16 @@
 
 ## Who does what
 
-| Step | Who | Permission |
-| --- | --- | --- |
-| Set up academic years, classes and sections (with a class teacher) | School admin | `school.settings.manage` |
-| Log an enquiry (walk-in, phone, website) and follow it up | Front office | `admissions.manage` |
-| Turn an enquiry into an application, or start one directly | Front office | `admissions.manage` |
-| Edit the application, record the test or interview, upload documents | Front office | `admissions.manage` |
-| Approve or reject the application | Principal (and school admin) | `admissions.approve` |
-| Admit an approved applicant: pick a section, get an admission number | Front office | `admissions.manage` |
-| Look after student profiles, guardians and documents | Front office, school admin | `students.manage` |
-| Read student records | Front office, back office, principal, admin: whole school. Teacher: only sections where they are class teacher | `students.read` + scope |
+| Step                                                                 | Who                                                                                                            | Permission               |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| Set up academic years, classes and sections (with a class teacher)   | School admin                                                                                                   | `school.settings.manage` |
+| Log an enquiry (walk-in, phone, website) and follow it up            | Front office                                                                                                   | `admissions.manage`      |
+| Turn an enquiry into an application, or start one directly           | Front office                                                                                                   | `admissions.manage`      |
+| Edit the application, record the test or interview, upload documents | Front office                                                                                                   | `admissions.manage`      |
+| Approve or reject the application                                    | Principal (and school admin)                                                                                   | `admissions.approve`     |
+| Admit an approved applicant: pick a section, get an admission number | Front office                                                                                                   | `admissions.manage`      |
+| Look after student profiles, guardians and documents                 | Front office, school admin                                                                                     | `students.manage`        |
+| Read student records                                                 | Front office, back office, principal, admin: whole school. Teacher: only sections where they are class teacher | `students.read` + scope  |
 
 ## Flow
 

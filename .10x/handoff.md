@@ -2,12 +2,16 @@
 
 ## Current
 
-From: EM + Senior Engineer -> SDE (admissions-and-records)
+From: QA + Security -> reviewer, then fees team
 
-- Build in the order in `decisions/engineering-manager/admissions-and-records.md`, following `decisions/senior-engineer/admissions-and-records.md`.
-- ADR-004 (applications vs students, admission transaction, counters) and ADR-005 (documents).
+- Admissions and student records are ready for review. Fees (phase 2) can build on `students` and `enrolments` (ADR-004); invoices per enrolment.
+- Use `ctx.transaction()` for multi-table writes and set `schoolId` yourself inside it.
+- Open items: `decisions/security/admissions-and-records.md` (A1-A3), tech debt in `decisions/sde/admissions-and-records.md`.
+- Every new `/api/school/*` route must be added to the cross-school table in `apps/api/test/tenant-isolation.e2e-spec.ts` (a test enforces it).
 
 ## History
+
+- EM + Senior Engineer -> SDE (admissions-and-records): plan and ADR-004, ADR-005.
 
 - QA + Security -> admissions team: skeleton ready; permissions `admissions.*` and `students.*` already exist.
 - SDE (API) -> SDE (web, mobile): API complete; web uses the `/api` rewrite; mobile uses SecureStore.

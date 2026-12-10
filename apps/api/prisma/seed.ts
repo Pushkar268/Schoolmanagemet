@@ -101,11 +101,93 @@ async function main() {
       });
     }
 
+    await seedAdmissionsSetup(db, school.id, people);
+
     console.log(`Seeded school "${school.name}" (slug: ${school.slug}).`);
     console.log(`Staff and platform admin password: ${DEV_PASSWORD}`);
   } finally {
     await prisma.$disconnect();
   }
+}
+
+/**
+ * The current academic year, Classes 1 to 5 with sections A and B, the
+ * teacher as class teacher of Class 1 A, and two open enquiries, so the
+ * admissions screens have something to work with.
+ */
+async function seedAdmissionsSetup(
+  db: ReturnType<typeof createScopedClient>,
+  schoolId: string,
+  people: { role: SchoolRole; user: { id: string } }[],
+) {
+  const teacherId = people.find((p) => p.role === 'teacher')?.user.id ?? null;
+  const frontOfficeId =
+    people.find((p) => p.role === 'front_office')?.user.id ?? 'seed';
+
+  const year = await db.academicYear.upsert({
+    where: { schoolId_name: { schoolId, name: '2026-27' } },
+    update: {},
+    create: {
+      schoolId,
+      name: '2026-27',
+      startDate: new Date('2026-04-01T00:00:00Z'),
+      endDate: new Date('2027-03-31T00:00:00Z'),
+      isCurrent: true,
+    },
+  });
+
+  for (let n = 1; n <= 5; n += 1) {
+    const cls = await db.schoolClass.upsert({
+      where: { schoolId_name: { schoolId, name: `Class ${n}` } },
+      update: {},
+      create: { schoolId, name: `Class ${n}`, sortOrder: n },
+    });
+    for (const name of ['A', 'B']) {
+      await db.section.upsert({
+        where: {
+          schoolId_classId_name: { schoolId, classId: cls.id, name },
+        },
+        update: {},
+        create: {
+          schoolId,
+          classId: cls.id,
+          name,
+          capacity: 40,
+          classTeacherUserId: n === 1 && name === 'A' ? teacherId : null,
+        },
+      });
+    }
+  }
+
+  if ((await db.enquiry.count()) === 0) {
+    const classOne = await db.schoolClass.findFirstOrThrow({
+      where: { name: 'Class 1' },
+    });
+    await db.enquiry.createMany({
+      data: [
+        {
+          schoolId,
+          childName: 'Ishaan Gupta',
+          classId: classOne.id,
+          guardianName: 'Pooja Gupta',
+          phoneNumber: '+919800000011',
+          source: 'walk_in',
+          followUpOn: new Date(),
+          createdById: frontOfficeId,
+        },
+        {
+          schoolId,
+          childName: 'Sara Khan',
+          guardianName: 'Imran Khan',
+          phoneNumber: '+919800000012',
+          source: 'website',
+          notes: 'Asked about transport',
+          createdById: frontOfficeId,
+        },
+      ],
+    });
+  }
+  console.log(`Seeded academic year ${year.name}, Classes 1-5 and enquiries.`);
 }
 
 await main();

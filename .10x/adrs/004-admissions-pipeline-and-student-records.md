@@ -20,12 +20,12 @@ A child moves from enquiry to application to admitted student. Later modules (fe
 
 ## Alternatives Considered
 
-| Alternative | Pros | Cons | Why Not |
-| --- | --- | --- | --- |
-| One `students` table with status `applicant` | No copy on admission | Every later query must filter out applicants; rejected children stay in student lists | Leaks applicants into fees and attendance |
-| Guardians as columns on students | Simpler | No siblings, no shared parent login later | Parents with two children are common |
-| Admission number from `MAX()+1` | No extra table | Races under concurrent admissions | Counter row lock is safe and cheap |
-| Separate writes without a transaction | Uses the scoped client as is | A failure leaves a student without enrolment | Admission must be all or nothing |
+| Alternative                                  | Pros                         | Cons                                                                                  | Why Not                                   |
+| -------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------- |
+| One `students` table with status `applicant` | No copy on admission         | Every later query must filter out applicants; rejected children stay in student lists | Leaks applicants into fees and attendance |
+| Guardians as columns on students             | Simpler                      | No siblings, no shared parent login later                                             | Parents with two children are common      |
+| Admission number from `MAX()+1`              | No extra table               | Races under concurrent admissions                                                     | Counter row lock is safe and cheap        |
+| Separate writes without a transaction        | Uses the scoped client as is | A failure leaves a student without enrolment                                          | Admission must be all or nothing          |
 
 ## Consequences
 

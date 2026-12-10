@@ -18,10 +18,10 @@ Admissions need birth certificates, transfer certificates, photos and ID proofs.
 
 ## Alternatives Considered
 
-| Alternative | Pros | Cons | Why Not |
-| --- | --- | --- | --- |
-| Files in PostgreSQL (`bytea`) | One backup, RLS on the bytes | Bloats the database and backups | Documents outgrow the database fast |
-| S3 now with pre-signed URLs | Final design | No AWS account or staging yet; links can be shared | Comes with staging |
+| Alternative                   | Pros                         | Cons                                               | Why Not                             |
+| ----------------------------- | ---------------------------- | -------------------------------------------------- | ----------------------------------- |
+| Files in PostgreSQL (`bytea`) | One backup, RLS on the bytes | Bloats the database and backups                    | Documents outgrow the database fast |
+| S3 now with pre-signed URLs   | Final design                 | No AWS account or staging yet; links can be shared | Comes with staging                  |
 
 ## Consequences
 
