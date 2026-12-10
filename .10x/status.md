@@ -3,15 +3,15 @@
 **Feature:** fees-and-payments
 **Phase:** 4 Implementation
 
-| Phase            | State       | Notes                                                             |
-| ---------------- | ----------- | ----------------------------------------------------------------- |
-| 0 Brainstorming  | Done        | specs/2026-12-10-fees-and-payments-design.md (phase 2 approved)   |
-| 1 Strategy       | Done        | decisions/cto, decisions/product-manager                          |
-| 2 Design         | Done        | ADR-006                                                           |
-| 3 Planning       | Done        | decisions/engineering-manager, decisions/senior-engineer          |
-| 4 Implementation | In progress |                                                                   |
-| 5 Verification   | Not started |                                                                   |
-| 6 Delivery       | Not started |                                                                   |
+| Phase            | State       | Notes                                                           |
+| ---------------- | ----------- | --------------------------------------------------------------- |
+| 0 Brainstorming  | Done        | specs/2026-12-10-fees-and-payments-design.md (phase 2 approved) |
+| 1 Strategy       | Done        | decisions/cto, decisions/product-manager                        |
+| 2 Design         | Done        | ADR-006                                                         |
+| 3 Planning       | Done        | decisions/engineering-manager, decisions/senior-engineer        |
+| 4 Implementation | In progress |                                                                 |
+| 5 Verification   | Not started |                                                                 |
+| 6 Delivery       | Not started |                                                                 |
 
 ## Tasks
 

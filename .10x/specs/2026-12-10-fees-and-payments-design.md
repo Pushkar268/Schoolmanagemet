@@ -7,17 +7,17 @@
 
 ## Who does what
 
-| Step                                                                      | Who                                     | Permission                |
-| ------------------------------------------------------------------------- | --------------------------------------- | ------------------------- |
-| Fee heads, structures, instalments, late-fine rule; generate invoices     | Back office (accounts), school admin    | `fees.structure.manage`   |
-| Cancel an unpaid invoice, apply late fines                                | Back office, school admin               | `fees.structure.manage`   |
-| Request a concession for a student                                        | Front office, back office, school admin | `fees.collect`            |
-| Approve or reject a concession (not one you requested yourself)           | Principal, back office, school admin    | `fees.concession.approve` |
-| Record a counter payment (cash, cheque, DD, bank transfer, UPI at desk)   | Front office, back office, school admin | `fees.collect`            |
-| Refund a payment, or mark a cheque as bounced                             | Back office, school admin               | `fees.refund`             |
-| Read invoices, payments, receipts, dues and collection reports            | Front office, back office, principal    | `fees.read` (school)      |
-| Connect the school's Razorpay account                                     | School admin                            | `school.settings.manage`  |
-| See their children's fees and pay online                                  | Parent                                  | `fees.read` + `fees.pay`  |
+| Step                                                                    | Who                                     | Permission                |
+| ----------------------------------------------------------------------- | --------------------------------------- | ------------------------- |
+| Fee heads, structures, instalments, late-fine rule; generate invoices   | Back office (accounts), school admin    | `fees.structure.manage`   |
+| Cancel an unpaid invoice, apply late fines                              | Back office, school admin               | `fees.structure.manage`   |
+| Request a concession for a student                                      | Front office, back office, school admin | `fees.collect`            |
+| Approve or reject a concession (not one you requested yourself)         | Principal, back office, school admin    | `fees.concession.approve` |
+| Record a counter payment (cash, cheque, DD, bank transfer, UPI at desk) | Front office, back office, school admin | `fees.collect`            |
+| Refund a payment, or mark a cheque as bounced                           | Back office, school admin               | `fees.refund`             |
+| Read invoices, payments, receipts, dues and collection reports          | Front office, back office, principal    | `fees.read` (school)      |
+| Connect the school's Razorpay account                                   | School admin                            | `school.settings.manage`  |
+| See their children's fees and pay online                                | Parent                                  | `fees.read` + `fees.pay`  |
 
 ## Model
 

@@ -3,6 +3,7 @@
 Spec: `specs/2026-12-10-fees-and-payments-design.md`.
 
 User stories:
+
 - As accounts, I set up fee heads and a structure per class with instalments and generate a year of invoices in one go.
 - As front office, I find a student, see what is due, take cash or a cheque, and print a numbered receipt.
 - As front office, I ask for a sibling or staff-ward concession; the principal or accounts approves it, and unpaid invoices drop.

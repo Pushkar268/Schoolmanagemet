@@ -20,13 +20,13 @@ Schools bill per instalment, take money at the counter and online, give concessi
 
 ## Alternatives Considered
 
-| Alternative                                     | Pros                       | Cons                                                                   | Why Not                                           |
-| ----------------------------------------------- | -------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------- |
-| Running balance per student (no invoices)       | Simple                     | Cannot say which instalment is overdue, or show concessions per head   | Schools think and report in instalments           |
-| Double-entry ledger tables                      | Full accounting            | Much more work, accountants already use Tally                          | Later export to Tally covers the need             |
-| Razorpay Route linked accounts under our account| One set of keys            | We onboard and KYC every school, and sit closer to the money flow      | The person chose each school's own account        |
-| Trust the browser's success redirect            | Fewer moving parts         | Anyone can fake a redirect                                             | Plan requires server confirmation                 |
-| Store gateway secrets in plain text             | Simpler                    | A database leak exposes every school's Razorpay account                | Encryption is cheap                               |
+| Alternative                                      | Pros               | Cons                                                                 | Why Not                                    |
+| ------------------------------------------------ | ------------------ | -------------------------------------------------------------------- | ------------------------------------------ |
+| Running balance per student (no invoices)        | Simple             | Cannot say which instalment is overdue, or show concessions per head | Schools think and report in instalments    |
+| Double-entry ledger tables                       | Full accounting    | Much more work, accountants already use Tally                        | Later export to Tally covers the need      |
+| Razorpay Route linked accounts under our account | One set of keys    | We onboard and KYC every school, and sit closer to the money flow    | The person chose each school's own account |
+| Trust the browser's success redirect             | Fewer moving parts | Anyone can fake a redirect                                           | Plan requires server confirmation          |
+| Store gateway secrets in plain text              | Simpler            | A database leak exposes every school's Razorpay account              | Encryption is cheap                        |
 
 ## Consequences
 

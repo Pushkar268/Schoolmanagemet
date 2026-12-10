@@ -75,7 +75,7 @@ export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   bank_transfer: 'Bank transfer (NEFT/IMPS)',
   upi: 'UPI at the counter',
   card: 'Card at the counter',
-  online: 'Online (Razorpay)',
+  online: 'Online payment',
 };
 
 export const REVERSAL_KINDS = ['refund', 'cheque_bounced'] as const;

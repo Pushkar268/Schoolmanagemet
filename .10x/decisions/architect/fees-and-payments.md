@@ -1,6 +1,7 @@
 # fees-and-payments (Architect)
 
 ADR-006. Module `apps/api/src/fees/` with:
+
 - `pricing.ts` (pure): invoice lines from items and concessions; allocation plan; reversal plan.
 - `fees-setup.controller.ts`: heads, structures, instalments, items, invoice generation, late fines.
 - `fees.controller.ts`: invoices, student ledger, concessions, counter payments, reversals, receipts, reports.
