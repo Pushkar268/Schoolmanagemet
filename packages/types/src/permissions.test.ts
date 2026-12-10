@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+import {
+  PERMISSIONS,
+  ROLE_PERMISSIONS,
+  hasPermission,
+  permissionsForRoles,
+} from './permissions.js';
+import { SCHOOL_ROLES } from './roles.js';
+
+describe('role permissions', () => {
+  it('gives every role at least school.read', () => {
+    for (const role of SCHOOL_ROLES) {
+      expect(ROLE_PERMISSIONS[role]).toContain('school.read');
+    }
+  });
+
+  it('only grants known permissions', () => {
+    for (const role of SCHOOL_ROLES) {
+      for (const p of ROLE_PERMISSIONS[role]) {
+        expect(PERMISSIONS).toContain(p);
+      }
+    }
+  });
+
+  it('keeps money and marks actions away from students and parents', () => {
+    for (const role of ['student', 'parent'] as const) {
+      expect(hasPermission([role], 'fees.collect')).toBe(false);
+      expect(hasPermission([role], 'marks.enter')).toBe(false);
+      expect(hasPermission([role], 'users.manage')).toBe(false);
+    }
+  });
+
+  it('lets the principal approve but not collect fees', () => {
+    expect(hasPermission(['principal'], 'admissions.approve')).toBe(true);
+    expect(hasPermission(['principal'], 'fees.collect')).toBe(false);
+  });
+
+  it('merges permissions of several roles without duplicates', () => {
+    const merged = permissionsForRoles(['teacher', 'parent']);
+    expect(new Set(merged).size).toBe(merged.length);
+    expect(merged).toContain('marks.enter');
+    expect(merged).toContain('fees.read');
+  });
+});
+
+describe('home screen areas', async () => {
+  const { areasFor } = await import('./areas.js');
+  it('shows parents fees but not users', () => {
+    const keys = areasFor(permissionsForRoles(['parent'])).map((a) => a.key);
+    expect(keys).toContain('fees');
+    expect(keys).not.toContain('users');
+  });
+  it('shows the school admin every area', async () => {
+    const { AREAS } = await import('./areas.js');
+    expect(areasFor(permissionsForRoles(['school_admin']))).toHaveLength(
+      AREAS.length,
+    );
+  });
+});

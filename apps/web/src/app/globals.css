@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+/* Colours mirror @school/ui so web and mobile look like one product. */
+@theme {
+  --color-brand: #1d4ed8;
+  --color-brand-dark: #1e40af;
+  --color-surface: #ffffff;
+  --color-canvas: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-danger: #b91c1c;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}

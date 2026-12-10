@@ -1,0 +1,5 @@
+# Engineering manager
+
+Sequence agreed with the person: 1 architecture plan (done), 2 skeleton (this), 3 admissions module.
+
+Active features: `foundation-skeleton`

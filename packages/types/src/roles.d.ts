@@ -1,0 +1,25 @@
+/**
+ * Roles a person can hold inside one school. A person can hold different
+ * roles at different schools (teacher at one, parent at another), so roles
+ * are always granted per school through a membership.
+ *
+ * The platform admin (us, the SaaS operator) is not a school role: it is a
+ * flag on the user and is checked separately.
+ */
+export declare const SCHOOL_ROLES: readonly [
+  'school_admin',
+  'principal',
+  'front_office',
+  'back_office',
+  'teacher',
+  'student',
+  'parent',
+];
+export type SchoolRole = (typeof SCHOOL_ROLES)[number];
+export declare const ROLE_LABELS: Record<SchoolRole, string>;
+/** Roles that sign in with a mobile number and a one-time code. */
+export declare const OTP_ROLES: readonly SchoolRole[];
+/** Roles that will need a one-time code as a second factor (not yet enforced). */
+export declare const SECOND_FACTOR_ROLES: readonly SchoolRole[];
+export declare function isSchoolRole(value: unknown): value is SchoolRole;
+//# sourceMappingURL=roles.d.ts.map

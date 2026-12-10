@@ -1,0 +1,15 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Packages allowed to run install scripts.
+onlyBuiltDependencies:
+  - '@prisma/engines'
+  - esbuild
+  - prisma
+  - sharp
+  - unrs-resolver
+
+# Security patches for transitive dependencies (see .10x/reviews).
+overrides:
+  effect@<3.22.1: ^3.22.1

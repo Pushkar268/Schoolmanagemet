@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+**/dist
+**/.next
+**/.expo
+**/generated
+**/node_modules
+**/.expo
+**/next-env.d.ts
+apps/mobile/assets
