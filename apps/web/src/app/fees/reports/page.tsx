@@ -24,12 +24,15 @@ import { formatDate } from '@/lib/format';
 const today = () =>
   new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
 
+/** Cells that start like a formula are prefixed, so Excel shows them as text. */
+function csvCell(v: string | number | null): string {
+  let s = String(v ?? '');
+  if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  return `"${s.replace(/"/g, '""')}"`;
+}
+
 function toCsv(rows: (string | number | null)[][]): string {
-  return rows
-    .map((r) =>
-      r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','),
-    )
-    .join('\n');
+  return rows.map((r) => r.map(csvCell).join(',')).join('\n');
 }
 
 function download(name: string, csv: string) {

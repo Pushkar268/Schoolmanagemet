@@ -404,6 +404,15 @@ describe('fees and payments', () => {
           reference: '123456',
         })
         .expect(400);
+      await as('front')
+        .post('/fees/payments')
+        .send({
+          studentId: ids.asha,
+          amountPaise: 100,
+          method: 'cash',
+          receivedOn: '2099-01-01',
+        })
+        .expect(400);
       await as('principal')
         .post('/fees/payments')
         .send({ studentId: ids.asha, amountPaise: 100, method: 'cash' })

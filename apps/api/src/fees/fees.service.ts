@@ -534,6 +534,11 @@ export class FeesService {
     request: AppRequest,
     input: CounterPaymentInput,
   ): Promise<string> {
+    if (input.receivedOn && input.receivedOn > todayInIndia()) {
+      throw new BadRequestException(
+        'A payment cannot be received in the future',
+      );
+    }
     return ctx.transaction((tx) =>
       this.recordPayment(tx, ctx.school.id, request, {
         ...input,
