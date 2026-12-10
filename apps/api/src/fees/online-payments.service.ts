@@ -64,7 +64,9 @@ export class OnlinePaymentsService {
       enabled: row.enabled,
       creds: {
         keyId: row.keyId,
-        keySecret: row.keySecretEncrypted ? this.box.open(row.keySecretEncrypted) : null,
+        keySecret: row.keySecretEncrypted
+          ? this.box.open(row.keySecretEncrypted)
+          : null,
         webhookSecret: row.webhookSecretEncrypted
           ? this.box.open(row.webhookSecretEncrypted)
           : null,
@@ -72,7 +74,11 @@ export class OnlinePaymentsService {
     };
   }
 
-  verifyRazorpayWebhook(creds: GatewayCredentials, raw: Buffer, signature: string): boolean {
+  verifyRazorpayWebhook(
+    creds: GatewayCredentials,
+    raw: Buffer,
+    signature: string,
+  ): boolean {
     return this.gateways.razorpay.verifyWebhookSignature(creds, raw, signature);
   }
 
@@ -123,11 +129,17 @@ export class OnlinePaymentsService {
       orderBy: [{ dueDate: 'asc' }, { invoiceNumber: 'asc' }],
     });
     if (invoices.length !== unique.length) {
-      throw new BadRequestException('Some of these invoices are already paid; reload');
+      throw new BadRequestException(
+        'Some of these invoices are already paid; reload',
+      );
     }
-    const amounts = invoices.map((i) => ({ id: i.id, balance: balancePaise(i) }));
+    const amounts = invoices.map((i) => ({
+      id: i.id,
+      balance: balancePaise(i),
+    }));
     const amountPaise = amounts.reduce((s, a) => s + a.balance, 0);
-    if (amountPaise <= 0) throw new BadRequestException('Nothing is due on these invoices');
+    if (amountPaise <= 0)
+      throw new BadRequestException('Nothing is due on these invoices');
     const student = await ctx.db.student.findFirstOrThrow({
       where: { id: input.studentId },
       select: { firstName: true, lastName: true, admissionNumber: true },
@@ -136,17 +148,21 @@ export class OnlinePaymentsService {
     const orderId = randomUUID();
     let gatewayOrderId: string;
     try {
-      ({ gatewayOrderId } = await this.gateways[gateway.provider].createOrder(gateway.creds, {
-        amountPaise,
-        receipt: orderId,
-        notes: {
-          school: ctx.school.slug,
-          admission_number: student.admissionNumber,
-          order: orderId,
+      ({ gatewayOrderId } = await this.gateways[gateway.provider].createOrder(
+        gateway.creds,
+        {
+          amountPaise,
+          receipt: orderId,
+          notes: {
+            school: ctx.school.slug,
+            admission_number: student.admissionNumber,
+            order: orderId,
+          },
         },
-      }));
+      ));
     } catch (e) {
-      if (e instanceof GatewayError) throw new ServiceUnavailableException(e.message);
+      if (e instanceof GatewayError)
+        throw new ServiceUnavailableException(e.message);
       throw e;
     }
     await ctx.transaction(async (tx) => {
@@ -178,7 +194,12 @@ export class OnlinePaymentsService {
           action: 'fees.order.created',
           entityType: 'payment_order',
           entityId: orderId,
-          after: { studentId: input.studentId, amountPaise, invoiceIds: unique, gatewayOrderId },
+          after: {
+            studentId: input.studentId,
+            amountPaise,
+            invoiceIds: unique,
+            gatewayOrderId,
+          },
         },
         schoolId,
       );
@@ -197,10 +218,13 @@ export class OnlinePaymentsService {
 
   /** An order the signed-in parent created, for one of their children. */
   async parentOrder(ctx: SchoolContext, orderId: string) {
-    const order = await ctx.db.paymentOrder.findFirst({ where: { id: orderId } });
+    const order = await ctx.db.paymentOrder.findFirst({
+      where: { id: orderId },
+    });
     if (!order) throw new NotFoundException('No such payment');
     const children = await this.childrenOf(ctx);
-    if (!children.includes(order.studentId)) throw new NotFoundException('No such payment');
+    if (!children.includes(order.studentId))
+      throw new NotFoundException('No such payment');
     return order;
   }
 
@@ -212,16 +236,26 @@ export class OnlinePaymentsService {
     ctx: SchoolContext,
     request: AppRequest,
     orderId: string,
-    callback: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string },
+    callback: {
+      razorpay_order_id: string;
+      razorpay_payment_id: string;
+      razorpay_signature: string;
+    },
   ): Promise<{ status: 'paid' | 'pending'; paymentId: string | null }> {
     const order = await this.parentOrder(ctx, orderId);
-    if (order.status === 'paid') return { status: 'paid', paymentId: order.paymentId };
-    if (order.provider !== 'razorpay' || order.gatewayOrderId !== callback.razorpay_order_id) {
+    if (order.status === 'paid')
+      return { status: 'paid', paymentId: order.paymentId };
+    if (
+      order.provider !== 'razorpay' ||
+      order.gatewayOrderId !== callback.razorpay_order_id
+    ) {
       throw new BadRequestException('This payment does not match the order');
     }
     const gateway = await this.schoolGateway(ctx.db);
     if (!gateway || gateway.provider !== 'razorpay') {
-      throw new ServiceUnavailableException('Online payment is not set up at this school');
+      throw new ServiceUnavailableException(
+        'Online payment is not set up at this school',
+      );
     }
     const razorpay = this.gateways.razorpay;
     if (
@@ -236,13 +270,22 @@ export class OnlinePaymentsService {
     }
     let captured: CapturedPayment | null;
     try {
-      captured = await razorpay.findCapturedPayment(gateway.creds, order.gatewayOrderId);
+      captured = await razorpay.findCapturedPayment(
+        gateway.creds,
+        order.gatewayOrderId,
+      );
     } catch (e) {
-      if (e instanceof GatewayError) return { status: 'pending', paymentId: null };
+      if (e instanceof GatewayError)
+        return { status: 'pending', paymentId: null };
       throw e;
     }
     if (!captured) return { status: 'pending', paymentId: null };
-    const paymentId = await this.settleOrder(ctx.school.id, order.id, captured, request);
+    const paymentId = await this.settleOrder(
+      ctx.school.id,
+      order.id,
+      captured,
+      request,
+    );
     return { status: 'paid', paymentId };
   }
 
@@ -254,11 +297,16 @@ export class OnlinePaymentsService {
   ): Promise<{ status: 'paid'; paymentId: string | null }> {
     if (!this.testGatewayAllowed) throw new NotFoundException();
     const order = await this.parentOrder(ctx, orderId);
-    if (order.provider !== 'test') throw new BadRequestException('Not a test payment');
+    if (order.provider !== 'test')
+      throw new BadRequestException('Not a test payment');
     const paymentId = await this.settleOrder(
       ctx.school.id,
       order.id,
-      { gatewayPaymentId: `test_pay_${randomUUID()}`, amountPaise: order.amountPaise, method: 'test' },
+      {
+        gatewayPaymentId: `test_pay_${randomUUID()}`,
+        amountPaise: order.amountPaise,
+        method: 'test',
+      },
       request,
     );
     return { status: 'paid', paymentId };
@@ -281,7 +329,9 @@ export class OnlinePaymentsService {
       if (event) {
         const fresh = await this.recordEvent(tx, schoolId, event);
         if (!fresh) {
-          const done = await tx.paymentOrder.findFirst({ where: { id: orderId, schoolId } });
+          const done = await tx.paymentOrder.findFirst({
+            where: { id: orderId, schoolId },
+          });
           return done?.paymentId ?? null;
         }
       }
@@ -312,7 +362,10 @@ export class OnlinePaymentsService {
         invoiceIds: order.invoices.map((i) => i.invoiceId),
         allowUnallocated: true,
       });
-      await tx.paymentOrder.update({ where: { id: orderId }, data: { paymentId } });
+      await tx.paymentOrder.update({
+        where: { id: orderId },
+        data: { paymentId },
+      });
       return paymentId;
     });
   }

@@ -38,7 +38,11 @@ export const CONCESSION_CATEGORY_LABELS: Record<ConcessionCategory, string> = {
 export const CONCESSION_KINDS = ['percent', 'fixed'] as const;
 export type ConcessionKind = (typeof CONCESSION_KINDS)[number];
 
-export const CONCESSION_STATUSES = ['requested', 'approved', 'rejected'] as const;
+export const CONCESSION_STATUSES = [
+  'requested',
+  'approved',
+  'rejected',
+] as const;
 export type ConcessionStatus = (typeof CONCESSION_STATUSES)[number];
 
 /** How money arrived. `online` is only set by the payment gateway. */
@@ -287,7 +291,12 @@ export interface DuesByClassDto {
 export interface DuesReportDto {
   byClass: DuesByClassDto[];
   students: DuesRowDto[];
-  totals: { payablePaise: number; paidPaise: number; balancePaise: number; overduePaise: number };
+  totals: {
+    payablePaise: number;
+    paidPaise: number;
+    balancePaise: number;
+    overduePaise: number;
+  };
 }
 
 export interface CollectionsReportDto {

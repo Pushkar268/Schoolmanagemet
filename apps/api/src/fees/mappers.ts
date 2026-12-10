@@ -30,18 +30,25 @@ export function currentClass(
   return e ? `${e.section.schoolClass.name} ${e.section.name}` : null;
 }
 
-export const studentName = (s: { firstName: string; lastName: string | null }) =>
-  [s.firstName, s.lastName].filter(Boolean).join(' ');
+export const studentName = (s: {
+  firstName: string;
+  lastName: string | null;
+}) => [s.firstName, s.lastName].filter(Boolean).join(' ');
 
 export const INVOICE_INCLUDE = {
   lines: { orderBy: { sortOrder: 'asc' } },
   instalment: { select: { name: true } },
-  student: { select: { firstName: true, lastName: true, admissionNumber: true } },
+  student: {
+    select: { firstName: true, lastName: true, admissionNumber: true },
+  },
 } as const satisfies Prisma.InvoiceInclude;
 
 type InvoiceRow = Prisma.InvoiceGetPayload<{ include: typeof INVOICE_INCLUDE }>;
 
-export function toInvoiceDto(i: InvoiceRow, today = todayInIndia()): InvoiceDto {
+export function toInvoiceDto(
+  i: InvoiceRow,
+  today = todayInIndia(),
+): InvoiceDto {
   const dueDate = fromDate(i.dueDate);
   const balance = i.status === 'cancelled' ? 0 : balancePaise(i);
   return {
@@ -107,9 +114,15 @@ export function toReversalDto(
   };
 }
 
-export function toPaymentDto(p: PaymentRow, names: Map<string, string>): PaymentDto {
+export function toPaymentDto(
+  p: PaymentRow,
+  names: Map<string, string>,
+): PaymentDto {
   const allocated = p.allocations.reduce((s, a) => s + a.amountPaise, 0);
-  const allocatedReversed = p.allocations.reduce((s, a) => s + a.reversedPaise, 0);
+  const allocatedReversed = p.allocations.reduce(
+    (s, a) => s + a.reversedPaise,
+    0,
+  );
   // Reversals take unallocated money first (see FeesService.reverse).
   const unallocatedReversed = p.reversedPaise - allocatedReversed;
   return {
@@ -128,7 +141,9 @@ export function toPaymentDto(p: PaymentRow, names: Map<string, string>): Payment
     instrumentDate: fromDate(p.instrumentDate),
     receivedOn: fromDate(p.receivedOn),
     remarks: p.remarks,
-    collectedByName: p.collectedById ? (names.get(p.collectedById) ?? null) : null,
+    collectedByName: p.collectedById
+      ? (names.get(p.collectedById) ?? null)
+      : null,
     allocations: p.allocations.map((a) => ({
       invoiceId: a.invoiceId,
       invoiceNumber: a.invoice.invoiceNumber,
@@ -141,7 +156,9 @@ export function toPaymentDto(p: PaymentRow, names: Map<string, string>): Payment
 }
 
 export const CONCESSION_INCLUDE = {
-  student: { select: { firstName: true, lastName: true, admissionNumber: true } },
+  student: {
+    select: { firstName: true, lastName: true, admissionNumber: true },
+  },
   academicYear: { select: { name: true } },
   feeHead: { select: { name: true } },
 } as const satisfies Prisma.FeeConcessionInclude;
@@ -176,7 +193,14 @@ export function toConcessionDto(
 
 /** Names of the staff who appear on payments and concessions. */
 export async function userNames(
-  db: { user: { findMany: (args: { where: { id: { in: string[] } }; select: { id: true; name: true } }) => Promise<{ id: string; name: string }[]> } },
+  db: {
+    user: {
+      findMany: (args: {
+        where: { id: { in: string[] } };
+        select: { id: true; name: true };
+      }) => Promise<{ id: string; name: string }[]>;
+    };
+  },
   ids: (string | null | undefined)[],
 ): Promise<Map<string, string>> {
   const unique = [...new Set(ids.filter((i): i is string => !!i))];

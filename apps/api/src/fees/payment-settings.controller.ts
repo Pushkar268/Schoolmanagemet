@@ -24,7 +24,8 @@ import { OnlinePaymentsService } from './online-payments.service.js';
 export class PaymentSettingsController {
   constructor(
     @Inject(AuditService) private readonly audit: AuditService,
-    @Inject(OnlinePaymentsService) private readonly online: OnlinePaymentsService,
+    @Inject(OnlinePaymentsService)
+    private readonly online: OnlinePaymentsService,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
@@ -36,7 +37,8 @@ export class PaymentSettingsController {
       provider: row?.provider ?? null,
       enabled: row?.enabled ?? false,
       keyId: row?.keyId ?? null,
-      testMode: row?.provider === 'test' || !!row?.keyId?.startsWith('rzp_test_'),
+      testMode:
+        row?.provider === 'test' || !!row?.keyId?.startsWith('rzp_test_'),
       hasSecrets: !!row?.keySecretEncrypted && !!row?.webhookSecretEncrypted,
       webhookUrl: `${this.config.BETTER_AUTH_URL.replace(/\/$/, '')}/api/webhooks/razorpay/${ctx.school.slug}`,
       testGatewayAllowed: this.online.testGatewayAllowed,
@@ -65,7 +67,8 @@ export class PaymentSettingsController {
         webhookSecretEncrypted: null,
       };
     } else {
-      const sameAccount = before?.provider === 'razorpay' && before.keyId === input.keyId;
+      const sameAccount =
+        before?.provider === 'razorpay' && before.keyId === input.keyId;
       const keySecret = input.keySecret
         ? this.online.seal(input.keySecret)
         : sameAccount
@@ -99,7 +102,11 @@ export class PaymentSettingsController {
       entityType: 'payment_gateway_settings',
       entityId: ctx.school.id,
       before: before
-        ? { provider: before.provider, enabled: before.enabled, keyId: before.keyId }
+        ? {
+            provider: before.provider,
+            enabled: before.enabled,
+            keyId: before.keyId,
+          }
         : undefined,
       // Never the secrets: only whether they changed.
       after: {
@@ -107,7 +114,8 @@ export class PaymentSettingsController {
         enabled: data.enabled,
         keyId: data.keyId,
         keySecretChanged: input.provider === 'razorpay' && !!input.keySecret,
-        webhookSecretChanged: input.provider === 'razorpay' && !!input.webhookSecret,
+        webhookSecretChanged:
+          input.provider === 'razorpay' && !!input.webhookSecret,
       },
     });
     return this.get(ctx);

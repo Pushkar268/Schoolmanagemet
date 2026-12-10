@@ -179,11 +179,10 @@ export const collectionsQuerySchema = z
     message: 'The range must end after it starts',
     path: ['to'],
   })
-  .refine(
-    (v) =>
-      (Date.parse(v.to) - Date.parse(v.from)) / 86_400_000 <= 366,
-    { message: 'Pick at most a year', path: ['to'] },
-  );
+  .refine((v) => (Date.parse(v.to) - Date.parse(v.from)) / 86_400_000 <= 366, {
+    message: 'Pick at most a year',
+    path: ['to'],
+  });
 
 // --- Online payments --------------------------------------------------------
 
@@ -194,7 +193,10 @@ export const gatewaySettingsSchema = z.discriminatedUnion('provider', [
     keyId: z
       .string()
       .trim()
-      .regex(/^rzp_(test|live)_[A-Za-z0-9]{6,32}$/, 'Paste the Razorpay key id'),
+      .regex(
+        /^rzp_(test|live)_[A-Za-z0-9]{6,32}$/,
+        'Paste the Razorpay key id',
+      ),
     /** Leave out to keep the saved secrets. */
     keySecret: z.string().trim().min(8).max(200).optional(),
     webhookSecret: z.string().trim().min(8).max(200).optional(),

@@ -81,7 +81,9 @@ export function balancePaise(i: InvoiceAmounts): number {
 }
 
 /** The status an open invoice should have for its amounts. */
-export function invoiceStatusFor(i: InvoiceAmounts): Exclude<InvoiceStatus, 'cancelled'> {
+export function invoiceStatusFor(
+  i: InvoiceAmounts,
+): Exclude<InvoiceStatus, 'cancelled'> {
   if (i.paidPaise >= payablePaise(i)) return 'paid';
   return i.paidPaise > 0 ? 'partially_paid' : 'issued';
 }
@@ -140,13 +142,21 @@ export function planReversal(
       `Only ${available} paise of this payment can still be reversed`,
     );
   }
-  const plan: { allocationId: string; invoiceId: string; amountPaise: number }[] = [];
+  const plan: {
+    allocationId: string;
+    invoiceId: string;
+    amountPaise: number;
+  }[] = [];
   let left = amountPaise;
   for (const a of ordered) {
     if (left === 0) break;
     const take = Math.min(left, a.amountPaise - a.reversedPaise);
     if (take > 0) {
-      plan.push({ allocationId: a.id, invoiceId: a.invoiceId, amountPaise: take });
+      plan.push({
+        allocationId: a.id,
+        invoiceId: a.invoiceId,
+        amountPaise: take,
+      });
     }
     left -= take;
   }
@@ -177,6 +187,9 @@ export function formatReceiptNumber(fy: string, sequence: number): string {
 }
 
 /** INV/2026-27/00001: invoices run per academic year. */
-export function formatInvoiceNumber(yearName: string, sequence: number): string {
+export function formatInvoiceNumber(
+  yearName: string,
+  sequence: number,
+): string {
   return `INV/${yearName}/${String(sequence).padStart(5, '0')}`;
 }

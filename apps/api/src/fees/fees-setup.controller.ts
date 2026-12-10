@@ -41,9 +41,14 @@ const STRUCTURE_INCLUDE = {
   },
 } as const satisfies Prisma.FeeStructureInclude;
 
-type StructureRow = Prisma.FeeStructureGetPayload<{ include: typeof STRUCTURE_INCLUDE }>;
+type StructureRow = Prisma.FeeStructureGetPayload<{
+  include: typeof STRUCTURE_INCLUDE;
+}>;
 
-function toStructureDto(s: StructureRow, invoiceCount: number): FeeStructureDto {
+function toStructureDto(
+  s: StructureRow,
+  invoiceCount: number,
+): FeeStructureDto {
   return {
     id: s.id,
     name: s.name,
@@ -78,10 +83,17 @@ const toHeadDto = (h: {
   name: string;
   description: string | null;
   active: boolean;
-}): FeeHeadDto => ({ id: h.id, name: h.name, description: h.description, active: h.active });
+}): FeeHeadDto => ({
+  id: h.id,
+  name: h.name,
+  description: h.description,
+  active: h.active,
+});
 
 function isUniqueViolation(e: unknown): boolean {
-  return e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002';
+  return (
+    e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002'
+  );
 }
 
 const structureListQuery = z.object({ academicYearId: z.uuid().optional() });
@@ -128,7 +140,8 @@ export class FeesSetupController {
       });
       return toHeadDto(row);
     } catch (e) {
-      if (isUniqueViolation(e)) throw new ConflictException('A fee head with that name exists');
+      if (isUniqueViolation(e))
+        throw new ConflictException('A fee head with that name exists');
       throw e;
     }
   }
@@ -148,7 +161,8 @@ export class FeesSetupController {
     try {
       await ctx.db.feeHead.updateMany({ where: { id }, data: input });
     } catch (e) {
-      if (isUniqueViolation(e)) throw new ConflictException('A fee head with that name exists');
+      if (isUniqueViolation(e))
+        throw new ConflictException('A fee head with that name exists');
       throw e;
     }
     await this.audit.record(ctx.db, request, {
@@ -172,7 +186,10 @@ export class FeesSetupController {
       where: { academicYearId: q.academicYearId },
       include: STRUCTURE_INCLUDE,
     });
-    const counts = await this.invoiceCounts(ctx, rows.map((r) => r.id));
+    const counts = await this.invoiceCounts(
+      ctx,
+      rows.map((r) => r.id),
+    );
     return rows
       .sort(
         (a, b) =>
@@ -209,7 +226,9 @@ export class FeesSetupController {
       return this.structure(ctx, row.id);
     } catch (e) {
       if (isUniqueViolation(e)) {
-        throw new ConflictException('This class already has a structure for that year');
+        throw new ConflictException(
+          'This class already has a structure for that year',
+        );
       }
       throw e;
     }
@@ -222,7 +241,10 @@ export class FeesSetupController {
     @Param('id') rawId: string,
   ): Promise<FeeStructureDto> {
     const id = parseId(rawId);
-    const row = await ctx.db.feeStructure.findFirst({ where: { id }, include: STRUCTURE_INCLUDE });
+    const row = await ctx.db.feeStructure.findFirst({
+      where: { id },
+      include: STRUCTURE_INCLUDE,
+    });
     if (!row) throw new NotFoundException('No such fee structure');
     const counts = await this.invoiceCounts(ctx, [id]);
     return toStructureDto(row, counts.get(id) ?? 0);
@@ -283,7 +305,8 @@ export class FeesSetupController {
         after: { structureId: id, ...input },
       });
     } catch (e) {
-      if (isUniqueViolation(e)) throw new ConflictException('An instalment with that name exists');
+      if (isUniqueViolation(e))
+        throw new ConflictException('An instalment with that name exists');
       throw e;
     }
     return this.structure(ctx, id);
@@ -300,9 +323,13 @@ export class FeesSetupController {
     const id = parseId(rawId);
     const instalment = await ctx.db.feeInstalment.findFirst({ where: { id } });
     if (!instalment) throw new NotFoundException('No such instalment');
-    const invoices = await ctx.db.invoice.count({ where: { instalmentId: id } });
+    const invoices = await ctx.db.invoice.count({
+      where: { instalmentId: id },
+    });
     if (invoices > 0) {
-      throw new ConflictException('Invoices exist for this instalment; cancel them first');
+      throw new ConflictException(
+        'Invoices exist for this instalment; cancel them first',
+      );
     }
     await ctx.db.feeInstalment.deleteMany({ where: { id } });
     await this.audit.record(ctx.db, request, {
@@ -325,10 +352,15 @@ export class FeesSetupController {
     const id = parseId(rawId);
     const input = parseInput(feeStructureItemSchema, body);
     const [instalment, head] = await Promise.all([
-      ctx.db.feeInstalment.findFirst({ where: { id: input.instalmentId, structureId: id } }),
-      ctx.db.feeHead.findFirst({ where: { id: input.feeHeadId, active: true } }),
+      ctx.db.feeInstalment.findFirst({
+        where: { id: input.instalmentId, structureId: id },
+      }),
+      ctx.db.feeHead.findFirst({
+        where: { id: input.feeHeadId, active: true },
+      }),
     ]);
-    if (!instalment) throw new BadRequestException('No such instalment in this structure');
+    if (!instalment)
+      throw new BadRequestException('No such instalment in this structure');
     if (!head) throw new BadRequestException('No such fee head');
     try {
       const row = await ctx.db.feeStructureItem.create({
@@ -342,7 +374,9 @@ export class FeesSetupController {
       });
     } catch (e) {
       if (isUniqueViolation(e)) {
-        throw new ConflictException('That fee head is already in this instalment');
+        throw new ConflictException(
+          'That fee head is already in this instalment',
+        );
       }
       throw e;
     }
@@ -366,7 +400,10 @@ export class FeesSetupController {
       action: 'fees.item.updated',
       entityType: 'fee_structure_item',
       entityId: id,
-      before: { amountPaise: before.amountPaise, newAdmissionsOnly: before.newAdmissionsOnly },
+      before: {
+        amountPaise: before.amountPaise,
+        newAdmissionsOnly: before.newAdmissionsOnly,
+      },
       after: input,
     });
     return this.structure(ctx, before.structureId);
@@ -417,10 +454,15 @@ export class FeesSetupController {
       },
       _count: { _all: true },
     });
-    const byInstalment = new Map(grouped.map((g) => [g.instalmentId, g._count._all]));
+    const byInstalment = new Map(
+      grouped.map((g) => [g.instalmentId, g._count._all]),
+    );
     const counts = new Map<string, number>();
     for (const i of instalments) {
-      counts.set(i.structureId, (counts.get(i.structureId) ?? 0) + (byInstalment.get(i.id) ?? 0));
+      counts.set(
+        i.structureId,
+        (counts.get(i.structureId) ?? 0) + (byInstalment.get(i.id) ?? 0),
+      );
     }
     return counts;
   }

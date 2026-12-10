@@ -26,7 +26,11 @@ export interface PaymentGateway {
   readonly provider: GatewayProvider;
   createOrder(
     creds: GatewayCredentials,
-    order: { amountPaise: number; receipt: string; notes: Record<string, string> },
+    order: {
+      amountPaise: number;
+      receipt: string;
+      notes: Record<string, string>;
+    },
   ): Promise<CreatedOrder>;
   /** Asks the gateway, server to server, whether the order has been paid. */
   findCapturedPayment(

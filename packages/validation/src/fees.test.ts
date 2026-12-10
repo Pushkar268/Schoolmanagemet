@@ -35,7 +35,9 @@ describe('counter payments', () => {
       { amountPaise: 0, method: 'cash' },
       { amountPaise: 100, method: 'online' },
     ]) {
-      expect(counterPaymentSchema.safeParse({ studentId: ID, ...bad }).success).toBe(false);
+      expect(
+        counterPaymentSchema.safeParse({ studentId: ID, ...bad }).success,
+      ).toBe(false);
     }
   });
 });
@@ -49,16 +51,24 @@ describe('concessions', () => {
       kind: 'percent',
       reason: 'Topper',
     };
-    expect(concessionSchema.safeParse({ ...base, value: 100 }).success).toBe(true);
-    expect(concessionSchema.safeParse({ ...base, value: 101 }).success).toBe(false);
+    expect(concessionSchema.safeParse({ ...base, value: 100 }).success).toBe(
+      true,
+    );
+    expect(concessionSchema.safeParse({ ...base, value: 101 }).success).toBe(
+      false,
+    );
   });
 });
 
 describe('reversals', () => {
   it('needs an amount for a refund but not for a bounced cheque', () => {
-    expect(reversalSchema.safeParse({ kind: 'refund', reason: 'Left school' }).success).toBe(false);
     expect(
-      reversalSchema.safeParse({ kind: 'cheque_bounced', reason: 'Bounced' }).success,
+      reversalSchema.safeParse({ kind: 'refund', reason: 'Left school' })
+        .success,
+    ).toBe(false);
+    expect(
+      reversalSchema.safeParse({ kind: 'cheque_bounced', reason: 'Bounced' })
+        .success,
     ).toBe(true);
   });
 });
@@ -75,8 +85,11 @@ describe('gateway settings', () => {
       }).success,
     ).toBe(true);
     expect(
-      gatewaySettingsSchema.safeParse({ provider: 'razorpay', enabled: true, keyId: 'abc' })
-        .success,
+      gatewaySettingsSchema.safeParse({
+        provider: 'razorpay',
+        enabled: true,
+        keyId: 'abc',
+      }).success,
     ).toBe(false);
   });
 });

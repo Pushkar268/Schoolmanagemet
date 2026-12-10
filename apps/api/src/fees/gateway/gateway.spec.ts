@@ -1,7 +1,11 @@
 import { SecretBox } from './secrets.js';
 import { RazorpayGateway, hmacSha256Hex } from './razorpay.gateway.js';
 
-const creds = { keyId: 'rzp_test_abc123', keySecret: 'key-secret', webhookSecret: 'hook-secret' };
+const creds = {
+  keyId: 'rzp_test_abc123',
+  keySecret: 'key-secret',
+  webhookSecret: 'hook-secret',
+};
 
 describe('SecretBox', () => {
   const box = SecretBox.fromConfig({ BETTER_AUTH_SECRET: 'x'.repeat(32) });
@@ -28,16 +32,32 @@ describe('RazorpayGateway signatures', () => {
 
   it('accepts the checkout signature Razorpay computes', () => {
     const sig = hmacSha256Hex('key-secret', 'order_1|pay_1');
-    expect(gateway.verifyCheckoutSignature(creds, 'order_1', 'pay_1', sig)).toBe(true);
-    expect(gateway.verifyCheckoutSignature(creds, 'order_1', 'pay_2', sig)).toBe(false);
+    expect(
+      gateway.verifyCheckoutSignature(creds, 'order_1', 'pay_1', sig),
+    ).toBe(true);
+    expect(
+      gateway.verifyCheckoutSignature(creds, 'order_1', 'pay_2', sig),
+    ).toBe(false);
   });
 
   it('checks webhooks over the raw bytes with the webhook secret', () => {
     const raw = Buffer.from('{"event":"order.paid"}');
     const sig = hmacSha256Hex('hook-secret', raw);
     expect(gateway.verifyWebhookSignature(creds, raw, sig)).toBe(true);
-    expect(gateway.verifyWebhookSignature(creds, Buffer.from('{"event": "order.paid"}'), sig)).toBe(false);
-    expect(gateway.verifyWebhookSignature({ ...creds, webhookSecret: null }, raw, sig)).toBe(false);
+    expect(
+      gateway.verifyWebhookSignature(
+        creds,
+        Buffer.from('{"event": "order.paid"}'),
+        sig,
+      ),
+    ).toBe(false);
+    expect(
+      gateway.verifyWebhookSignature(
+        { ...creds, webhookSecret: null },
+        raw,
+        sig,
+      ),
+    ).toBe(false);
   });
 
   it('creates orders with basic auth and amounts in paise', async () => {
@@ -47,11 +67,20 @@ describe('RazorpayGateway signatures', () => {
       return new Response(JSON.stringify({ id: 'order_X' }), { status: 200 });
     }) as unknown as typeof fetch;
     const g = new RazorpayGateway('https://api.example.test', http);
-    const order = await g.createOrder(creds, { amountPaise: 1234, receipt: 'r', notes: {} });
+    const order = await g.createOrder(creds, {
+      amountPaise: 1234,
+      receipt: 'r',
+      notes: {},
+    });
     expect(order.gatewayOrderId).toBe('order_X');
     expect(calls[0]!.url).toBe('https://api.example.test/orders');
-    expect(JSON.parse(calls[0]!.init.body as string)).toMatchObject({ amount: 1234, currency: 'INR' });
-    expect((calls[0]!.init.headers as Record<string, string>).authorization).toBe(
+    expect(JSON.parse(calls[0]!.init.body as string)).toMatchObject({
+      amount: 1234,
+      currency: 'INR',
+    });
+    expect(
+      (calls[0]!.init.headers as Record<string, string>).authorization,
+    ).toBe(
       `Basic ${Buffer.from('rzp_test_abc123:key-secret').toString('base64')}`,
     );
   });

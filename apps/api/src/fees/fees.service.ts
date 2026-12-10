@@ -163,7 +163,9 @@ export class FeesService {
             },
           }),
         ]);
-        const have = new Set(existing.map((e) => `${e.studentId}:${e.instalmentId}`));
+        const have = new Set(
+          existing.map((e) => `${e.studentId}:${e.instalmentId}`),
+        );
 
         const invoices: {
           id: string;
@@ -176,7 +178,11 @@ export class FeesService {
           const isNew = student.admittedOn >= structure.academicYear.startDate;
           const mine: PriceConcession[] = concessions
             .filter((c) => c.studentId === student.id)
-            .map((c) => ({ feeHeadId: c.feeHeadId, kind: c.kind, value: c.value }));
+            .map((c) => ({
+              feeHeadId: c.feeHeadId,
+              kind: c.kind,
+              value: c.value,
+            }));
           for (const instalment of structure.instalments) {
             if (have.has(`${student.id}:${instalment.id}`)) continue;
             const items = structure.items
@@ -216,7 +222,10 @@ export class FeesService {
               return {
                 id: inv.id,
                 schoolId,
-                invoiceNumber: formatInvoiceNumber(structure.academicYear.name, first + n),
+                invoiceNumber: formatInvoiceNumber(
+                  structure.academicYear.name,
+                  first + n,
+                ),
                 studentId: inv.studentId,
                 academicYearId: structure.academicYearId,
                 instalmentId: inv.instalmentId,
@@ -278,7 +287,9 @@ export class FeesService {
           include: {
             instalment: {
               select: {
-                structure: { select: { lateFinePaise: true, lateFineGraceDays: true } },
+                structure: {
+                  select: { lateFinePaise: true, lateFineGraceDays: true },
+                },
               },
             },
             lines: { select: { sortOrder: true } },
@@ -288,12 +299,21 @@ export class FeesService {
         let total = 0;
         for (const inv of candidates) {
           const rule = inv.instalment.structure;
-          if (!isPastGrace(fromDate(inv.dueDate), rule.lateFineGraceDays, asOf)) continue;
+          if (!isPastGrace(fromDate(inv.dueDate), rule.lateFineGraceDays, asOf))
+            continue;
           const updated = await tx.invoice.updateMany({
-            where: { id: inv.id, schoolId, finePaise: 0, status: { in: [...OPEN] } },
+            where: {
+              id: inv.id,
+              schoolId,
+              finePaise: 0,
+              status: { in: [...OPEN] },
+            },
             data: {
               finePaise: rule.lateFinePaise,
-              status: invoiceStatusFor({ ...inv, finePaise: rule.lateFinePaise }),
+              status: invoiceStatusFor({
+                ...inv,
+                finePaise: rule.lateFinePaise,
+              }),
             },
           });
           if (updated.count === 0) continue;
@@ -334,10 +354,19 @@ export class FeesService {
     input: ConcessionInput,
   ): Promise<string> {
     const [student, year, head] = await Promise.all([
-      ctx.db.student.findFirst({ where: { id: input.studentId }, select: { id: true } }),
-      ctx.db.academicYear.findFirst({ where: { id: input.academicYearId }, select: { id: true } }),
+      ctx.db.student.findFirst({
+        where: { id: input.studentId },
+        select: { id: true },
+      }),
+      ctx.db.academicYear.findFirst({
+        where: { id: input.academicYearId },
+        select: { id: true },
+      }),
       input.feeHeadId
-        ? ctx.db.feeHead.findFirst({ where: { id: input.feeHeadId }, select: { id: true } })
+        ? ctx.db.feeHead.findFirst({
+            where: { id: input.feeHeadId },
+            select: { id: true },
+          })
         : Promise.resolve({ id: null }),
     ]);
     if (!student) throw new BadRequestException('No such student');
@@ -384,7 +413,9 @@ export class FeesService {
   ): Promise<{ repriced: number }> {
     return ctx.transaction(async (tx) => {
       const schoolId = ctx.school.id;
-      const concession = await tx.feeConcession.findFirst({ where: { id, schoolId } });
+      const concession = await tx.feeConcession.findFirst({
+        where: { id, schoolId },
+      });
       if (!concession) throw new NotFoundException('No such concession');
       if (concession.requestedById === ctx.userId) {
         throw new ForbiddenException(
@@ -401,11 +432,18 @@ export class FeesService {
         },
       });
       if (claimed.count === 0) {
-        throw new ConflictException(`This concession is already ${concession.status}`);
+        throw new ConflictException(
+          `This concession is already ${concession.status}`,
+        );
       }
       const repriced =
         decision === 'approved'
-          ? await this.repriceOpenInvoices(tx, schoolId, concession.studentId, concession.academicYearId)
+          ? await this.repriceOpenInvoices(
+              tx,
+              schoolId,
+              concession.studentId,
+              concession.academicYearId,
+            )
           : 0;
       await this.audit.recordInTransaction(
         tx,
@@ -434,7 +472,12 @@ export class FeesService {
         where: { schoolId, studentId, academicYearId, status: 'approved' },
       }),
       tx.invoice.findMany({
-        where: { schoolId, studentId, academicYearId, status: { in: [...OPEN] } },
+        where: {
+          schoolId,
+          studentId,
+          academicYearId,
+          status: { in: [...OPEN] },
+        },
         include: { lines: { orderBy: { sortOrder: 'asc' } } },
       }),
     ]);
@@ -445,7 +488,9 @@ export class FeesService {
     }));
     let repriced = 0;
     for (const invoice of invoices) {
-      const feeLines = invoice.lines.filter((l) => l.kind === 'fee' && l.feeHeadId);
+      const feeLines = invoice.lines.filter(
+        (l) => l.kind === 'fee' && l.feeHeadId,
+      );
       const priced = priceInvoice(
         feeLines.map((l) => ({
           feeHeadId: l.feeHeadId!,
@@ -469,7 +514,8 @@ export class FeesService {
           status: invoiceStatusFor(amounts),
         },
       });
-      if (updated.count === 0) throw new ConflictException('An invoice changed; try again');
+      if (updated.count === 0)
+        throw new ConflictException('An invoice changed; try again');
       for (const [n, line] of feeLines.entries()) {
         await tx.invoiceLine.update({
           where: { id: line.id },
@@ -534,7 +580,9 @@ export class FeesService {
     ].map((i) => ({ id: i.id, balancePaise: balancePaise(i) }));
 
     const owed = ordered.reduce((s, i) => s + Math.max(0, i.balancePaise), 0);
-    const toAllocate = p.allowUnallocated ? Math.min(p.amountPaise, owed) : p.amountPaise;
+    const toAllocate = p.allowUnallocated
+      ? Math.min(p.amountPaise, owed)
+      : p.amountPaise;
     let plan: { invoiceId: string; amountPaise: number }[] = [];
     if (toAllocate > 0) {
       try {
@@ -627,14 +675,23 @@ export class FeesService {
         include: { allocations: true },
       });
       if (!payment) throw new NotFoundException('No such payment');
-      if (input.kind === 'cheque_bounced' && !['cheque', 'demand_draft'].includes(payment.method)) {
-        throw new BadRequestException('Only a cheque or demand draft can bounce');
+      if (
+        input.kind === 'cheque_bounced' &&
+        !['cheque', 'demand_draft'].includes(payment.method)
+      ) {
+        throw new BadRequestException(
+          'Only a cheque or demand draft can bounce',
+        );
       }
       const remaining = payment.amountPaise - payment.reversedPaise;
-      if (remaining === 0) throw new ConflictException('This payment has already been reversed');
-      const amount = input.kind === 'cheque_bounced' ? remaining : input.amountPaise!;
+      if (remaining === 0)
+        throw new ConflictException('This payment has already been reversed');
+      const amount =
+        input.kind === 'cheque_bounced' ? remaining : input.amountPaise!;
       if (amount > remaining) {
-        throw new BadRequestException(`At most ${remaining} paise can be reversed`);
+        throw new BadRequestException(
+          `At most ${remaining} paise can be reversed`,
+        );
       }
 
       const allocatedLeft = payment.allocations.reduce(
@@ -644,22 +701,34 @@ export class FeesService {
       const unallocatedLeft = remaining - allocatedLeft;
       const fromAllocations = amount - Math.min(amount, unallocatedLeft);
       const plan =
-        fromAllocations > 0 ? planReversal(payment.allocations, fromAllocations) : [];
+        fromAllocations > 0
+          ? planReversal(payment.allocations, fromAllocations)
+          : [];
 
       const claimed = await tx.payment.updateMany({
-        where: { id: paymentId, schoolId, reversedPaise: payment.reversedPaise },
+        where: {
+          id: paymentId,
+          schoolId,
+          reversedPaise: payment.reversedPaise,
+        },
         data: { reversedPaise: payment.reversedPaise + amount },
       });
       if (claimed.count === 0) {
-        throw new ConflictException('This payment changed just now; reload and try again');
+        throw new ConflictException(
+          'This payment changed just now; reload and try again',
+        );
       }
       for (const step of plan) {
         await tx.paymentAllocation.update({
           where: { id: step.allocationId },
           data: { reversedPaise: { increment: step.amountPaise } },
         });
-        if (!(await adjustPaid(tx, schoolId, step.invoiceId, -step.amountPaise))) {
-          throw new ConflictException('An invoice changed just now; reload and try again');
+        if (
+          !(await adjustPaid(tx, schoolId, step.invoiceId, -step.amountPaise))
+        ) {
+          throw new ConflictException(
+            'An invoice changed just now; reload and try again',
+          );
         }
       }
       const reversal = await tx.paymentReversal.create({
@@ -684,7 +753,10 @@ export class FeesService {
             reversalId: reversal.id,
             amountPaise: amount,
             reason: input.reason,
-            invoices: plan.map((s) => ({ invoiceId: s.invoiceId, amountPaise: s.amountPaise })),
+            invoices: plan.map((s) => ({
+              invoiceId: s.invoiceId,
+              amountPaise: s.amountPaise,
+            })),
           },
         },
         schoolId,

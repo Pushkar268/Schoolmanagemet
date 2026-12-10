@@ -19,7 +19,13 @@ interface RazorpayEvent {
   event?: string;
   payload?: {
     payment?: {
-      entity?: { id?: string; order_id?: string; amount?: number; status?: string; method?: string };
+      entity?: {
+        id?: string;
+        order_id?: string;
+        amount?: number;
+        status?: string;
+        method?: string;
+      };
     };
     order?: { entity?: { id?: string } };
   };
@@ -36,7 +42,8 @@ export class RazorpayWebhookController {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(OnlinePaymentsService) private readonly online: OnlinePaymentsService,
+    @Inject(OnlinePaymentsService)
+    private readonly online: OnlinePaymentsService,
   ) {}
 
   @Post(':slug')
@@ -49,7 +56,11 @@ export class RazorpayWebhookController {
     const raw: unknown = request.body;
     const signature = request.headers['x-razorpay-signature'];
     const slug = schoolSlugSchema.safeParse(rawSlug);
-    if (!Buffer.isBuffer(raw) || typeof signature !== 'string' || !slug.success) {
+    if (
+      !Buffer.isBuffer(raw) ||
+      typeof signature !== 'string' ||
+      !slug.success
+    ) {
       throw new BadRequestException('Bad webhook');
     }
     // schools is a platform table; everything after this is tenant-scoped.
@@ -82,7 +93,8 @@ export class RazorpayWebhookController {
         : createHash('sha256').update(raw).digest('hex');
     const type = event.event ?? 'unknown';
     const payment = event.payload?.payment?.entity;
-    const gatewayOrderId = event.payload?.order?.entity?.id ?? payment?.order_id;
+    const gatewayOrderId =
+      event.payload?.order?.entity?.id ?? payment?.order_id;
 
     if (
       (type === 'order.paid' || type === 'payment.captured') &&
@@ -102,7 +114,11 @@ export class RazorpayWebhookController {
       await this.online.settleOrder(
         school.id,
         order.id,
-        { gatewayPaymentId: payment.id, amountPaise: payment.amount, method: payment.method ?? null },
+        {
+          gatewayPaymentId: payment.id,
+          amountPaise: payment.amount,
+          method: payment.method ?? null,
+        },
         null,
         { provider: 'razorpay', eventId, eventType: type },
       );
@@ -110,7 +126,11 @@ export class RazorpayWebhookController {
     }
     // Other events (payment.failed and so on) are noted so repeats are cheap.
     await this.prisma.inTenantTransaction({ schoolId: school.id }, (tx) =>
-      this.online.recordEvent(tx, school.id, { provider: 'razorpay', eventId, eventType: type }),
+      this.online.recordEvent(tx, school.id, {
+        provider: 'razorpay',
+        eventId,
+        eventType: type,
+      }),
     );
     return { ok: true };
   }

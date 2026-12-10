@@ -11,7 +11,10 @@ import { RazorpayGateway } from './gateway/razorpay.gateway.js';
 import { SecretBox } from './gateway/secrets.js';
 import { TestGateway } from './gateway/test.gateway.js';
 import { MyFeesController } from './my-fees.controller.js';
-import { OnlinePaymentsService, SECRET_BOX } from './online-payments.service.js';
+import {
+  OnlinePaymentsService,
+  SECRET_BOX,
+} from './online-payments.service.js';
 import { PaymentSettingsController } from './payment-settings.controller.js';
 import { RazorpayWebhookController } from './razorpay-webhook.controller.js';
 

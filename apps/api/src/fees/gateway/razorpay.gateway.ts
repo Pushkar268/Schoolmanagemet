@@ -35,7 +35,11 @@ export class RazorpayGateway implements PaymentGateway {
 
   async createOrder(
     creds: GatewayCredentials,
-    order: { amountPaise: number; receipt: string; notes: Record<string, string> },
+    order: {
+      amountPaise: number;
+      receipt: string;
+      notes: Record<string, string>;
+    },
   ): Promise<CreatedOrder> {
     const body = await this.call<{ id: string }>(creds, 'POST', '/orders', {
       amount: order.amountPaise,
@@ -83,7 +87,10 @@ export class RazorpayGateway implements PaymentGateway {
     signature: string,
   ): boolean {
     if (!creds.webhookSecret) return false;
-    return sameSignature(hmacSha256Hex(creds.webhookSecret, rawBody), signature);
+    return sameSignature(
+      hmacSha256Hex(creds.webhookSecret, rawBody),
+      signature,
+    );
   }
 
   private async call<T>(
@@ -95,7 +102,9 @@ export class RazorpayGateway implements PaymentGateway {
     if (!creds.keyId || !creds.keySecret) {
       throw new GatewayError('Razorpay keys are not set up for this school');
     }
-    const auth = Buffer.from(`${creds.keyId}:${creds.keySecret}`).toString('base64');
+    const auth = Buffer.from(`${creds.keyId}:${creds.keySecret}`).toString(
+      'base64',
+    );
     let res: Response;
     try {
       res = await this.http(`${this.baseUrl}${path}`, {

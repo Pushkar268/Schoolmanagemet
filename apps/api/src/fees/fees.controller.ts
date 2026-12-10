@@ -37,7 +37,13 @@ import {
 } from '@school/validation';
 import { z } from 'zod';
 import { CurrentSchool, SchoolRoute } from '../common/decorators.js';
-import { fromDate, parseId, parseInput, toDate, todayInIndia } from '../common/http.js';
+import {
+  fromDate,
+  parseId,
+  parseInput,
+  toDate,
+  todayInIndia,
+} from '../common/http.js';
 import type { AppRequest, SchoolContext } from '../common/request-context.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import { FeesService } from './fees.service.js';
@@ -85,34 +91,57 @@ export class FeesController {
   async summary(@CurrentSchool() ctx: SchoolContext): Promise<FeesSummaryDto> {
     const today = todayInIndia();
     const monthStart = `${today.slice(0, 8)}01`;
-    const open = { status: { in: ['issued', 'partially_paid'] } } satisfies Prisma.InvoiceWhereInput;
+    const open = {
+      status: { in: ['issued', 'partially_paid'] },
+    } satisfies Prisma.InvoiceWhereInput;
     const overdueWhere = { ...open, dueDate: { lt: toDate(today) } };
-    const sums = { totalPaise: true, concessionPaise: true, finePaise: true, paidPaise: true } as const;
-    const [todayIn, monthIn, todayOut, monthOut, outstanding, overdue, overdueStudents, waiting] =
-      await Promise.all([
-        ctx.db.payment.aggregate({ where: { receivedOn: toDate(today) }, _sum: { amountPaise: true } }),
-        ctx.db.payment.aggregate({
-          where: { receivedOn: { gte: toDate(monthStart) } },
-          _sum: { amountPaise: true },
-        }),
-        ctx.db.paymentReversal.aggregate({
-          where: { createdAt: { gte: startOfIndianDay(today) } },
-          _sum: { amountPaise: true },
-        }),
-        ctx.db.paymentReversal.aggregate({
-          where: { createdAt: { gte: startOfIndianDay(monthStart) } },
-          _sum: { amountPaise: true },
-        }),
-        ctx.db.invoice.aggregate({ where: open, _sum: sums }),
-        ctx.db.invoice.aggregate({ where: overdueWhere, _sum: sums }),
-        ctx.db.invoice.groupBy({ by: ['studentId'], where: overdueWhere }),
-        ctx.db.feeConcession.count({ where: { status: 'requested' } }),
-      ]);
+    const sums = {
+      totalPaise: true,
+      concessionPaise: true,
+      finePaise: true,
+      paidPaise: true,
+    } as const;
+    const [
+      todayIn,
+      monthIn,
+      todayOut,
+      monthOut,
+      outstanding,
+      overdue,
+      overdueStudents,
+      waiting,
+    ] = await Promise.all([
+      ctx.db.payment.aggregate({
+        where: { receivedOn: toDate(today) },
+        _sum: { amountPaise: true },
+      }),
+      ctx.db.payment.aggregate({
+        where: { receivedOn: { gte: toDate(monthStart) } },
+        _sum: { amountPaise: true },
+      }),
+      ctx.db.paymentReversal.aggregate({
+        where: { createdAt: { gte: startOfIndianDay(today) } },
+        _sum: { amountPaise: true },
+      }),
+      ctx.db.paymentReversal.aggregate({
+        where: { createdAt: { gte: startOfIndianDay(monthStart) } },
+        _sum: { amountPaise: true },
+      }),
+      ctx.db.invoice.aggregate({ where: open, _sum: sums }),
+      ctx.db.invoice.aggregate({ where: overdueWhere, _sum: sums }),
+      ctx.db.invoice.groupBy({ by: ['studentId'], where: overdueWhere }),
+      ctx.db.feeConcession.count({ where: { status: 'requested' } }),
+    ]);
     const balance = (s: typeof outstanding._sum) =>
-      (s.totalPaise ?? 0) - (s.concessionPaise ?? 0) + (s.finePaise ?? 0) - (s.paidPaise ?? 0);
+      (s.totalPaise ?? 0) -
+      (s.concessionPaise ?? 0) +
+      (s.finePaise ?? 0) -
+      (s.paidPaise ?? 0);
     return {
-      collectedTodayPaise: (todayIn._sum.amountPaise ?? 0) - (todayOut._sum.amountPaise ?? 0),
-      collectedThisMonthPaise: (monthIn._sum.amountPaise ?? 0) - (monthOut._sum.amountPaise ?? 0),
+      collectedTodayPaise:
+        (todayIn._sum.amountPaise ?? 0) - (todayOut._sum.amountPaise ?? 0),
+      collectedThisMonthPaise:
+        (monthIn._sum.amountPaise ?? 0) - (monthOut._sum.amountPaise ?? 0),
       outstandingPaise: balance(outstanding._sum),
       overduePaise: balance(overdue._sum),
       overdueStudents: overdueStudents.length,
@@ -134,7 +163,9 @@ export class FeesController {
         : q.status
           ? { status: q.status }
           : {}),
-      ...(q.classId ? { instalment: { structure: { classId: q.classId } } } : {}),
+      ...(q.classId
+        ? { instalment: { structure: { classId: q.classId } } }
+        : {}),
     };
     const [total, rows] = await Promise.all([
       ctx.db.invoice.count({ where }),
@@ -226,7 +257,10 @@ export class FeesController {
       }),
     ]);
     const names = await userNames(ctx.db, [
-      ...payments.flatMap((p) => [p.collectedById, ...p.reversals.map((r) => r.createdById)]),
+      ...payments.flatMap((p) => [
+        p.collectedById,
+        ...p.reversals.map((r) => r.createdById),
+      ]),
       ...concessions.flatMap((c) => [c.requestedById, c.decidedById]),
     ]);
     const today = todayInIndia();
@@ -250,7 +284,9 @@ export class FeesController {
         payablePaise: live.reduce((s, i) => s + payablePaise(i), 0),
         paidPaise: live.reduce((s, i) => s + i.paidPaise, 0),
         balancePaise: live.reduce((s, i) => s + i.balancePaise, 0),
-        overduePaise: live.filter((i) => i.overdue).reduce((s, i) => s + i.balancePaise, 0),
+        overduePaise: live
+          .filter((i) => i.overdue)
+          .reduce((s, i) => s + i.balancePaise, 0),
       },
     };
   }
@@ -309,7 +345,10 @@ export class FeesController {
     return { ...(await this.concession(ctx, id)), repricedInvoices: repriced };
   }
 
-  private async concession(ctx: SchoolContext, id: string): Promise<ConcessionDto> {
+  private async concession(
+    ctx: SchoolContext,
+    id: string,
+  ): Promise<ConcessionDto> {
     const row = await ctx.db.feeConcession.findFirstOrThrow({
       where: { id },
       include: CONCESSION_INCLUDE,
@@ -384,7 +423,9 @@ export class FeesController {
     const invoices = await ctx.db.invoice.findMany({
       where: {
         status: { in: ['issued', 'partially_paid'] },
-        ...(q.classId || q.sectionId ? { student: { enrolments: { some: placement } } } : {}),
+        ...(q.classId || q.sectionId
+          ? { student: { enrolments: { some: placement } } }
+          : {}),
       },
       select: {
         studentId: true,
@@ -411,7 +452,10 @@ export class FeesController {
     });
 
     const students = new Map<string, DuesRowDto & { sortKey: string }>();
-    const classes = new Map<string, DuesByClassDto & { sortOrder: number; ids: Set<string> }>();
+    const classes = new Map<
+      string,
+      DuesByClassDto & { sortOrder: number; ids: Set<string> }
+    >();
     for (const inv of invoices) {
       const due = fromDate(inv.dueDate);
       const balance = balancePaise(inv);
@@ -438,7 +482,8 @@ export class FeesController {
       row.paidPaise += inv.paidPaise;
       row.balancePaise += balance;
       row.overduePaise += overdue;
-      if (overdue > 0 && (!row.oldestDueDate || due < row.oldestDueDate)) row.oldestDueDate = due;
+      if (overdue > 0 && (!row.oldestDueDate || due < row.oldestDueDate))
+        row.oldestDueDate = due;
     }
     const rows = [...students.values()]
       .filter((r) => !q.overdueOnly || r.overduePaise > 0)
@@ -469,11 +514,16 @@ export class FeesController {
       c.balancePaise += r.balancePaise;
       c.overduePaise += r.overduePaise;
     }
-    const sum = (k: 'payablePaise' | 'paidPaise' | 'balancePaise' | 'overduePaise') =>
-      rows.reduce((s, r) => s + r[k], 0);
+    const sum = (
+      k: 'payablePaise' | 'paidPaise' | 'balancePaise' | 'overduePaise',
+    ) => rows.reduce((s, r) => s + r[k], 0);
     return {
       byClass: [...classes.values()]
-        .sort((a, b) => a.sortOrder - b.sortOrder || a.sectionName.localeCompare(b.sectionName))
+        .sort(
+          (a, b) =>
+            a.sortOrder - b.sortOrder ||
+            a.sectionName.localeCompare(b.sectionName),
+        )
         .map(({ sortOrder: _s, ids: _i, ...c }) => c),
       students: rows.map(({ sortKey: _k, ...r }) => r),
       totals: {
@@ -518,18 +568,28 @@ export class FeesController {
       }),
     ]);
     const names = await userNames(ctx.db, [
-      ...payments.flatMap((p) => [p.collectedById, ...p.reversals.map((r) => r.createdById)]),
+      ...payments.flatMap((p) => [
+        p.collectedById,
+        ...p.reversals.map((r) => r.createdById),
+      ]),
       ...reversals.map((r) => r.createdById),
     ]);
     const dtos = payments.map((p) => toPaymentDto(p, names));
-    const byMethod = new Map<PaymentMethod, { count: number; amountPaise: number }>();
-    const byCollector = new Map<string, { count: number; amountPaise: number }>();
+    const byMethod = new Map<
+      PaymentMethod,
+      { count: number; amountPaise: number }
+    >();
+    const byCollector = new Map<
+      string,
+      { count: number; amountPaise: number }
+    >();
     for (const p of dtos) {
       const m = byMethod.get(p.method) ?? { count: 0, amountPaise: 0 };
       m.count += 1;
       m.amountPaise += p.amountPaise;
       byMethod.set(p.method, m);
-      const who = p.collectedByName ?? (p.method === 'online' ? 'Online' : 'Unknown');
+      const who =
+        p.collectedByName ?? (p.method === 'online' ? 'Online' : 'Unknown');
       const c = byCollector.get(who) ?? { count: 0, amountPaise: 0 };
       c.count += 1;
       c.amountPaise += p.amountPaise;
@@ -541,10 +601,12 @@ export class FeesController {
       from: q.from,
       to: q.to,
       payments: dtos,
-      byMethod: PAYMENT_METHODS.filter((m) => byMethod.has(m)).map((method) => ({
-        method,
-        ...byMethod.get(method)!,
-      })),
+      byMethod: PAYMENT_METHODS.filter((m) => byMethod.has(m)).map(
+        (method) => ({
+          method,
+          ...byMethod.get(method)!,
+        }),
+      ),
       byCollector: [...byCollector.entries()]
         .map(([name, v]) => ({ name, ...v }))
         .sort((a, b) => b.amountPaise - a.amountPaise),
@@ -553,7 +615,11 @@ export class FeesController {
         receiptNumber: r.payment.receiptNumber,
         studentName: studentName(r.payment.student),
       })),
-      totals: { receivedPaise: received, reversedPaise: reversed, netPaise: received - reversed },
+      totals: {
+        receivedPaise: received,
+        reversedPaise: reversed,
+        netPaise: received - reversed,
+      },
     };
   }
 }

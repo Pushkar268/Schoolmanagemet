@@ -30,7 +30,8 @@ import { OnlinePaymentsService } from './online-payments.service.js';
 @Controller('school/my-fees')
 export class MyFeesController {
   constructor(
-    @Inject(OnlinePaymentsService) private readonly online: OnlinePaymentsService,
+    @Inject(OnlinePaymentsService)
+    private readonly online: OnlinePaymentsService,
   ) {}
 
   @Get()
