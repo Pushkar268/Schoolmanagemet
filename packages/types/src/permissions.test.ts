@@ -4,6 +4,7 @@ import {
   ROLE_PERMISSIONS,
   hasPermission,
   permissionsForRoles,
+  scopeFor,
 } from './permissions.js';
 import { SCHOOL_ROLES } from './roles.js';
 
@@ -55,5 +56,21 @@ describe('home screen areas', async () => {
     expect(areasFor(permissionsForRoles(['school_admin']))).toHaveLength(
       AREAS.length,
     );
+  });
+});
+
+describe('scopeFor', () => {
+  it('uses the widest scope among the roles that grant the permission', () => {
+    expect(scopeFor(['teacher'], 'students.read')).toBe('own_classes');
+    expect(scopeFor(['teacher', 'principal'], 'students.read')).toBe('school');
+    expect(scopeFor(['front_office'], 'students.manage')).toBe('school');
+  });
+
+  it('ignores roles that do not grant the permission', () => {
+    expect(scopeFor(['parent', 'teacher'], 'students.read')).toBe(
+      'own_classes',
+    );
+    expect(scopeFor(['parent'], 'students.read')).toBeNull();
+    expect(scopeFor([], 'students.read')).toBeNull();
   });
 });

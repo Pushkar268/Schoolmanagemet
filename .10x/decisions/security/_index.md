@@ -2,4 +2,4 @@
 
 Principles: two-layer tenant isolation, permissions not role names, no self sign-up, append-only audit, data stays in India (ap-south-1).
 
-Active features: `foundation-skeleton` (reviewed, no critical findings)
+Active features: `foundation-skeleton`, `admissions-and-records`

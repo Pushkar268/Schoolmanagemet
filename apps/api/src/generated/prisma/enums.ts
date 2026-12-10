@@ -28,3 +28,75 @@ export const SchoolStatus = {
 } as const
 
 export type SchoolStatus = (typeof SchoolStatus)[keyof typeof SchoolStatus]
+
+
+export const Gender = {
+  male: 'male',
+  female: 'female',
+  other: 'other'
+} as const
+
+export type Gender = (typeof Gender)[keyof typeof Gender]
+
+
+export const GuardianRelation = {
+  father: 'father',
+  mother: 'mother',
+  guardian: 'guardian',
+  grandparent: 'grandparent',
+  other: 'other'
+} as const
+
+export type GuardianRelation = (typeof GuardianRelation)[keyof typeof GuardianRelation]
+
+
+export const EnquirySource = {
+  walk_in: 'walk_in',
+  phone: 'phone',
+  website: 'website',
+  referral: 'referral',
+  other: 'other'
+} as const
+
+export type EnquirySource = (typeof EnquirySource)[keyof typeof EnquirySource]
+
+
+export const EnquiryStatus = {
+  open: 'open',
+  converted: 'converted',
+  closed: 'closed'
+} as const
+
+export type EnquiryStatus = (typeof EnquiryStatus)[keyof typeof EnquiryStatus]
+
+
+export const ApplicationStatus = {
+  submitted: 'submitted',
+  approved: 'approved',
+  rejected: 'rejected',
+  admitted: 'admitted',
+  withdrawn: 'withdrawn'
+} as const
+
+export type ApplicationStatus = (typeof ApplicationStatus)[keyof typeof ApplicationStatus]
+
+
+export const StudentStatus = {
+  active: 'active',
+  left: 'left'
+} as const
+
+export type StudentStatus = (typeof StudentStatus)[keyof typeof StudentStatus]
+
+
+export const DocumentType = {
+  birth_certificate: 'birth_certificate',
+  transfer_certificate: 'transfer_certificate',
+  report_card: 'report_card',
+  photo: 'photo',
+  address_proof: 'address_proof',
+  id_proof: 'id_proof',
+  other: 'other'
+} as const
+
+export type DocumentType = (typeof DocumentType)[keyof typeof DocumentType]

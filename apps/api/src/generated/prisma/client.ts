@@ -81,3 +81,58 @@ export type SchoolModule = Prisma.SchoolModuleModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model AcademicYear
+ * 
+ */
+export type AcademicYear = Prisma.AcademicYearModel
+/**
+ * Model SchoolClass
+ * 
+ */
+export type SchoolClass = Prisma.SchoolClassModel
+/**
+ * Model Section
+ * 
+ */
+export type Section = Prisma.SectionModel
+/**
+ * Model Enquiry
+ * 
+ */
+export type Enquiry = Prisma.EnquiryModel
+/**
+ * Model Application
+ * 
+ */
+export type Application = Prisma.ApplicationModel
+/**
+ * Model Student
+ * 
+ */
+export type Student = Prisma.StudentModel
+/**
+ * Model Guardian
+ * 
+ */
+export type Guardian = Prisma.GuardianModel
+/**
+ * Model StudentGuardian
+ * 
+ */
+export type StudentGuardian = Prisma.StudentGuardianModel
+/**
+ * Model Enrolment
+ * 
+ */
+export type Enrolment = Prisma.EnrolmentModel
+/**
+ * Model Document
+ * 
+ */
+export type Document = Prisma.DocumentModel
+/**
+ * Model SchoolCounter
+ * 
+ */
+export type SchoolCounter = Prisma.SchoolCounterModel
