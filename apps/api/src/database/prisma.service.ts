@@ -8,6 +8,7 @@ import {
   type ScopedClient,
   type TenantContext,
   type TenantTransaction,
+  type TenantTransactionOptions,
 } from './tenancy.js';
 
 /**
@@ -34,8 +35,9 @@ export class PrismaService extends PrismaClient implements OnModuleDestroy {
   inTenantTransaction<T>(
     ctx: TenantContext,
     fn: (tx: TenantTransaction) => Promise<T>,
+    options?: TenantTransactionOptions,
   ): Promise<T> {
-    return runTenantTransaction(this, ctx, fn);
+    return runTenantTransaction(this, ctx, fn, options);
   }
 
   async onModuleDestroy(): Promise<void> {

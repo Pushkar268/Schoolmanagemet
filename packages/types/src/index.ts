@@ -1,4 +1,5 @@
 export * from './admissions.js';
+export * from './fees.js';
 export * from './api.js';
 export * from './modules.js';
 export * from './permissions.js';

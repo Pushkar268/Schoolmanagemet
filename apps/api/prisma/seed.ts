@@ -6,7 +6,7 @@
  */
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { MODULES, type SchoolRole } from '@school/types';
+import { BUILT_PHASE, MODULES, type SchoolRole } from '@school/types';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { createScopedClient } from '../src/database/tenancy.js';
 import {
@@ -63,7 +63,7 @@ async function main() {
       platformAdmin: true,
     });
 
-    for (const m of MODULES.filter((m) => m.phase <= 1)) {
+    for (const m of MODULES.filter((m) => m.phase <= BUILT_PHASE)) {
       await db.schoolModule.upsert({
         where: {
           schoolId_moduleKey: { schoolId: school.id, moduleKey: m.key },
