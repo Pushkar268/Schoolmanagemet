@@ -1,33 +1,37 @@
 # Status
 
-**Feature:** fees-and-payments
-**Phase:** 6 Delivery Complete (awaiting PR review)
+**Feature:** academics
+**Phase:** 3 Planning Complete
 
-| Phase            | State | Notes                                                           |
-| ---------------- | ----- | --------------------------------------------------------------- |
-| 0 Brainstorming  | Done  | specs/2026-12-10-fees-and-payments-design.md (phase 2 approved) |
-| 1 Strategy       | Done  | decisions/cto, decisions/product-manager                        |
-| 2 Design         | Done  | ADR-006                                                         |
-| 3 Planning       | Done  | decisions/engineering-manager, decisions/senior-engineer        |
-| 4 Implementation | Done  | decisions/sde, decisions/dba                                    |
-| 5 Verification   | Done  | reviews/2026-12-10-fees-qa-report.md, -fees-security-review.md  |
-| 6 Delivery       | Done  | decisions/devops, decisions/sre                                 |
+| Phase            | State   | Notes                                                    |
+| ---------------- | ------- | -------------------------------------------------------- |
+| 0 Brainstorming  | Done    | specs/2026-12-14-academics-design.md (defaults chosen)   |
+| 1 Strategy       | Done    | decisions/cto, decisions/product-manager                 |
+| 2 Design         | Done    | ADR-007                                                  |
+| 3 Planning       | Done    | decisions/engineering-manager, decisions/senior-engineer |
+| 4 Implementation | Pending |                                                          |
+| 5 Verification   | Pending |                                                          |
+| 6 Delivery       | Pending |                                                          |
 
 ## Tasks
 
-- [x] Types, permission, validation, pricing
-- [x] Schema and migration with RLS
-- [x] Setup API
-- [x] Collection API and reports
-- [x] Gateway, settings, parent routes, webhook
-- [x] Integration tests
-- [x] Web screens
-- [x] Seed, README, reviews
+- [ ] Types, permissions, validation, grading
+- [ ] Schema and migration with RLS
+- [ ] Academics setup API
+- [ ] Attendance API
+- [ ] Timetable API
+- [ ] Exams, marks, results, report cards API
+- [ ] My views API
+- [ ] Integration tests
+- [ ] Web screens
+- [ ] Mobile screens
+- [ ] Seed, README, reviews
 
 ## Earlier features
 
 - `foundation-skeleton`: merged (PR 1).
 - `admissions-and-records`: merged (PR 3).
+- `fees-and-payments`: merged (PR 5).
 
 ## Before production launch
 
@@ -40,4 +44,4 @@
 
 ## Next feature
 
-`daily-school-life` (phase 3): attendance, timetable, notices, mobile v1.
+Notices and messaging, homework, rest of mobile v1.
