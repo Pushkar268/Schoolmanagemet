@@ -2,6 +2,14 @@
 
 ## Current
 
+From: DevOps -> SRE, then whoever picks hosting
+
+- Setup: `pnpm bootstrap` then `pnpm dev`; or the whole app in Docker with `pnpm stack:up`. See `decisions/devops/local-setup-and-images.md`.
+- Images: `docker build --target api|web|migrate .` (web needs `--build-arg API_URL=<api address>`). The CI `docker` job proves they start and sign in.
+- Next: choose hosting (provider, region, domain), then a staging deploy with managed PostgreSQL, S3 storage and `NODE_ENV=production`.
+
+## Before that (academics delivery)
+
 From: DevOps + SRE -> reviewer, then next feature team
 
 - Academics is ready for review (ADR-007). One additive migration; no new settings.

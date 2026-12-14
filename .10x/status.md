@@ -27,6 +27,13 @@
 - [x] Mobile screens
 - [x] Seed, README, reviews
 
+## Setup (local-setup-and-images)
+
+- [x] `pnpm bootstrap` one-command setup, seed fix on fresh checkouts
+- [x] Dockerfile (api, web, migrate) and `docker compose --profile app` demo stack
+- [x] CI job that builds the images and signs in to the stack
+- [ ] Hosting choice and staging deploy
+
 ## Earlier features
 
 - `foundation-skeleton`: merged (PR 1).
