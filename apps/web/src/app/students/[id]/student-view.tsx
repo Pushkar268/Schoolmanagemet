@@ -10,7 +10,11 @@ import {
   type ReactNode,
 } from 'react';
 import { GENDERS, type ClassDto, type StudentDto } from '@school/types';
-import { addGuardianSchema, updateStudentSchema } from '@school/validation';
+import {
+  addGuardianSchema,
+  studentSignInSchema,
+  updateStudentSchema,
+} from '@school/validation';
 import { DocumentsPanel } from '@/components/documents-panel';
 import {
   GuardianFields,
@@ -337,6 +341,65 @@ function ChangeSection({
   );
 }
 
+/** The student's own mobile sign-in, for attendance, timetable and results. */
+function StudentSignIn({
+  student,
+  canManage,
+  onChange,
+}: {
+  student: StudentDto;
+  canManage: boolean;
+  onChange: () => void;
+}) {
+  const [error, setError] = useState<string | null>(null);
+  async function link(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const parsed = studentSignInSchema.safeParse(
+      Object.fromEntries(new FormData(form)),
+    );
+    if (!parsed.success)
+      return setError(parsed.error.issues[0]?.message ?? 'Check the number');
+    setError(null);
+    try {
+      await schoolFetch(`/students/${student.id}/sign-in`, 'POST', parsed.data);
+      form.reset();
+      onChange();
+    } catch (err) {
+      setError(errorMessage(err));
+    }
+  }
+  return (
+    <div className="flex flex-col gap-3 text-sm">
+      <p>
+        {student.signIn
+          ? `Signs in with ${student.signIn.phoneNumber ?? 'their mobile number'} to see their attendance, timetable and results.`
+          : 'No sign-in yet. Parents see everything through their own sign-in.'}
+      </p>
+      {canManage ? (
+        <form onSubmit={link} className="flex flex-wrap items-end gap-3">
+          <div className="w-56">
+            <Field
+              label={
+                student.signIn
+                  ? 'Change mobile number'
+                  : "Student's own mobile number"
+              }
+              name="phoneNumber"
+              placeholder="+91 98765 43210"
+              required
+            />
+          </div>
+          <Button type="submit" variant="outline">
+            {student.signIn ? 'Change' : 'Give sign-in'}
+          </Button>
+        </form>
+      ) : null}
+      <ErrorText>{error}</ErrorText>
+    </div>
+  );
+}
+
 export function StudentView() {
   const { id } = useParams<{ id: string }>();
   const { can } = useSchool();
@@ -454,6 +517,24 @@ export function StudentView() {
           ))}
         </ul>
         {manage ? <ChangeSection student={s} onChange={setS} /> : null}
+      </Card>
+
+      <Card>
+        <SectionTitle
+          action={
+            can('marks.read') ? (
+              <Link
+                href={`/report-cards/${s.id}`}
+                className="text-sm text-brand hover:underline"
+              >
+                Report card
+              </Link>
+            ) : null
+          }
+        >
+          Student sign-in
+        </SectionTitle>
+        <StudentSignIn student={s} canManage={manage} onChange={load} />
       </Card>
 
       <Card>

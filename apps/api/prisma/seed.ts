@@ -6,7 +6,7 @@
  */
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { BUILT_PHASE, MODULES, type SchoolRole } from '@school/types';
+import { BUILT_MODULES, type SchoolRole } from '@school/types';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { createScopedClient } from '../src/database/tenancy.js';
 import {
@@ -63,13 +63,13 @@ async function main() {
       platformAdmin: true,
     });
 
-    for (const m of MODULES.filter((m) => m.phase <= BUILT_PHASE)) {
+    for (const key of BUILT_MODULES) {
       await db.schoolModule.upsert({
         where: {
-          schoolId_moduleKey: { schoolId: school.id, moduleKey: m.key },
+          schoolId_moduleKey: { schoolId: school.id, moduleKey: key },
         },
         update: {},
-        create: { schoolId: school.id, moduleKey: m.key },
+        create: { schoolId: school.id, moduleKey: key },
       });
     }
 
@@ -103,6 +103,7 @@ async function main() {
 
     await seedAdmissionsSetup(db, school.id, people);
     await seedFees(db, school.id, people);
+    await seedAcademics(db, school.id, people);
 
     console.log(`Seeded school "${school.name}" (slug: ${school.slug}).`);
     console.log(`Staff and platform admin password: ${DEV_PASSWORD}`);
@@ -326,6 +327,129 @@ async function seedFees(
   console.log(
     'Seeded fee heads, the Class 1 fee structure and the test gateway.',
   );
+}
+
+/**
+ * Academics (ADR-007): subjects, a bell schedule, the teacher teaching three
+ * subjects in Class 1 A with a full week's timetable, Arjun's own sign-in
+ * linked to his record, and a draft Term 1 exam with papers for Class 1.
+ */
+async function seedAcademics(
+  db: ReturnType<typeof createScopedClient>,
+  schoolId: string,
+  people: { role: SchoolRole; user: { id: string } }[],
+) {
+  const teacherId = people.find((p) => p.role === 'teacher')!.user.id;
+  const studentUserId = people.find((p) => p.role === 'student')!.user.id;
+  const year = await db.academicYear.findFirstOrThrow({
+    where: { name: '2026-27' },
+  });
+  const classOne = await db.schoolClass.findFirstOrThrow({
+    where: { name: 'Class 1' },
+  });
+  const sectionA = await db.section.findFirstOrThrow({
+    where: { classId: classOne.id, name: 'A' },
+  });
+
+  const subjects: Record<string, string> = {};
+  const names = ['English', 'Hindi', 'Mathematics', 'EVS', 'Art'];
+  for (const [i, name] of names.entries()) {
+    const subject = await db.subject.upsert({
+      where: { schoolId_name: { schoolId, name } },
+      update: {},
+      create: {
+        schoolId,
+        name,
+        code: name.slice(0, 3).toUpperCase(),
+        sortOrder: i + 1,
+      },
+    });
+    subjects[name] = subject.id;
+  }
+
+  if ((await db.period.count()) === 0) {
+    const bell: [string, string, string, boolean][] = [
+      ['Period 1', '08:00', '08:40', false],
+      ['Period 2', '08:40', '09:20', false],
+      ['Period 3', '09:20', '10:00', false],
+      ['Break', '10:00', '10:20', true],
+      ['Period 4', '10:20', '11:00', false],
+      ['Period 5', '11:00', '11:40', false],
+    ];
+    for (const [i, [name, startTime, endTime, isBreak]] of bell.entries()) {
+      await db.period.create({
+        data: { schoolId, name, startTime, endTime, isBreak, sortOrder: i + 1 },
+      });
+    }
+  }
+
+  for (const name of ['Mathematics', 'English', 'EVS']) {
+    await db.teachingAssignment.upsert({
+      where: {
+        academicYearId_sectionId_subjectId: {
+          academicYearId: year.id,
+          sectionId: sectionA.id,
+          subjectId: subjects[name]!,
+        },
+      },
+      update: {},
+      create: {
+        schoolId,
+        academicYearId: year.id,
+        sectionId: sectionA.id,
+        subjectId: subjects[name]!,
+        teacherUserId: teacherId,
+      },
+    });
+  }
+
+  if ((await db.timetableSlot.count()) === 0) {
+    const periods = await db.period.findMany({
+      where: { isBreak: false },
+      orderBy: { sortOrder: 'asc' },
+    });
+    const taught = new Set(['Mathematics', 'English', 'EVS']);
+    for (let day = 1; day <= 6; day += 1) {
+      for (const [i, period] of periods.entries()) {
+        const name = names[(day + i) % names.length]!;
+        await db.timetableSlot.create({
+          data: {
+            schoolId,
+            academicYearId: year.id,
+            sectionId: sectionA.id,
+            dayOfWeek: day,
+            periodId: period.id,
+            subjectId: subjects[name]!,
+            teacherUserId: taught.has(name) ? teacherId : null,
+          },
+        });
+      }
+    }
+  }
+
+  await db.student.updateMany({
+    where: { admissionNumber: '2026-0001', userId: null },
+    data: { userId: studentUserId },
+  });
+
+  if ((await db.exam.count()) === 0) {
+    const exam = await db.exam.create({
+      data: { schoolId, academicYearId: year.id, name: 'Term 1' },
+    });
+    for (const name of ['English', 'Hindi', 'Mathematics', 'EVS']) {
+      await db.examPaper.create({
+        data: {
+          schoolId,
+          examId: exam.id,
+          classId: classOne.id,
+          subjectId: subjects[name]!,
+          maxMarks: 100,
+          passMarks: 33,
+        },
+      });
+    }
+  }
+  console.log('Seeded subjects, periods, the Class 1 A timetable and Term 1.');
 }
 
 await main();

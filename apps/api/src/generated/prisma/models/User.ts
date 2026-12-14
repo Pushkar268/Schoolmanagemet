@@ -226,6 +226,9 @@ export type UserWhereInput = {
   accounts?: Prisma.AccountListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
   classTeacherOf?: Prisma.SectionListRelationFilter
+  studentRecords?: Prisma.StudentListRelationFilter
+  teaches?: Prisma.TeachingAssignmentListRelationFilter
+  teachesSlots?: Prisma.TimetableSlotListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -243,6 +246,9 @@ export type UserOrderByWithRelationInput = {
   accounts?: Prisma.AccountOrderByRelationAggregateInput
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   classTeacherOf?: Prisma.SectionOrderByRelationAggregateInput
+  studentRecords?: Prisma.StudentOrderByRelationAggregateInput
+  teaches?: Prisma.TeachingAssignmentOrderByRelationAggregateInput
+  teachesSlots?: Prisma.TimetableSlotOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -263,6 +269,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   accounts?: Prisma.AccountListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
   classTeacherOf?: Prisma.SectionListRelationFilter
+  studentRecords?: Prisma.StudentListRelationFilter
+  teaches?: Prisma.TeachingAssignmentListRelationFilter
+  teachesSlots?: Prisma.TimetableSlotListRelationFilter
 }, "id" | "email" | "phoneNumber">
 
 export type UserOrderByWithAggregationInput = {
@@ -312,6 +321,9 @@ export type UserCreateInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionCreateNestedManyWithoutClassTeacherInput
+  studentRecords?: Prisma.StudentCreateNestedManyWithoutUserInput
+  teaches?: Prisma.TeachingAssignmentCreateNestedManyWithoutTeacherInput
+  teachesSlots?: Prisma.TimetableSlotCreateNestedManyWithoutTeacherInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -329,6 +341,9 @@ export type UserUncheckedCreateInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionUncheckedCreateNestedManyWithoutClassTeacherInput
+  studentRecords?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  teaches?: Prisma.TeachingAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type UserUpdateInput = {
@@ -346,6 +361,9 @@ export type UserUpdateInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUpdateManyWithoutClassTeacherNestedInput
+  studentRecords?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  teaches?: Prisma.TeachingAssignmentUpdateManyWithoutTeacherNestedInput
+  teachesSlots?: Prisma.TimetableSlotUpdateManyWithoutTeacherNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -363,6 +381,9 @@ export type UserUncheckedUpdateInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUncheckedUpdateManyWithoutClassTeacherNestedInput
+  studentRecords?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  teaches?: Prisma.TeachingAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -523,6 +544,52 @@ export type UserUpdateOneWithoutClassTeacherOfNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClassTeacherOfInput, Prisma.UserUpdateWithoutClassTeacherOfInput>, Prisma.UserUncheckedUpdateWithoutClassTeacherOfInput>
 }
 
+export type UserCreateNestedOneWithoutStudentRecordsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStudentRecordsInput, Prisma.UserUncheckedCreateWithoutStudentRecordsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStudentRecordsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutStudentRecordsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStudentRecordsInput, Prisma.UserUncheckedCreateWithoutStudentRecordsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStudentRecordsInput
+  upsert?: Prisma.UserUpsertWithoutStudentRecordsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStudentRecordsInput, Prisma.UserUpdateWithoutStudentRecordsInput>, Prisma.UserUncheckedUpdateWithoutStudentRecordsInput>
+}
+
+export type UserCreateNestedOneWithoutTeachesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeachesInput, Prisma.UserUncheckedCreateWithoutTeachesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeachesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTeachesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeachesInput, Prisma.UserUncheckedCreateWithoutTeachesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeachesInput
+  upsert?: Prisma.UserUpsertWithoutTeachesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeachesInput, Prisma.UserUpdateWithoutTeachesInput>, Prisma.UserUncheckedUpdateWithoutTeachesInput>
+}
+
+export type UserCreateNestedOneWithoutTeachesSlotsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeachesSlotsInput, Prisma.UserUncheckedCreateWithoutTeachesSlotsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeachesSlotsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutTeachesSlotsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeachesSlotsInput, Prisma.UserUncheckedCreateWithoutTeachesSlotsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeachesSlotsInput
+  upsert?: Prisma.UserUpsertWithoutTeachesSlotsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeachesSlotsInput, Prisma.UserUpdateWithoutTeachesSlotsInput>, Prisma.UserUncheckedUpdateWithoutTeachesSlotsInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id: string
   name: string
@@ -537,6 +604,9 @@ export type UserCreateWithoutSessionsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionCreateNestedManyWithoutClassTeacherInput
+  studentRecords?: Prisma.StudentCreateNestedManyWithoutUserInput
+  teaches?: Prisma.TeachingAssignmentCreateNestedManyWithoutTeacherInput
+  teachesSlots?: Prisma.TimetableSlotCreateNestedManyWithoutTeacherInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -553,6 +623,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionUncheckedCreateNestedManyWithoutClassTeacherInput
+  studentRecords?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  teaches?: Prisma.TeachingAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -585,6 +658,9 @@ export type UserUpdateWithoutSessionsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUpdateManyWithoutClassTeacherNestedInput
+  studentRecords?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  teaches?: Prisma.TeachingAssignmentUpdateManyWithoutTeacherNestedInput
+  teachesSlots?: Prisma.TimetableSlotUpdateManyWithoutTeacherNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -601,6 +677,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUncheckedUpdateManyWithoutClassTeacherNestedInput
+  studentRecords?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  teaches?: Prisma.TeachingAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -617,6 +696,9 @@ export type UserCreateWithoutAccountsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionCreateNestedManyWithoutClassTeacherInput
+  studentRecords?: Prisma.StudentCreateNestedManyWithoutUserInput
+  teaches?: Prisma.TeachingAssignmentCreateNestedManyWithoutTeacherInput
+  teachesSlots?: Prisma.TimetableSlotCreateNestedManyWithoutTeacherInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -633,6 +715,9 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionUncheckedCreateNestedManyWithoutClassTeacherInput
+  studentRecords?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  teaches?: Prisma.TeachingAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -665,6 +750,9 @@ export type UserUpdateWithoutAccountsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUpdateManyWithoutClassTeacherNestedInput
+  studentRecords?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  teaches?: Prisma.TeachingAssignmentUpdateManyWithoutTeacherNestedInput
+  teachesSlots?: Prisma.TimetableSlotUpdateManyWithoutTeacherNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -681,6 +769,9 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUncheckedUpdateManyWithoutClassTeacherNestedInput
+  studentRecords?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  teaches?: Prisma.TeachingAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type UserCreateWithoutMembershipsInput = {
@@ -697,6 +788,9 @@ export type UserCreateWithoutMembershipsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionCreateNestedManyWithoutClassTeacherInput
+  studentRecords?: Prisma.StudentCreateNestedManyWithoutUserInput
+  teaches?: Prisma.TeachingAssignmentCreateNestedManyWithoutTeacherInput
+  teachesSlots?: Prisma.TimetableSlotCreateNestedManyWithoutTeacherInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -713,6 +807,9 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionUncheckedCreateNestedManyWithoutClassTeacherInput
+  studentRecords?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  teaches?: Prisma.TeachingAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -745,6 +842,9 @@ export type UserUpdateWithoutMembershipsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUpdateManyWithoutClassTeacherNestedInput
+  studentRecords?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  teaches?: Prisma.TeachingAssignmentUpdateManyWithoutTeacherNestedInput
+  teachesSlots?: Prisma.TimetableSlotUpdateManyWithoutTeacherNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -761,6 +861,9 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUncheckedUpdateManyWithoutClassTeacherNestedInput
+  studentRecords?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  teaches?: Prisma.TeachingAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type UserCreateWithoutClassTeacherOfInput = {
@@ -777,6 +880,9 @@ export type UserCreateWithoutClassTeacherOfInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  studentRecords?: Prisma.StudentCreateNestedManyWithoutUserInput
+  teaches?: Prisma.TeachingAssignmentCreateNestedManyWithoutTeacherInput
+  teachesSlots?: Prisma.TimetableSlotCreateNestedManyWithoutTeacherInput
 }
 
 export type UserUncheckedCreateWithoutClassTeacherOfInput = {
@@ -793,6 +899,9 @@ export type UserUncheckedCreateWithoutClassTeacherOfInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  studentRecords?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  teaches?: Prisma.TeachingAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type UserCreateOrConnectWithoutClassTeacherOfInput = {
@@ -825,6 +934,9 @@ export type UserUpdateWithoutClassTeacherOfInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  studentRecords?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  teaches?: Prisma.TeachingAssignmentUpdateManyWithoutTeacherNestedInput
+  teachesSlots?: Prisma.TimetableSlotUpdateManyWithoutTeacherNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClassTeacherOfInput = {
@@ -841,6 +953,285 @@ export type UserUncheckedUpdateWithoutClassTeacherOfInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  studentRecords?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  teaches?: Prisma.TeachingAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedUpdateManyWithoutTeacherNestedInput
+}
+
+export type UserCreateWithoutStudentRecordsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isPlatformAdmin?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  classTeacherOf?: Prisma.SectionCreateNestedManyWithoutClassTeacherInput
+  teaches?: Prisma.TeachingAssignmentCreateNestedManyWithoutTeacherInput
+  teachesSlots?: Prisma.TimetableSlotCreateNestedManyWithoutTeacherInput
+}
+
+export type UserUncheckedCreateWithoutStudentRecordsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isPlatformAdmin?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  classTeacherOf?: Prisma.SectionUncheckedCreateNestedManyWithoutClassTeacherInput
+  teaches?: Prisma.TeachingAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedCreateNestedManyWithoutTeacherInput
+}
+
+export type UserCreateOrConnectWithoutStudentRecordsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStudentRecordsInput, Prisma.UserUncheckedCreateWithoutStudentRecordsInput>
+}
+
+export type UserUpsertWithoutStudentRecordsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStudentRecordsInput, Prisma.UserUncheckedUpdateWithoutStudentRecordsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStudentRecordsInput, Prisma.UserUncheckedCreateWithoutStudentRecordsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStudentRecordsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStudentRecordsInput, Prisma.UserUncheckedUpdateWithoutStudentRecordsInput>
+}
+
+export type UserUpdateWithoutStudentRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  classTeacherOf?: Prisma.SectionUpdateManyWithoutClassTeacherNestedInput
+  teaches?: Prisma.TeachingAssignmentUpdateManyWithoutTeacherNestedInput
+  teachesSlots?: Prisma.TimetableSlotUpdateManyWithoutTeacherNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStudentRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  classTeacherOf?: Prisma.SectionUncheckedUpdateManyWithoutClassTeacherNestedInput
+  teaches?: Prisma.TeachingAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedUpdateManyWithoutTeacherNestedInput
+}
+
+export type UserCreateWithoutTeachesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isPlatformAdmin?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  classTeacherOf?: Prisma.SectionCreateNestedManyWithoutClassTeacherInput
+  studentRecords?: Prisma.StudentCreateNestedManyWithoutUserInput
+  teachesSlots?: Prisma.TimetableSlotCreateNestedManyWithoutTeacherInput
+}
+
+export type UserUncheckedCreateWithoutTeachesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isPlatformAdmin?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  classTeacherOf?: Prisma.SectionUncheckedCreateNestedManyWithoutClassTeacherInput
+  studentRecords?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedCreateNestedManyWithoutTeacherInput
+}
+
+export type UserCreateOrConnectWithoutTeachesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeachesInput, Prisma.UserUncheckedCreateWithoutTeachesInput>
+}
+
+export type UserUpsertWithoutTeachesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTeachesInput, Prisma.UserUncheckedUpdateWithoutTeachesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeachesInput, Prisma.UserUncheckedCreateWithoutTeachesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTeachesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTeachesInput, Prisma.UserUncheckedUpdateWithoutTeachesInput>
+}
+
+export type UserUpdateWithoutTeachesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  classTeacherOf?: Prisma.SectionUpdateManyWithoutClassTeacherNestedInput
+  studentRecords?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  teachesSlots?: Prisma.TimetableSlotUpdateManyWithoutTeacherNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTeachesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  classTeacherOf?: Prisma.SectionUncheckedUpdateManyWithoutClassTeacherNestedInput
+  studentRecords?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  teachesSlots?: Prisma.TimetableSlotUncheckedUpdateManyWithoutTeacherNestedInput
+}
+
+export type UserCreateWithoutTeachesSlotsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isPlatformAdmin?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  classTeacherOf?: Prisma.SectionCreateNestedManyWithoutClassTeacherInput
+  studentRecords?: Prisma.StudentCreateNestedManyWithoutUserInput
+  teaches?: Prisma.TeachingAssignmentCreateNestedManyWithoutTeacherInput
+}
+
+export type UserUncheckedCreateWithoutTeachesSlotsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  phoneNumberVerified?: boolean | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isPlatformAdmin?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  classTeacherOf?: Prisma.SectionUncheckedCreateNestedManyWithoutClassTeacherInput
+  studentRecords?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  teaches?: Prisma.TeachingAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+}
+
+export type UserCreateOrConnectWithoutTeachesSlotsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeachesSlotsInput, Prisma.UserUncheckedCreateWithoutTeachesSlotsInput>
+}
+
+export type UserUpsertWithoutTeachesSlotsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTeachesSlotsInput, Prisma.UserUncheckedUpdateWithoutTeachesSlotsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeachesSlotsInput, Prisma.UserUncheckedCreateWithoutTeachesSlotsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTeachesSlotsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTeachesSlotsInput, Prisma.UserUncheckedUpdateWithoutTeachesSlotsInput>
+}
+
+export type UserUpdateWithoutTeachesSlotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  classTeacherOf?: Prisma.SectionUpdateManyWithoutClassTeacherNestedInput
+  studentRecords?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  teaches?: Prisma.TeachingAssignmentUpdateManyWithoutTeacherNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTeachesSlotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumberVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  classTeacherOf?: Prisma.SectionUncheckedUpdateManyWithoutClassTeacherNestedInput
+  studentRecords?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  teaches?: Prisma.TeachingAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 
@@ -853,6 +1244,9 @@ export type UserCountOutputType = {
   accounts: number
   memberships: number
   classTeacherOf: number
+  studentRecords: number
+  teaches: number
+  teachesSlots: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -860,6 +1254,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   accounts?: boolean | UserCountOutputTypeCountAccountsArgs
   memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
   classTeacherOf?: boolean | UserCountOutputTypeCountClassTeacherOfArgs
+  studentRecords?: boolean | UserCountOutputTypeCountStudentRecordsArgs
+  teaches?: boolean | UserCountOutputTypeCountTeachesArgs
+  teachesSlots?: boolean | UserCountOutputTypeCountTeachesSlotsArgs
 }
 
 /**
@@ -900,6 +1297,27 @@ export type UserCountOutputTypeCountClassTeacherOfArgs<ExtArgs extends runtime.T
   where?: Prisma.SectionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountStudentRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTeachesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeachingAssignmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTeachesSlotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimetableSlotWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -916,6 +1334,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   classTeacherOf?: boolean | Prisma.User$classTeacherOfArgs<ExtArgs>
+  studentRecords?: boolean | Prisma.User$studentRecordsArgs<ExtArgs>
+  teaches?: boolean | Prisma.User$teachesArgs<ExtArgs>
+  teachesSlots?: boolean | Prisma.User$teachesSlotsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -964,6 +1385,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   classTeacherOf?: boolean | Prisma.User$classTeacherOfArgs<ExtArgs>
+  studentRecords?: boolean | Prisma.User$studentRecordsArgs<ExtArgs>
+  teaches?: boolean | Prisma.User$teachesArgs<ExtArgs>
+  teachesSlots?: boolean | Prisma.User$teachesSlotsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -976,6 +1400,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     accounts: Prisma.$AccountPayload<ExtArgs>[]
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
     classTeacherOf: Prisma.$SectionPayload<ExtArgs>[]
+    studentRecords: Prisma.$StudentPayload<ExtArgs>[]
+    teaches: Prisma.$TeachingAssignmentPayload<ExtArgs>[]
+    teachesSlots: Prisma.$TimetableSlotPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1386,6 +1813,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   accounts<T extends Prisma.User$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   classTeacherOf<T extends Prisma.User$classTeacherOfArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$classTeacherOfArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  studentRecords<T extends Prisma.User$studentRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studentRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teaches<T extends Prisma.User$teachesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teachesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teachesSlots<T extends Prisma.User$teachesSlotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teachesSlotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimetableSlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1911,6 +2341,78 @@ export type User$classTeacherOfArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.SectionScalarFieldEnum | Prisma.SectionScalarFieldEnum[]
+}
+
+/**
+ * User.studentRecords
+ */
+export type User$studentRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Student
+   */
+  select?: Prisma.StudentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Student
+   */
+  omit?: Prisma.StudentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentInclude<ExtArgs> | null
+  where?: Prisma.StudentWhereInput
+  orderBy?: Prisma.StudentOrderByWithRelationInput | Prisma.StudentOrderByWithRelationInput[]
+  cursor?: Prisma.StudentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentScalarFieldEnum | Prisma.StudentScalarFieldEnum[]
+}
+
+/**
+ * User.teaches
+ */
+export type User$teachesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeachingAssignment
+   */
+  select?: Prisma.TeachingAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeachingAssignment
+   */
+  omit?: Prisma.TeachingAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeachingAssignmentInclude<ExtArgs> | null
+  where?: Prisma.TeachingAssignmentWhereInput
+  orderBy?: Prisma.TeachingAssignmentOrderByWithRelationInput | Prisma.TeachingAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.TeachingAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeachingAssignmentScalarFieldEnum | Prisma.TeachingAssignmentScalarFieldEnum[]
+}
+
+/**
+ * User.teachesSlots
+ */
+export type User$teachesSlotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimetableSlot
+   */
+  select?: Prisma.TimetableSlotSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimetableSlot
+   */
+  omit?: Prisma.TimetableSlotOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimetableSlotInclude<ExtArgs> | null
+  where?: Prisma.TimetableSlotWhereInput
+  orderBy?: Prisma.TimetableSlotOrderByWithRelationInput | Prisma.TimetableSlotOrderByWithRelationInput[]
+  cursor?: Prisma.TimetableSlotWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimetableSlotScalarFieldEnum | Prisma.TimetableSlotScalarFieldEnum[]
 }
 
 /**

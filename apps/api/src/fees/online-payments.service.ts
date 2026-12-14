@@ -10,6 +10,7 @@ import {
 import type { CheckoutOrderDto, GatewayProvider } from '@school/types';
 import { AuditService } from '../audit/audit.service.js';
 import { todayInIndia } from '../common/http.js';
+import { childrenByGuardianPhone } from '../common/family.js';
 import type { AppRequest, SchoolContext } from '../common/request-context.js';
 import { APP_CONFIG, type AppConfig } from '../config.js';
 import { PrismaService } from '../database/prisma.service.js';
@@ -90,17 +91,9 @@ export class OnlinePaymentsService {
    * Students the signed-in parent may see: those with a guardian whose
    * mobile number is the parent's sign-in number.
    */
-  async childrenOf(ctx: SchoolContext): Promise<string[]> {
-    const user = await ctx.db.user.findUnique({
-      where: { id: ctx.userId },
-      select: { phoneNumber: true },
-    });
-    if (!user?.phoneNumber) return [];
-    const links = await ctx.db.studentGuardian.findMany({
-      where: { guardian: { phoneNumber: user.phoneNumber } },
-      select: { studentId: true },
-    });
-    return [...new Set(links.map((l) => l.studentId))];
+  /** A parent's children, by guardian mobile number (common/family.ts). */
+  childrenOf(ctx: SchoolContext): Promise<string[]> {
+    return childrenByGuardianPhone(ctx);
   }
 
   async createOrder(

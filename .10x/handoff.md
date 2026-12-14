@@ -2,6 +2,21 @@
 
 ## Current
 
+From: DevOps + SRE -> reviewer, then next feature team
+
+- Academics is ready for review (ADR-007). One additive migration; no new settings.
+- Reviews: `reviews/2026-12-14-academics-qa-report.md`, `-security-review.md`. Tech debt in `decisions/sde/academics.md`.
+- Next: notices and messaging (absence SMS needs it), homework, substitutions.
+
+## Before that
+
+From: EM + Senior Engineer -> SDE (academics)
+
+- Spec `specs/2026-12-14-academics-design.md`, ADR-007, plan in `decisions/engineering-manager/academics.md`, approach in `decisions/senior-engineer/academics.md`.
+- Teacher reach = class teacher or teaching assignment (current year). Marks entry needs the exact subject assignment.
+
+## Previous
+
 From: DevOps + SRE -> reviewer, then daily-school-life team
 
 - Fees and payments are ready for review (ADR-006). Deploy needs `PAYMENT_SECRETS_KEY`; see `decisions/devops/fees-and-payments.md`.
@@ -9,7 +24,7 @@ From: DevOps + SRE -> reviewer, then daily-school-life team
 - Open items: F1-F3 in `reviews/2026-12-10-fees-security-review.md`, tech debt in `decisions/sde/fees-and-payments.md`.
 - Money is append-only: corrections are reversals, never deletes or edits.
 
-## Previous
+## Older
 
 From: EM + Senior Engineer -> SDE (fees-and-payments)
 

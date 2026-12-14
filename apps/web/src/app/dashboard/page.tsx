@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
-  BUILT_PHASE,
+  isAreaReady,
   ROLE_LABELS,
   areasFor,
   type SchoolContextResponse,
@@ -70,7 +70,7 @@ export default function DashboardPage() {
         <h1 className="mb-6 text-xl font-semibold">Your areas</h1>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {areas.map((area) => {
-            const ready = area.phase <= BUILT_PHASE;
+            const ready = isAreaReady(area);
             const body = (
               <>
                 <div className="flex items-center justify-between gap-2">

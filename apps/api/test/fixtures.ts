@@ -51,6 +51,9 @@ export async function createSchool(
       { schoolId: school.id, moduleKey: 'admissions' },
       { schoolId: school.id, moduleKey: 'students' },
       { schoolId: school.id, moduleKey: 'fees' },
+      { schoolId: school.id, moduleKey: 'attendance' },
+      { schoolId: school.id, moduleKey: 'timetable' },
+      { schoolId: school.id, moduleKey: 'exams' },
     ],
   });
   return { id: school.id, slug, users };

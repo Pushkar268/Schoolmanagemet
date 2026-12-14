@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { BUILT_PHASE, ROLE_LABELS, areasFor } from '@school/types';
+import { ROLE_LABELS, areasFor, isAreaReady } from '@school/types';
 import { SignOutButton } from '@/components/sign-out-button';
 import { SchoolProvider, useSchool } from '@/lib/use-school';
 
@@ -11,7 +11,7 @@ function Header() {
   const ctx = useSchool();
   const pathname = usePathname();
   const links = areasFor(ctx.permissions).filter(
-    (a) => a.href && a.phase <= BUILT_PHASE,
+    (a) => a.href && isAreaReady(a),
   );
   return (
     <header className="border-b border-line bg-surface print:hidden">

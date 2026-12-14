@@ -8,7 +8,7 @@ import {
   Post,
   Req,
 } from '@nestjs/common';
-import { BUILT_PHASE, MODULES } from '@school/types';
+import { BUILT_MODULES } from '@school/types';
 import { createSchoolSchema } from '@school/validation';
 import { AuditService } from '../audit/audit.service.js';
 import { PlatformRoute } from '../common/decorators.js';
@@ -65,9 +65,9 @@ export class PlatformController {
       data: { schoolId: school.id, userId: admin.id, role: 'school_admin' },
     });
     await db.schoolModule.createMany({
-      data: MODULES.filter((m) => m.phase <= BUILT_PHASE).map((m) => ({
+      data: BUILT_MODULES.map((key) => ({
         schoolId: school.id,
-        moduleKey: m.key,
+        moduleKey: key,
       })),
     });
     await this.audit.record(db, request, {

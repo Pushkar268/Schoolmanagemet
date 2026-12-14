@@ -79,7 +79,14 @@ describe('platform admin', () => {
       .set('x-school-slug', slug('green-valley'))
       .expect(200);
     expect(ctx.body.roles).toEqual(['school_admin']);
-    expect(ctx.body.enabledModules).toEqual(['admissions', 'fees', 'students']);
+    expect(ctx.body.enabledModules).toEqual([
+      'admissions',
+      'attendance',
+      'exams',
+      'fees',
+      'students',
+      'timetable',
+    ]);
 
     await request(app.getHttpServer())
       .post('/api/platform/schools')

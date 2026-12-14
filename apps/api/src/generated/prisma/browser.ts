@@ -182,3 +182,48 @@ export type GatewayEvent = Prisma.GatewayEventModel
  * 
  */
 export type PaymentGatewaySetting = Prisma.PaymentGatewaySettingModel
+/**
+ * Model Subject
+ * 
+ */
+export type Subject = Prisma.SubjectModel
+/**
+ * Model TeachingAssignment
+ * 
+ */
+export type TeachingAssignment = Prisma.TeachingAssignmentModel
+/**
+ * Model Period
+ * 
+ */
+export type Period = Prisma.PeriodModel
+/**
+ * Model TimetableSlot
+ * 
+ */
+export type TimetableSlot = Prisma.TimetableSlotModel
+/**
+ * Model AttendanceRegister
+ * 
+ */
+export type AttendanceRegister = Prisma.AttendanceRegisterModel
+/**
+ * Model AttendanceEntry
+ * 
+ */
+export type AttendanceEntry = Prisma.AttendanceEntryModel
+/**
+ * Model Exam
+ * 
+ */
+export type Exam = Prisma.ExamModel
+/**
+ * Model ExamPaper
+ * 
+ */
+export type ExamPaper = Prisma.ExamPaperModel
+/**
+ * Model Mark
+ * 
+ */
+export type Mark = Prisma.MarkModel
