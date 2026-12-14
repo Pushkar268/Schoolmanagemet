@@ -177,7 +177,9 @@ export class AcademicsController {
       throw new BadRequestException('The period must end after it starts');
     }
     if (input.isBreak && !before.isBreak) {
-      const used = await ctx.db.timetableSlot.count({ where: { periodId: id } });
+      const used = await ctx.db.timetableSlot.count({
+        where: { periodId: id },
+      });
       if (used > 0) {
         throw new ConflictException(
           'Classes are timetabled in this period; clear them before making it a break',
@@ -337,7 +339,9 @@ export class AcademicsController {
               : 'teaching_assignment.removed',
             entityType: 'teaching_assignment',
             entityId: result?.id ?? before?.id ?? null,
-            before: before ? { teacherUserId: before.teacherUserId } : undefined,
+            before: before
+              ? { teacherUserId: before.teacherUserId }
+              : undefined,
             after: { ...key, teacherUserId: input.teacherUserId },
           },
           ctx.school.id,
@@ -361,14 +365,20 @@ export class AcademicsController {
     const year = await currentYear(ctx.db);
     if (!year) return { academicYear: null, sections: [] };
     const reach = await teacherReach(ctx.db, ctx.userId);
-    const ids = [...new Set([...reach.classTeacherOf, ...reach.teaches.keys()])];
+    const ids = [
+      ...new Set([...reach.classTeacherOf, ...reach.teaches.keys()]),
+    ];
     const [sections, subjects] = await Promise.all([
       ctx.db.section.findMany({
         where: { id: { in: ids } },
-        include: { schoolClass: { select: { id: true, name: true, sortOrder: true } } },
+        include: {
+          schoolClass: { select: { id: true, name: true, sortOrder: true } },
+        },
       }),
       ctx.db.subject.findMany({
-        where: { id: { in: [...reach.teaches.values()].flatMap((s) => [...s]) } },
+        where: {
+          id: { in: [...reach.teaches.values()].flatMap((s) => [...s]) },
+        },
         orderBy: [...SUBJECT_ORDER],
         select: { id: true, name: true },
       }),

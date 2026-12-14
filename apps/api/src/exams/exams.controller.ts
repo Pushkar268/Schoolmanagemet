@@ -175,7 +175,9 @@ export class ExamsController {
           ...(input.startsOn !== undefined
             ? { startsOn: toDate(input.startsOn) }
             : {}),
-          ...(input.endsOn !== undefined ? { endsOn: toDate(input.endsOn) } : {}),
+          ...(input.endsOn !== undefined
+            ? { endsOn: toDate(input.endsOn) }
+            : {}),
         },
         include: EXAM_INCLUDE,
       });
@@ -632,7 +634,9 @@ export class ExamsController {
   }
 }
 
-function progressOf(papers: { sections: { entered: number; enrolled: number }[] }[]) {
+function progressOf(
+  papers: { sections: { entered: number; enrolled: number }[] }[],
+) {
   let entered = 0;
   let expected = 0;
   for (const p of papers) {

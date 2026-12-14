@@ -9,7 +9,12 @@ export const MODULES = [
   { key: 'attendance', built: true, label: 'Attendance', phase: 3 },
   { key: 'timetable', built: true, label: 'Timetable', phase: 3 },
   { key: 'communication', built: false, label: 'Communication', phase: 3 },
-  { key: 'homework', built: false, label: 'Homework and lesson plans', phase: 4 },
+  {
+    key: 'homework',
+    built: false,
+    label: 'Homework and lesson plans',
+    phase: 4,
+  },
   { key: 'exams', built: true, label: 'Exams and report cards', phase: 4 },
   { key: 'front_office', built: false, label: 'Front office extras', phase: 5 },
   { key: 'hr', built: false, label: 'HR and payroll', phase: 5 },

@@ -705,9 +705,10 @@ describe('tenant isolation', () => {
         'get',
         `/api/school/exams/report-cards/${bRows.student}`,
       ).expect(404);
-      await call('get', `/api/school/attendance/sections/${sb.sectionA}`).expect(
-        404,
-      );
+      await call(
+        'get',
+        `/api/school/attendance/sections/${sb.sectionA}`,
+      ).expect(404);
       await call('put', `/api/school/attendance/sections/${sb.sectionA}`, {
         date: '2026-04-06',
         entries: [{ studentId: bRows.student, status: 'absent' }],
@@ -718,9 +719,10 @@ describe('tenant isolation', () => {
       await call('patch', `/api/school/academics/subjects/${bRows.subject}`, {
         name: 'Hacked',
       }).expect(404);
-      await call('delete', `/api/school/academics/periods/${bRows.period}`).expect(
-        404,
-      );
+      await call(
+        'delete',
+        `/api/school/academics/periods/${bRows.period}`,
+      ).expect(404);
       await call('put', '/api/school/academics/assignments', {
         academicYearId: sa.yearId,
         sectionId: sa.sectionA,
@@ -739,9 +741,10 @@ describe('tenant isolation', () => {
         const res = await call('get', path).expect(200);
         expect(res.body).toEqual([]);
       }
-      const overview = await call('get', '/api/school/attendance/overview').expect(
-        200,
-      );
+      const overview = await call(
+        'get',
+        '/api/school/attendance/overview',
+      ).expect(200);
       expect(overview.body.totals.taken).toBe(0);
 
       const mark = await owner.mark.findFirstOrThrow({

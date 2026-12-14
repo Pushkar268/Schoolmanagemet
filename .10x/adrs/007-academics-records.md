@@ -20,12 +20,12 @@ Attendance, timetable and marks all need to know who may act for which students.
 
 ## Alternatives Considered
 
-| Alternative                                         | Pros                     | Cons                                                         | Why Not                                     |
-| --------------------------------------------------- | ------------------------ | ------------------------------------------------------------ | ------------------------------------------- |
-| Derive "who teaches" from timetable slots           | One table fewer          | A teacher with no slots yet cannot enter marks; slots churn   | Assignments change rarely, slots often       |
-| One row per student per day for attendance         | Simple                   | "Was attendance taken?" needs a count per section            | Register row answers it directly             |
-| Store marks as integers in half-marks               | No decimals              | Every reader must divide; easy to get wrong                   | numeric(6,2) is exact and readable           |
-| Clash check only in application code                | No partial index         | Two admins editing at once can double-book a teacher          | The database is the safer referee            |
+| Alternative                                | Pros             | Cons                                                        | Why Not                                |
+| ------------------------------------------ | ---------------- | ----------------------------------------------------------- | -------------------------------------- |
+| Derive "who teaches" from timetable slots  | One table fewer  | A teacher with no slots yet cannot enter marks; slots churn | Assignments change rarely, slots often |
+| One row per student per day for attendance | Simple           | "Was attendance taken?" needs a count per section           | Register row answers it directly       |
+| Store marks as integers in half-marks      | No decimals      | Every reader must divide; easy to get wrong                 | numeric(6,2) is exact and readable     |
+| Clash check only in application code       | No partial index | Two admins editing at once can double-book a teacher        | The database is the safer referee      |
 
 ## Consequences
 

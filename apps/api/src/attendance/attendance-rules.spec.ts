@@ -4,7 +4,11 @@ const year = { yearStart: '2026-04-01', yearEnd: '2027-03-31' };
 
 describe('attendance days', () => {
   it('lets a teacher record only today', () => {
-    const base = { ...year, today: '2026-12-14', scope: 'own_classes' as const };
+    const base = {
+      ...year,
+      today: '2026-12-14',
+      scope: 'own_classes' as const,
+    };
     expect(attendanceDateProblem({ ...base, date: '2026-12-14' })).toBeNull();
     expect(attendanceDateProblem({ ...base, date: '2026-12-13' })).toMatch(
       /only on the day/,

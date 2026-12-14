@@ -85,7 +85,11 @@ export class AttendanceService {
   }
 
   /** The year's tally for one student (report cards). */
-  async yearTally(db: ScopedClient, studentId: string, year: CurrentYear | { startDate: Date; endDate: Date }) {
+  async yearTally(
+    db: ScopedClient,
+    studentId: string,
+    year: CurrentYear | { startDate: Date; endDate: Date },
+  ) {
     const entries = await db.attendanceEntry.findMany({
       where: {
         studentId,
@@ -96,4 +100,3 @@ export class AttendanceService {
     return tallyAttendance(entries.map((e) => e.status));
   }
 }
-

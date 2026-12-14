@@ -1,31 +1,31 @@
 # Status
 
 **Feature:** academics
-**Phase:** 3 Planning Complete
+**Phase:** 6 Delivery Complete (awaiting PR review)
 
-| Phase            | State   | Notes                                                    |
-| ---------------- | ------- | -------------------------------------------------------- |
-| 0 Brainstorming  | Done    | specs/2026-12-14-academics-design.md (defaults chosen)   |
-| 1 Strategy       | Done    | decisions/cto, decisions/product-manager                 |
-| 2 Design         | Done    | ADR-007                                                  |
-| 3 Planning       | Done    | decisions/engineering-manager, decisions/senior-engineer |
-| 4 Implementation | Pending |                                                          |
-| 5 Verification   | Pending |                                                          |
-| 6 Delivery       | Pending |                                                          |
+| Phase            | State | Notes                                                    |
+| ---------------- | ----- | -------------------------------------------------------- |
+| 0 Brainstorming  | Done  | specs/2026-12-14-academics-design.md (defaults chosen)   |
+| 1 Strategy       | Done  | decisions/cto, decisions/product-manager                 |
+| 2 Design         | Done  | ADR-007                                                  |
+| 3 Planning       | Done  | decisions/engineering-manager, decisions/senior-engineer |
+| 4 Implementation | Done  | decisions/sde, decisions/dba                             |
+| 5 Verification   | Done  | reviews/2026-12-14-academics-*                           |
+| 6 Delivery       | Done  | decisions/devops, decisions/sre                          |
 
 ## Tasks
 
-- [ ] Types, permissions, validation, grading
-- [ ] Schema and migration with RLS
-- [ ] Academics setup API
-- [ ] Attendance API
-- [ ] Timetable API
-- [ ] Exams, marks, results, report cards API
-- [ ] My views API
-- [ ] Integration tests
-- [ ] Web screens
-- [ ] Mobile screens
-- [ ] Seed, README, reviews
+- [x] Types, permissions, validation, grading
+- [x] Schema and migration with RLS
+- [x] Academics setup API
+- [x] Attendance API
+- [x] Timetable API
+- [x] Exams, marks, results, report cards API
+- [x] My views API
+- [x] Integration tests
+- [x] Web screens
+- [x] Mobile screens
+- [x] Seed, README, reviews
 
 ## Earlier features
 
@@ -40,6 +40,7 @@
 - S3 shared rate-limit storage
 - Staging environment on AWS ap-south-1, S3 driver for documents
 - F1 webhook rate limit, F2 verified guardian links, F3 secrets key rotation
+- AC1 verify a student's own number before linking their sign-in
 - A1 virus scanning of uploads, A2 upload rate limit, A3 DPDP retention and export policy
 
 ## Next feature

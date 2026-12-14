@@ -6,14 +6,14 @@
 
 ## Who uses it
 
-| Person                 | What they do                                                                                                                  |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| School admin           | Subjects, bell schedule (periods), which teacher teaches which subject in which section, the timetable, exams and their papers |
-| Principal              | Sees which sections have not taken attendance today, exam progress and results; publishes (and unpublishes) exam results      |
-| Class teacher          | Takes daily attendance for their section; sees results and report cards of their section                                      |
-| Subject teacher        | Enters marks for the sections and subjects they teach; sees their week's timetable                                             |
-| Student and parent     | See attendance by month, the class timetable and published results and report cards, on web and mobile                        |
-| Front office           | Gives a student their own sign-in (mobile number)                                                                              |
+| Person             | What they do                                                                                                                   |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| School admin       | Subjects, bell schedule (periods), which teacher teaches which subject in which section, the timetable, exams and their papers |
+| Principal          | Sees which sections have not taken attendance today, exam progress and results; publishes (and unpublishes) exam results       |
+| Class teacher      | Takes daily attendance for their section; sees results and report cards of their section                                       |
+| Subject teacher    | Enters marks for the sections and subjects they teach; sees their week's timetable                                             |
+| Student and parent | See attendance by month, the class timetable and published results and report cards, on web and mobile                         |
+| Front office       | Gives a student their own sign-in (mobile number)                                                                              |
 
 ## Building blocks
 

@@ -53,7 +53,13 @@ describe('grades', () => {
 
 describe('attendance', () => {
   it('counts late as present and a half day as half', () => {
-    const t = tallyAttendance(['present', 'late', 'half_day', 'absent', 'leave']);
+    const t = tallyAttendance([
+      'present',
+      'late',
+      'half_day',
+      'absent',
+      'leave',
+    ]);
     expect(t.workingDays).toBe(5);
     expect(t.attendedDays).toBe(2.5);
     expect(t.percent).toBe(50);

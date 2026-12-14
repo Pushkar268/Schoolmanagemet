@@ -212,7 +212,9 @@ describe('academics', () => {
         })
         .expect(400);
 
-      const list = await as('principal').get('/academics/assignments').expect(200);
+      const list = await as('principal')
+        .get('/academics/assignments')
+        .expect(200);
       expect(list.body).toHaveLength(3);
       await as('teacher').get('/academics/assignments').expect(403);
 
@@ -224,7 +226,9 @@ describe('academics', () => {
           subjects: [{ id: ids.Mathematics, name: 'Mathematics' }],
         }),
       ]);
-      const other = await as('teacher2').get('/academics/my-classes').expect(200);
+      const other = await as('teacher2')
+        .get('/academics/my-classes')
+        .expect(200);
       expect(
         other.body.sections.map((x: { sectionId: string }) => x.sectionId),
       ).toEqual([s.sectionA, s.sectionB]);
@@ -238,7 +242,12 @@ describe('academics', () => {
   });
 
   describe('timetable', () => {
-    const slot = (section: string, dayOfWeek: number, period: string, subject: string | null) =>
+    const slot = (
+      section: string,
+      dayOfWeek: number,
+      period: string,
+      subject: string | null,
+    ) =>
       as('admin')
         .put(`/timetable/sections/${section}/slots`)
         .send({
@@ -266,11 +275,19 @@ describe('academics', () => {
       await slot(s.sectionB, 2, 'Break', 'Mathematics').expect(400);
       await as('teacher')
         .put(`/timetable/sections/${s.sectionA}/slots`)
-        .send({ dayOfWeek: 2, periodId: ids['Period 1'], subjectId: ids.English })
+        .send({
+          dayOfWeek: 2,
+          periodId: ids['Period 1'],
+          subjectId: ids.English,
+        })
         .expect(403);
       await as('admin')
         .put(`/timetable/sections/${s.sectionA}/slots`)
-        .send({ dayOfWeek: 7, periodId: ids['Period 1'], subjectId: ids.English })
+        .send({
+          dayOfWeek: 7,
+          periodId: ids['Period 1'],
+          subjectId: ids.English,
+        })
         .expect(400);
     });
 
@@ -295,7 +312,7 @@ describe('academics', () => {
         .expect(409);
     });
 
-    it("shows each teacher their week and keeps edits with the admin", async () => {
+    it('shows each teacher their week and keeps edits with the admin', async () => {
       const mine = await as('teacher').get('/timetable/mine').expect(200);
       expect(mine.body.slots).toEqual([
         expect.objectContaining({
@@ -345,7 +362,13 @@ describe('academics', () => {
         .expect(400);
       await as('teacher')
         .put(`/attendance/sections/${s.sectionA}`)
-        .send(register(today, { asha: 'present', kabir: 'absent', zoya: 'present' }))
+        .send(
+          register(today, {
+            asha: 'present',
+            kabir: 'absent',
+            zoya: 'present',
+          }),
+        )
         .expect(400);
       const saved = await as('teacher')
         .put(`/attendance/sections/${s.sectionA}`)
@@ -379,9 +402,7 @@ describe('academics', () => {
         .put(`/attendance/sections/${s.sectionA}`)
         .send(register(shift(today, -1), { asha: 'present', kabir: 'present' }))
         .expect(400);
-      await as('teacher')
-        .get(`/attendance/sections/${s.sectionB}`)
-        .expect(403);
+      await as('teacher').get(`/attendance/sections/${s.sectionB}`).expect(403);
       // teacher2 teaches 1 A but is not its class teacher.
       const read = await as('teacher2')
         .get(`/attendance/sections/${s.sectionA}`)
@@ -408,7 +429,9 @@ describe('academics', () => {
         .expect(400);
       await as('admin')
         .put(`/attendance/sections/${s.sectionA}`)
-        .send(register(shift(today, -200), { asha: 'absent', kabir: 'present' }))
+        .send(
+          register(shift(today, -200), { asha: 'absent', kabir: 'present' }),
+        )
         .expect(400);
     });
 
@@ -416,10 +439,12 @@ describe('academics', () => {
       const res = await as('principal').get('/attendance/overview').expect(200);
       expect(res.body.date).toBe(today);
       const byName = Object.fromEntries(
-        res.body.sections.map((x: { className: string; sectionName: string }) => [
-          `${x.className} ${x.sectionName}`,
-          x,
-        ]),
+        res.body.sections.map(
+          (x: { className: string; sectionName: string }) => [
+            `${x.className} ${x.sectionName}`,
+            x,
+          ],
+        ),
       );
       expect(byName['Class 1 A']).toMatchObject({
         taken: true,
@@ -427,7 +452,11 @@ describe('academics', () => {
         classTeacher: 'teacher',
       });
       expect(byName['Class 1 B']).toMatchObject({ taken: false, enrolled: 1 });
-      expect(res.body.totals).toMatchObject({ sections: 2, taken: 1, present: 2 });
+      expect(res.body.totals).toMatchObject({
+        sections: 2,
+        taken: 1,
+        present: 2,
+      });
       await as('teacher').get('/attendance/overview').expect(403);
       await as('parent').get('/attendance/overview').expect(403);
     });
@@ -464,17 +493,32 @@ describe('academics', () => {
       ] as const) {
         const paper = await as('principal')
           .post(`/exams/${ids.exam}/papers`)
-          .send({ classId: s.classId, subjectId: ids[subject], maxMarks, passMarks })
+          .send({
+            classId: s.classId,
+            subjectId: ids[subject],
+            maxMarks,
+            passMarks,
+          })
           .expect(201);
         ids[`paper:${subject}`] = paper.body.id;
       }
       await as('principal')
         .post(`/exams/${ids.exam}/papers`)
-        .send({ classId: s.classId, subjectId: ids.English, maxMarks: 50, passMarks: 17 })
+        .send({
+          classId: s.classId,
+          subjectId: ids.English,
+          maxMarks: 50,
+          passMarks: 17,
+        })
         .expect(409);
       await as('principal')
         .post(`/exams/${ids.exam}/papers`)
-        .send({ classId: s.otherClassId, subjectId: ids.English, maxMarks: 50, passMarks: 60 })
+        .send({
+          classId: s.otherClassId,
+          subjectId: ids.English,
+          maxMarks: 50,
+          passMarks: 60,
+        })
         .expect(400);
     });
 
@@ -542,7 +586,14 @@ describe('academics', () => {
       const t = await as('teacher').get(`/exams/${ids.exam}`).expect(200);
       expect(
         t.body.papers.map(
-          (p: { subjectName: string; sections: { sectionName: string; canEnter: boolean; entered: number }[] }) => [
+          (p: {
+            subjectName: string;
+            sections: {
+              sectionName: string;
+              canEnter: boolean;
+              entered: number;
+            }[];
+          }) => [
             p.subjectName,
             p.sections.map((x) => [x.sectionName, x.canEnter, x.entered]),
           ],
@@ -560,10 +611,9 @@ describe('academics', () => {
       const res = await as('teacher')
         .get(`/exams/${ids.exam}/results/${s.sectionA}`)
         .expect(200);
-      expect(res.body.subjects.map((x: { subjectName: string }) => x.subjectName)).toEqual([
-        'Mathematics',
-        'English',
-      ]);
+      expect(
+        res.body.subjects.map((x: { subjectName: string }) => x.subjectName),
+      ).toEqual(['Mathematics', 'English']);
       const [asha, kabir] = res.body.students;
       expect(asha.summary).toMatchObject({
         obtained: 136.5,
@@ -610,8 +660,16 @@ describe('academics', () => {
       });
       expect(card.body.exams).toHaveLength(1);
       expect(card.body.exams[0].subjects).toEqual([
-        expect.objectContaining({ subjectName: 'Mathematics', marks: 91, grade: 'A1' }),
-        expect.objectContaining({ subjectName: 'English', marks: 45.5, grade: 'A1' }),
+        expect.objectContaining({
+          subjectName: 'Mathematics',
+          marks: 91,
+          grade: 'A1',
+        }),
+        expect.objectContaining({
+          subjectName: 'English',
+          marks: 45.5,
+          grade: 'A1',
+        }),
       ]);
       expect(card.body.attendance.workingDays).toBe(2);
       await as('parent')
@@ -635,7 +693,11 @@ describe('academics', () => {
         })
       ).map((a) => a.action);
       expect(actions).toEqual(
-        expect.arrayContaining(['exam.created', 'exam.published', 'exam.unpublished']),
+        expect.arrayContaining([
+          'exam.created',
+          'exam.published',
+          'exam.unpublished',
+        ]),
       );
       const marks = await owner.auditLog.findMany({
         where: { schoolId: school.id, action: 'marks.saved' },
@@ -650,7 +712,10 @@ describe('academics', () => {
       const card = await as('teacher')
         .get(`/exams/report-cards/${ids.asha}`)
         .expect(200);
-      expect(card.body.exams[0]).toMatchObject({ name: 'Term 1', published: false });
+      expect(card.body.exams[0]).toMatchObject({
+        name: 'Term 1',
+        published: false,
+      });
       await as('teacher').get(`/exams/report-cards/${ids.zoya}`).expect(403);
       await as('parent').get(`/exams/report-cards/${ids.asha}`).expect(403);
     });
@@ -674,7 +739,9 @@ describe('academics', () => {
         .post(`/students/${ids.kabir}/sign-in`)
         .send({ phoneNumber: STUDENT })
         .expect(409);
-      const profile = await as('front').get(`/students/${ids.asha}`).expect(200);
+      const profile = await as('front')
+        .get(`/students/${ids.asha}`)
+        .expect(200);
       expect(profile.body.signIn).toEqual({ phoneNumber: STUDENT });
       cookies.student = await signInWithPhone(app, otp, STUDENT);
     });
@@ -682,22 +749,27 @@ describe('academics', () => {
     it('shows a student only their own record', async () => {
       const mine = await as('student').get('/my/students').expect(200);
       expect(mine.body).toEqual([
-        expect.objectContaining({ studentId: ids.asha, className: 'Class 1 A' }),
+        expect.objectContaining({
+          studentId: ids.asha,
+          className: 'Class 1 A',
+        }),
       ]);
       const tt = await as('student')
         .get(`/my/students/${ids.asha}/timetable`)
         .expect(200);
       expect(tt.body.slots).toHaveLength(2);
-      await as('student').get(`/my/students/${ids.kabir}/timetable`).expect(404);
+      await as('student')
+        .get(`/my/students/${ids.kabir}/timetable`)
+        .expect(404);
       await as('student').get(`/attendance/sections/${s.sectionA}`).expect(403);
       await as('student').get(`/students/${ids.kabir}`).expect(403);
     });
 
     it("shows a parent their child's attendance by month", async () => {
       const children = await as('parent').get('/my/students').expect(200);
-      expect(children.body.map((c: { studentId: string }) => c.studentId)).toEqual([
-        ids.asha,
-      ]);
+      expect(
+        children.body.map((c: { studentId: string }) => c.studentId),
+      ).toEqual([ids.asha]);
       const month = today.slice(0, 7);
       const res = await as('parent')
         .get(`/my/students/${ids.asha}/attendance?month=${month}`)
@@ -707,7 +779,10 @@ describe('academics', () => {
           { date: today, status: 'present', remark: null },
         ]),
       );
-      expect(res.body.yearTally).toMatchObject({ workingDays: 2, attendedDays: 1 });
+      expect(res.body.yearTally).toMatchObject({
+        workingDays: 2,
+        attendedDays: 1,
+      });
       await as('parent')
         .get(`/my/students/${ids.kabir}/attendance`)
         .expect(404);

@@ -24,5 +24,8 @@ export function attendanceDateProblem(input: {
 export function monthRange(month: string): { first: string; last: string } {
   const [y, m] = month.split('-').map(Number) as [number, number];
   const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
-  return { first: `${month}-01`, last: `${month}-${String(last).padStart(2, '0')}` };
+  return {
+    first: `${month}-01`,
+    last: `${month}-${String(last).padStart(2, '0')}`,
+  };
 }

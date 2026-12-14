@@ -69,7 +69,9 @@ export class MyController {
         studentId: s.id,
         name: studentName(s),
         admissionNumber: s.admissionNumber,
-        className: section ? `${section.schoolClass.name} ${section.name}` : null,
+        className: section
+          ? `${section.schoolClass.name} ${section.name}`
+          : null,
         sectionId: section?.id ?? null,
       };
     });
@@ -107,7 +109,11 @@ export class MyController {
       where: { studentId: id, academicYear: { isCurrent: true } },
       select: {
         section: {
-          select: { id: true, name: true, schoolClass: { select: { name: true } } },
+          select: {
+            id: true,
+            name: true,
+            schoolClass: { select: { name: true } },
+          },
         },
       },
     });

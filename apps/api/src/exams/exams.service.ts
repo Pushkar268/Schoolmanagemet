@@ -65,7 +65,9 @@ export class ExamsService {
     exams: { id: string; academicYearId: string; status: string }[],
     reach: TeacherReach | null,
   ): Promise<Map<string, ExamPaperDto[]>> {
-    const result = new Map<string, ExamPaperDto[]>(exams.map((e) => [e.id, []]));
+    const result = new Map<string, ExamPaperDto[]>(
+      exams.map((e) => [e.id, []]),
+    );
     if (exams.length === 0) return result;
     const papers = await ctx.db.examPaper.findMany({
       where: { examId: { in: exams.map((e) => e.id) } },
@@ -89,7 +91,9 @@ export class ExamsService {
         where: {
           academicYearId: { in: yearIds },
           student: { status: 'active' },
-          section: { classId: { in: [...new Set(papers.map((p) => p.classId))] } },
+          section: {
+            classId: { in: [...new Set(papers.map((p) => p.classId))] },
+          },
         },
         select: { studentId: true, sectionId: true, academicYearId: true },
       }),
@@ -120,7 +124,9 @@ export class ExamsService {
       papers.map((p) => [p.id, examById.get(p.examId)!.academicYearId]),
     );
     for (const m of marks) {
-      const section = sectionOf.get(`${paperYear.get(m.paperId)}:${m.studentId}`);
+      const section = sectionOf.get(
+        `${paperYear.get(m.paperId)}:${m.studentId}`,
+      );
       if (!section) continue;
       const k = `${m.paperId}:${section}`;
       entered.set(k, (entered.get(k) ?? 0) + 1);
@@ -145,9 +151,7 @@ export class ExamsService {
       const sections = p.schoolClass.sections
         .filter(
           (s) =>
-            !reach ||
-            reach.classTeacherOf.has(s.id) ||
-            reach.teaches.has(s.id),
+            !reach || reach.classTeacherOf.has(s.id) || reach.teaches.has(s.id),
         )
         .map((s) => ({
           sectionId: s.id,
@@ -205,7 +209,12 @@ export class ExamsService {
   async results(
     db: ScopedClient,
     exam: { id: string; name: string; status: string; academicYearId: string },
-    section: { id: string; name: string; classId: string; schoolClass: { name: string } },
+    section: {
+      id: string;
+      name: string;
+      classId: string;
+      schoolClass: { name: string };
+    },
   ): Promise<ResultsDto> {
     const papers = await db.examPaper.findMany({
       where: { examId: exam.id, classId: section.classId },
@@ -293,7 +302,11 @@ export class ExamsService {
           where: { academicYearId: year.id },
           include: {
             section: {
-              select: { name: true, classId: true, schoolClass: { select: { name: true } } },
+              select: {
+                name: true,
+                classId: true,
+                schoolClass: { select: { name: true } },
+              },
             },
           },
         },
@@ -370,4 +383,3 @@ export class ExamsService {
     };
   }
 }
-

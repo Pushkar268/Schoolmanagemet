@@ -2,7 +2,7 @@
 
 A multi-school management SaaS for schools in India: admissions, fees, attendance, academics and communication, on web for staff and on mobile for parents, students and teachers.
 
-Built so far: the **foundation** (monorepo, multi-school data separation, sign-in, roles and permissions, automated checks) and **phase 1, admissions and student records** (school setup, enquiries, applications with principal approval, admission numbers, student profiles, guardians and documents) and **phase 2, fees and payments** (fee structures, concessions, invoices, counter and online payments, receipts, dues and reports). The design is in the [architecture plan](https://claude.ai/artifact/MFecYo8e4D95h8Lx8BzqNf) and in [`.10x/`](.10x/) (spec, ADRs and role decisions).
+Built so far: the **foundation** (monorepo, multi-school data separation, sign-in, roles and permissions, automated checks) and **phase 1, admissions and student records** (school setup, enquiries, applications with principal approval, admission numbers, student profiles, guardians and documents) **phase 2, fees and payments** (fee structures, concessions, invoices, counter and online payments, receipts, dues and reports) and **academics** (subjects and teachers, timetable, daily attendance, exams, marks entry, results and report cards, with student and parent views on web and mobile). The design is in the [architecture plan](https://claude.ai/artifact/MFecYo8e4D95h8Lx8BzqNf) and in [`.10x/`](.10x/) (spec, ADRs and role decisions).
 
 ## What is inside
 
@@ -132,10 +132,25 @@ Money is stored in integer paise and never deleted: corrections are refunds or c
 
 **Demo.** After `pnpm db:seed`, sign in as `accounts@demo.school`, open Fees > Setup and raise invoices for the "Class 1, 2026-27" structure; collect a payment for Arjun Nair as `frontoffice@demo.school`; then sign in as the parent (`9800000001`) and pay a term with the test gateway.
 
+## Academics
+
+| Who             | What                                                                                                    | Where                      |
+| --------------- | ------------------------------------------------------------------------------------------------------- | -------------------------- |
+| School admin    | Subjects, periods (bell schedule), who teaches which subject in which section, the class timetable      | `/academics`, `/timetable` |
+| Class teacher   | Takes daily attendance for their section (everyone starts present); can correct it the same day         | `/attendance`, mobile      |
+| Subject teacher | Their week's timetable; enters marks for the subjects and sections they teach while the exam is a draft | `/timetable`, `/exams`     |
+| Principal       | Which sections have not taken attendance today; exams, papers, progress, results; publishes results     | `/attendance`, `/exams`    |
+| Front office    | Gives a student their own mobile sign-in from the student's profile                                     | `/students/<id>`           |
+| Student, parent | Attendance by month, class timetable, published report cards (print or save as PDF)                     | web and mobile             |
+
+A teacher can never be timetabled in two sections in the same period (the database refuses it). Publishing an exam locks its marks; the principal can unpublish with a reason. Marks saves and publishing are audited. Grades use the CBSE nine-point scale. The design is in ADR-007.
+
+**Demo.** After `pnpm db:seed`, `teacher@demo.school` is class teacher of Class 1 A and teaches English, Mathematics and EVS there, with a full week's timetable and a draft "Term 1" exam. Take attendance and enter marks as the teacher, publish as `principal@demo.school`, then see the report card as the parent (`9800000001`) or as Arjun himself (`9800000002`).
+
 ## Adding a module
 
 Read [`AGENTS.md`](AGENTS.md). In short: one folder per module under `apps/api/src`, `@SchoolRoute('<permission>')` on every route, `school_id` plus a Row-Level Security policy on every new table, shared Zod schemas in `packages/validation`, and an audit entry for changes to money, marks, admissions and roles.
 
 ## Not built yet
 
-S3 storage for documents, parent online application form, Excel import, promotions and transfer certificates, SMS/WhatsApp gateway, second-factor codes for admin, principal and accounts, invite emails (new staff get a temporary password shown once), staging and production deployment, background jobs. See [`.10x/status.md`](.10x/status.md).
+S3 storage for documents, substitutions and teacher leave, period-wise attendance, absence SMS to parents, custom grade scales, PDF report cards, parent online application form, Excel import, promotions and transfer certificates, SMS/WhatsApp gateway, second-factor codes for admin, principal and accounts, invite emails (new staff get a temporary password shown once), staging and production deployment, background jobs. See [`.10x/status.md`](.10x/status.md).
