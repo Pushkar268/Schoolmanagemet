@@ -83,7 +83,16 @@ export const ModelName = {
   PaymentOrder: 'PaymentOrder',
   PaymentOrderInvoice: 'PaymentOrderInvoice',
   GatewayEvent: 'GatewayEvent',
-  PaymentGatewaySetting: 'PaymentGatewaySetting'
+  PaymentGatewaySetting: 'PaymentGatewaySetting',
+  Subject: 'Subject',
+  TeachingAssignment: 'TeachingAssignment',
+  Period: 'Period',
+  TimetableSlot: 'TimetableSlot',
+  AttendanceRegister: 'AttendanceRegister',
+  AttendanceEntry: 'AttendanceEntry',
+  Exam: 'Exam',
+  ExamPaper: 'ExamPaper',
+  Mark: 'Mark'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -312,6 +321,7 @@ export const StudentScalarFieldEnum = {
   previousSchool: 'previousSchool',
   status: 'status',
   admittedOn: 'admittedOn',
+  userId: 'userId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -596,6 +606,138 @@ export const PaymentGatewaySettingScalarFieldEnum = {
 } as const
 
 export type PaymentGatewaySettingScalarFieldEnum = (typeof PaymentGatewaySettingScalarFieldEnum)[keyof typeof PaymentGatewaySettingScalarFieldEnum]
+
+
+export const SubjectScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  name: 'name',
+  code: 'code',
+  sortOrder: 'sortOrder',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type SubjectScalarFieldEnum = (typeof SubjectScalarFieldEnum)[keyof typeof SubjectScalarFieldEnum]
+
+
+export const TeachingAssignmentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  academicYearId: 'academicYearId',
+  sectionId: 'sectionId',
+  subjectId: 'subjectId',
+  teacherUserId: 'teacherUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeachingAssignmentScalarFieldEnum = (typeof TeachingAssignmentScalarFieldEnum)[keyof typeof TeachingAssignmentScalarFieldEnum]
+
+
+export const PeriodScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  name: 'name',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  sortOrder: 'sortOrder',
+  isBreak: 'isBreak',
+  createdAt: 'createdAt'
+} as const
+
+export type PeriodScalarFieldEnum = (typeof PeriodScalarFieldEnum)[keyof typeof PeriodScalarFieldEnum]
+
+
+export const TimetableSlotScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  academicYearId: 'academicYearId',
+  sectionId: 'sectionId',
+  dayOfWeek: 'dayOfWeek',
+  periodId: 'periodId',
+  subjectId: 'subjectId',
+  teacherUserId: 'teacherUserId',
+  room: 'room',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimetableSlotScalarFieldEnum = (typeof TimetableSlotScalarFieldEnum)[keyof typeof TimetableSlotScalarFieldEnum]
+
+
+export const AttendanceRegisterScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  academicYearId: 'academicYearId',
+  sectionId: 'sectionId',
+  date: 'date',
+  takenById: 'takenById',
+  takenAt: 'takenAt',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AttendanceRegisterScalarFieldEnum = (typeof AttendanceRegisterScalarFieldEnum)[keyof typeof AttendanceRegisterScalarFieldEnum]
+
+
+export const AttendanceEntryScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  registerId: 'registerId',
+  studentId: 'studentId',
+  status: 'status',
+  remark: 'remark'
+} as const
+
+export type AttendanceEntryScalarFieldEnum = (typeof AttendanceEntryScalarFieldEnum)[keyof typeof AttendanceEntryScalarFieldEnum]
+
+
+export const ExamScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  academicYearId: 'academicYearId',
+  name: 'name',
+  startsOn: 'startsOn',
+  endsOn: 'endsOn',
+  status: 'status',
+  publishedAt: 'publishedAt',
+  publishedById: 'publishedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExamScalarFieldEnum = (typeof ExamScalarFieldEnum)[keyof typeof ExamScalarFieldEnum]
+
+
+export const ExamPaperScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  examId: 'examId',
+  classId: 'classId',
+  subjectId: 'subjectId',
+  maxMarks: 'maxMarks',
+  passMarks: 'passMarks',
+  heldOn: 'heldOn',
+  createdAt: 'createdAt'
+} as const
+
+export type ExamPaperScalarFieldEnum = (typeof ExamPaperScalarFieldEnum)[keyof typeof ExamPaperScalarFieldEnum]
+
+
+export const MarkScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  paperId: 'paperId',
+  studentId: 'studentId',
+  marks: 'marks',
+  absent: 'absent',
+  enteredById: 'enteredById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MarkScalarFieldEnum = (typeof MarkScalarFieldEnum)[keyof typeof MarkScalarFieldEnum]
 
 
 export const SortOrder = {

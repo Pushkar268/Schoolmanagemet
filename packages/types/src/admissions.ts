@@ -212,6 +212,8 @@ export interface StudentDto extends StudentSummaryDto {
   enrolments: EnrolmentDto[];
   documents: DocumentDto[];
   siblings: { id: string; name: string; admissionNumber: string }[];
+  /** The student's own sign-in, when the front office has given one. */
+  signIn: { phoneNumber: string | null } | null;
 }
 
 export interface Paged<T> {

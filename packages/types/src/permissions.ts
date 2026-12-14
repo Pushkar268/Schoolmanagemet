@@ -42,6 +42,7 @@ export const PERMISSIONS = [
   'marks.read',
   'marks.enter',
   'marks.publish',
+  'exams.manage',
   // Staff (phase 5)
   'staff.read',
   'staff.manage',
@@ -79,6 +80,7 @@ export const ROLE_PERMISSIONS: Record<SchoolRole, readonly Permission[]> = {
     'admissions.approve',
     'fees.concession.approve',
     'marks.publish',
+    'exams.manage',
     'notices.publish',
   ],
   front_office: [

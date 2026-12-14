@@ -1,4 +1,5 @@
 import { Global, Module } from '@nestjs/common';
+import { AcademicsModule } from './academics/academics.module.js';
 import { AdmissionsModule } from './admissions/admissions.module.js';
 import { AuditModule } from './audit/audit.module.js';
 import { AuthModule } from './auth/auth.module.js';
@@ -39,6 +40,7 @@ class ConfigModule {}
     StudentsModule,
     DocumentsModule,
     FeesModule,
+    AcademicsModule,
   ],
   controllers: [HealthController, MeController],
 })

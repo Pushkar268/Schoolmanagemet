@@ -5,9 +5,9 @@ import type { SchoolContext } from './request-context.js';
 
 /**
  * The extra filter on students that a person's scope needs for a permission
- * (ADR-004). School-wide roles see every student; a teacher sees the
- * students enrolled this year in sections where they are class teacher.
- * Roles without a supported scope see nothing.
+ * (ADR-004, ADR-007). School-wide roles see every student; a teacher sees
+ * the students enrolled this year in sections where they are class teacher
+ * or teach a subject. Roles without a supported scope see nothing.
  */
 export function studentScopeWhere(
   ctx: Pick<SchoolContext, 'roles' | 'userId'>,
@@ -20,7 +20,19 @@ export function studentScopeWhere(
       enrolments: {
         some: {
           academicYear: { isCurrent: true },
-          section: { classTeacherUserId: ctx.userId },
+          section: {
+            OR: [
+              { classTeacherUserId: ctx.userId },
+              {
+                assignments: {
+                  some: {
+                    teacherUserId: ctx.userId,
+                    academicYear: { isCurrent: true },
+                  },
+                },
+              },
+            ],
+          },
         },
       },
     };

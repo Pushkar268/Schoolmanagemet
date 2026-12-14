@@ -270,6 +270,83 @@ describe('tenant isolation', () => {
         updatedById: b.users.adminB!,
       },
     });
+    // A term of academics for B's student, touching every academics table.
+    const subject = await dbB.subject.create({
+      data: { schoolId: b.id, name: 'Mathematics' },
+    });
+    await dbB.teachingAssignment.create({
+      data: {
+        schoolId: b.id,
+        academicYearId: sb.yearId,
+        sectionId: sb.sectionA,
+        subjectId: subject.id,
+        teacherUserId: b.users.adminB!,
+      },
+    });
+    const period = await dbB.period.create({
+      data: {
+        schoolId: b.id,
+        name: 'Period 1',
+        startTime: '08:00',
+        endTime: '08:40',
+      },
+    });
+    await dbB.timetableSlot.create({
+      data: {
+        schoolId: b.id,
+        academicYearId: sb.yearId,
+        sectionId: sb.sectionA,
+        dayOfWeek: 1,
+        periodId: period.id,
+        subjectId: subject.id,
+      },
+    });
+    const register = await dbB.attendanceRegister.create({
+      data: {
+        schoolId: b.id,
+        academicYearId: sb.yearId,
+        sectionId: sb.sectionA,
+        date: new Date('2026-04-06'),
+        takenById: b.users.adminB!,
+        updatedById: b.users.adminB!,
+      },
+    });
+    await dbB.attendanceEntry.create({
+      data: {
+        schoolId: b.id,
+        registerId: register.id,
+        studentId: student.id,
+        status: 'present',
+      },
+    });
+    const exam = await dbB.exam.create({
+      data: { schoolId: b.id, academicYearId: sb.yearId, name: 'Term 1' },
+    });
+    const paper = await dbB.examPaper.create({
+      data: {
+        schoolId: b.id,
+        examId: exam.id,
+        classId: sb.classId,
+        subjectId: subject.id,
+        maxMarks: 100,
+        passMarks: 33,
+      },
+    });
+    await dbB.mark.create({
+      data: {
+        schoolId: b.id,
+        paperId: paper.id,
+        studentId: student.id,
+        marks: 77,
+        enteredById: b.users.adminB!,
+      },
+    });
+    Object.assign(bRows, {
+      subject: subject.id,
+      period: period.id,
+      exam: exam.id,
+      paper: paper.id,
+    });
     Object.assign(bRows, {
       feeStructure: structure.id,
       concession: concession.id,
@@ -373,6 +450,42 @@ describe('tenant isolation', () => {
       ['post', '/api/school/my-fees/orders'],
       ['post', `/api/school/my-fees/orders/${ID}/confirm`],
       ['post', `/api/school/my-fees/orders/${ID}/test-complete`],
+      // Academics
+      ['post', `/api/school/students/${ID}/sign-in`],
+      ['get', '/api/school/academics/subjects'],
+      ['post', '/api/school/academics/subjects'],
+      ['patch', `/api/school/academics/subjects/${ID}`],
+      ['get', '/api/school/academics/periods'],
+      ['post', '/api/school/academics/periods'],
+      ['patch', `/api/school/academics/periods/${ID}`],
+      ['delete', `/api/school/academics/periods/${ID}`],
+      ['get', '/api/school/academics/assignments'],
+      ['put', '/api/school/academics/assignments'],
+      ['get', '/api/school/academics/my-classes'],
+      ['get', `/api/school/attendance/sections/${ID}`],
+      ['put', `/api/school/attendance/sections/${ID}`],
+      ['get', '/api/school/attendance/overview'],
+      ['get', `/api/school/timetable/sections/${ID}`],
+      ['get', '/api/school/timetable/mine'],
+      ['get', `/api/school/timetable/teachers/${ID}`],
+      ['put', `/api/school/timetable/sections/${ID}/slots`],
+      ['get', '/api/school/exams'],
+      ['post', '/api/school/exams'],
+      ['get', `/api/school/exams/${ID}`],
+      ['patch', `/api/school/exams/${ID}`],
+      ['post', `/api/school/exams/${ID}/papers`],
+      ['patch', `/api/school/exams/papers/${ID}`],
+      ['delete', `/api/school/exams/papers/${ID}`],
+      ['get', `/api/school/exams/papers/${ID}/sections/${ID}/marks`],
+      ['put', `/api/school/exams/papers/${ID}/sections/${ID}/marks`],
+      ['post', `/api/school/exams/${ID}/publish`],
+      ['post', `/api/school/exams/${ID}/unpublish`],
+      ['get', `/api/school/exams/${ID}/results/${ID}`],
+      ['get', `/api/school/exams/report-cards/${ID}`],
+      ['get', '/api/school/my/students'],
+      ['get', `/api/school/my/students/${ID}/attendance`],
+      ['get', `/api/school/my/students/${ID}/timetable`],
+      ['get', `/api/school/my/students/${ID}/report-card`],
     ] as const;
 
     it.each(schoolRoutes)(
@@ -565,6 +678,85 @@ describe('tenant isolation', () => {
       expect(concession.status).toBe('requested');
     });
 
+    it("never shows or changes another school's academic records", async () => {
+      const cookie = await signInWithEmail(app, email('admin', slug('iso-a')));
+      const call = (
+        method: 'get' | 'post' | 'put' | 'patch' | 'delete',
+        path: string,
+        body?: object,
+      ) =>
+        request(app.getHttpServer())
+          [method](path)
+          .set('Cookie', cookie)
+          .set('x-school-slug', a.slug)
+          .send(body);
+      await call('get', `/api/school/exams/${bRows.exam}`).expect(404);
+      await call(
+        'get',
+        `/api/school/exams/papers/${bRows.paper}/sections/${sb.sectionA}/marks`,
+      ).expect(404);
+      await call(
+        'put',
+        `/api/school/exams/papers/${bRows.paper}/sections/${sb.sectionA}/marks`,
+        { entries: [{ studentId: bRows.student, marks: 1, absent: false }] },
+      ).expect(404);
+      await call('post', `/api/school/exams/${bRows.exam}/publish`).expect(404);
+      await call(
+        'get',
+        `/api/school/exams/report-cards/${bRows.student}`,
+      ).expect(404);
+      await call(
+        'get',
+        `/api/school/attendance/sections/${sb.sectionA}`,
+      ).expect(404);
+      await call('put', `/api/school/attendance/sections/${sb.sectionA}`, {
+        date: '2026-04-06',
+        entries: [{ studentId: bRows.student, status: 'absent' }],
+      }).expect(404);
+      await call('get', `/api/school/timetable/sections/${sb.sectionA}`).expect(
+        404,
+      );
+      await call('patch', `/api/school/academics/subjects/${bRows.subject}`, {
+        name: 'Hacked',
+      }).expect(404);
+      await call(
+        'delete',
+        `/api/school/academics/periods/${bRows.period}`,
+      ).expect(404);
+      await call('put', '/api/school/academics/assignments', {
+        academicYearId: sa.yearId,
+        sectionId: sa.sectionA,
+        subjectId: bRows.subject,
+        teacherUserId: a.users.teacherA,
+      }).expect(400);
+      await call('post', `/api/school/students/${bRows.student}/sign-in`, {
+        phoneNumber: '+919000000077',
+      }).expect(404);
+      for (const path of [
+        '/api/school/academics/subjects',
+        '/api/school/academics/periods',
+        '/api/school/academics/assignments',
+        '/api/school/exams',
+      ]) {
+        const res = await call('get', path).expect(200);
+        expect(res.body).toEqual([]);
+      }
+      const overview = await call(
+        'get',
+        '/api/school/attendance/overview',
+      ).expect(200);
+      expect(overview.body.totals.taken).toBe(0);
+
+      const mark = await owner.mark.findFirstOrThrow({
+        where: { paperId: bRows.paper },
+      });
+      expect(Number(mark.marks)).toBe(77);
+      const subject = await owner.subject.findUniqueOrThrow({
+        where: { id: bRows.subject },
+      });
+      expect(subject.name).toBe('Mathematics');
+    });
+
     it('resolves the school from the subdomain as well', async () => {
       const cookie = await signInWithEmail(app, email('admin', slug('iso-a')));
       await request(app.getHttpServer())
@@ -678,6 +870,15 @@ describe('tenant isolation', () => {
       'payment_order_invoices',
       'gateway_events',
       'payment_gateway_settings',
+      'subjects',
+      'teaching_assignments',
+      'periods',
+      'timetable_slots',
+      'attendance_registers',
+      'attendance_entries',
+      'exams',
+      'exam_papers',
+      'marks',
     ];
 
     it.each(NEW_TABLES)('%s has forced row-level security', async (table) => {

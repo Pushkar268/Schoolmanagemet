@@ -25,6 +25,9 @@ export default function RootLayout() {
           name="home"
           options={{ title: 'Home', headerBackVisible: false }}
         />
+        <Stack.Screen name="attendance" options={{ title: 'Attendance' }} />
+        <Stack.Screen name="timetable" options={{ title: 'Timetable' }} />
+        <Stack.Screen name="results" options={{ title: 'Results' }} />
       </Stack>
     </>
   );
