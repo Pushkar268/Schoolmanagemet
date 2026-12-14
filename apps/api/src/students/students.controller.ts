@@ -143,6 +143,7 @@ export class StudentsController {
           },
         },
         documents: { select: DOCUMENT_SELECT, orderBy: { createdAt: 'asc' } },
+        user: { select: { phoneNumber: true } },
       },
     });
     if (!s) throw new NotFoundException('No such student');
@@ -204,6 +205,7 @@ export class StudentsController {
         name: [x.firstName, x.lastName].filter(Boolean).join(' '),
         admissionNumber: x.admissionNumber,
       })),
+      signIn: s.user ? { phoneNumber: s.user.phoneNumber } : null,
     };
   }
 

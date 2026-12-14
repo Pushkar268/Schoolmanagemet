@@ -40,6 +40,14 @@ export const AREAS: readonly Area[] = [
     href: '/setup',
   },
   {
+    key: 'academics',
+    label: 'Subjects and teachers',
+    description: 'Subjects, periods and who teaches what',
+    permission: 'school.settings.manage',
+    phase: 3,
+    href: '/academics',
+  },
+  {
     key: 'admissions',
     label: 'Admissions',
     description: 'Enquiries, applications and approvals',
@@ -69,13 +77,15 @@ export const AREAS: readonly Area[] = [
     description: 'Daily attendance and leave',
     permission: 'attendance.read',
     phase: 3,
+    href: '/attendance',
   },
   {
     key: 'timetable',
     label: 'Timetable',
-    description: 'Periods and substitutions',
+    description: 'Class and teacher timetables',
     permission: 'timetable.read',
     phase: 3,
+    href: '/timetable',
   },
   {
     key: 'notices',
@@ -97,6 +107,7 @@ export const AREAS: readonly Area[] = [
     description: 'Marks, grades and report cards',
     permission: 'marks.read',
     phase: 4,
+    href: '/exams',
   },
   {
     key: 'staff',
@@ -112,5 +123,12 @@ export function areasFor(permissions: readonly Permission[]): Area[] {
   return AREAS.filter((a) => permissions.includes(a.permission));
 }
 
-/** The last phase that has been built. Areas after it are not ready yet. */
+/**
+ * The last phase that has been built in full. Areas of later phases that
+ * already have a web page are ready too: use isAreaReady().
+ */
 export const BUILT_PHASE = 2;
+
+export function isAreaReady(area: Area): boolean {
+  return area.phase <= BUILT_PHASE || area.href !== undefined;
+}

@@ -43,6 +43,15 @@ export const TENANT_MODELS: ReadonlySet<string> = new Set([
   'PaymentOrderInvoice',
   'GatewayEvent',
   'PaymentGatewaySetting',
+  'Subject',
+  'TeachingAssignment',
+  'Period',
+  'TimetableSlot',
+  'AttendanceRegister',
+  'AttendanceEntry',
+  'Exam',
+  'ExamPaper',
+  'Mark',
 ]);
 
 export interface TenantContext {

@@ -24,7 +24,19 @@ describe('studentScopeWhere', () => {
       enrolments: {
         some: {
           academicYear: { isCurrent: true },
-          section: { classTeacherUserId: 'u1' },
+          section: {
+            OR: [
+              { classTeacherUserId: 'u1' },
+              {
+                assignments: {
+                  some: {
+                    teacherUserId: 'u1',
+                    academicYear: { isCurrent: true },
+                  },
+                },
+              },
+            ],
+          },
         },
       },
     });
