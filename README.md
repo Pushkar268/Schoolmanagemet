@@ -42,29 +42,38 @@ Roles are granted per school: the same person can be a teacher at one school and
 
 ## Getting started
 
-You need Node.js 22, pnpm 10 and either Docker or a local PostgreSQL 16.
+There are two ways to run it. Both give you the demo school, "Demo Public School", with one person in every role.
+
+### A. Develop on your computer (recommended)
+
+You need Node.js 22.12 or newer, pnpm 10 (`corepack enable`) and Docker.
 
 ```bash
-pnpm install
-
-# 1. Database
-docker compose up -d            # PostgreSQL (with the school_app role) and Redis
-cp apps/api/.env.example apps/api/.env
-pnpm db:migrate                 # apply migrations
-pnpm db:seed                    # demo school with one person in every role
-
-# 2. Run API and web together
-cp apps/web/.env.example apps/web/.env
-pnpm dev                        # API on :4000, web on :3000, mobile bundler on :8081
+pnpm bootstrap   # env files, PostgreSQL + Redis in Docker, migrations, demo school
+pnpm dev         # API on :4000, web on :3000, mobile bundler on :8081
 ```
 
-Without Docker, create the API's role once in your own PostgreSQL before migrating:
+`pnpm bootstrap` is safe to run again: it keeps existing `.env` files and the seed only updates the demo data. It writes `apps/api/.env` with a fresh random `BETTER_AUTH_SECRET`, `apps/web/.env`, and `apps/mobile/.env` pointing at your computer's LAN address so a phone can reach the API.
+
+**Without Docker**, create the API's role once in your own PostgreSQL 16, copy `apps/api/.env.example` to `apps/api/.env` and point `DATABASE_URL` at it, then run `pnpm bootstrap --no-docker`:
 
 ```sql
 CREATE ROLE school_app LOGIN PASSWORD 'school_app' NOSUPERUSER NOBYPASSRLS;
 CREATE DATABASE school;
 CREATE DATABASE school_test;
 ```
+
+Useful afterwards: `pnpm db:migrate` after changing the Prisma schema, `pnpm db:seed` to top the demo data up, `pnpm db:reset` to wipe the database and seed it again.
+
+### B. The whole app in Docker (just to try it)
+
+Only Docker is needed, no Node.js:
+
+```bash
+pnpm stack:up     # or: docker compose --profile app up --build -d --wait
+```
+
+This builds the production images for the API and web app (`Dockerfile`), migrates, seeds, and serves the web app on http://localhost:3000. Parents' and students' sign-in codes appear in `docker compose logs api`. Stop it with `pnpm stack:down`; add `-v` to `docker compose --profile app down` to delete its data too. The stack runs the API with `NODE_ENV=development` so codes go to the log and the test payment gateway works; it is a demo, not a production deployment.
 
 ### Demo sign-ins (after `pnpm db:seed`)
 
@@ -85,10 +94,7 @@ In development, sign-in codes are printed to the API log. In production the API 
 
 ### Mobile
 
-```bash
-cp apps/mobile/.env.example apps/mobile/.env   # set your computer's LAN address
-pnpm --filter mobile dev
-```
+`pnpm dev` also starts the Expo bundler. Install Expo Go on a phone on the same Wi-Fi, scan the QR code it prints, and sign in as the parent or student. If the phone cannot reach the API, check `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` is your computer's LAN address (not `localhost`) and that port 4000 is allowed through its firewall. To run only the mobile app: `pnpm --filter mobile dev`.
 
 ## Checks
 
@@ -101,7 +107,7 @@ pnpm --filter mobile dev
 | `pnpm build`            | Builds the API, web app and packages                                                  |
 | `pnpm format:check`     | Prettier                                                                              |
 
-GitHub Actions runs all of these on every pull request (`.github/workflows/ci.yml`).
+GitHub Actions runs all of these on every pull request (`.github/workflows/ci.yml`), and also builds the Docker images, starts the whole stack and signs in as the demo principal.
 
 ## Admissions and student records
 
@@ -153,4 +159,4 @@ Read [`AGENTS.md`](AGENTS.md). In short: one folder per module under `apps/api/s
 
 ## Not built yet
 
-S3 storage for documents, substitutions and teacher leave, period-wise attendance, absence SMS to parents, custom grade scales, PDF report cards, parent online application form, Excel import, promotions and transfer certificates, SMS/WhatsApp gateway, second-factor codes for admin, principal and accounts, invite emails (new staff get a temporary password shown once), staging and production deployment, background jobs. See [`.10x/status.md`](.10x/status.md).
+S3 storage for documents, substitutions and teacher leave, period-wise attendance, absence SMS to parents, custom grade scales, PDF report cards, parent online application form, Excel import, promotions and transfer certificates, SMS/WhatsApp gateway, second-factor codes for admin, principal and accounts, invite emails (new staff get a temporary password shown once), staging and production hosting (the Docker images are ready; choosing a provider and domain is next), background jobs. See [`.10x/status.md`](.10x/status.md).

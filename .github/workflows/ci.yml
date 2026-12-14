@@ -69,3 +69,23 @@ jobs:
           psql postgresql://postgres:postgres@localhost:5432/school_test
           -c "CREATE ROLE school_app LOGIN PASSWORD 'school_app' NOSUPERUSER NOBYPASSRLS;"
       - run: pnpm test:integration
+
+  docker:
+    name: Docker images and demo stack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the images and start the whole app
+        run: docker compose --profile app up --build -d --wait
+      - name: Smoke test
+        run: |
+          curl -sf http://localhost:4000/api/health
+          curl -sf -o /dev/null http://localhost:3000/login
+          curl -sf -H 'content-type: application/json' \
+            -H 'origin: http://localhost:3000' \
+            -d '{"email":"principal@demo.school","password":"Password123!"}' \
+            http://localhost:3000/api/auth/sign-in/email > /dev/null
+          echo "Web, API, database and demo sign-in all work"
+      - name: Logs on failure
+        if: failure()
+        run: docker compose --profile app logs

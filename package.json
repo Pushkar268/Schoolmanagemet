@@ -7,6 +7,7 @@
     "node": ">=22.12"
   },
   "scripts": {
+    "bootstrap": "node scripts/bootstrap.mjs",
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
@@ -16,8 +17,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:migrate": "pnpm --filter api db:migrate",
-    "db:seed": "pnpm --filter api db:seed",
-    "db:reset": "pnpm --filter api db:reset"
+    "db:seed": "pnpm --filter \"./packages/**\" build && pnpm --filter api db:seed",
+    "db:reset": "pnpm --filter \"./packages/**\" build && pnpm --filter api db:reset",
+    "stack:up": "docker compose --profile app up --build -d --wait",
+    "stack:down": "docker compose --profile app down"
   },
   "devDependencies": {
     "prettier": "^3",

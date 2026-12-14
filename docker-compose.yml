@@ -1,5 +1,11 @@
 # Local services for development: PostgreSQL and Redis.
-#   docker compose up -d
+#   docker compose up -d            (pnpm bootstrap does this for you)
+#
+# The whole app in containers, built from this checkout (a demo stack, no
+# Node.js needed on the host):
+#   docker compose --profile app up --build
+# then open http://localhost:3000. It migrates, seeds the demo school and
+# prints parents' and students' sign-in codes in: docker compose logs api
 services:
   postgres:
     image: postgres:16
@@ -13,15 +19,63 @@ services:
       - postgres-data:/var/lib/postgresql/data
       - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d school']
       interval: 5s
       retries: 10
 
-  # For background jobs (fee reminders, SMS, PDFs) from phase 2 onwards.
+  # For background jobs (fee reminders, SMS, PDFs).
   redis:
     image: redis:7
     ports:
       - '6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      retries: 10
+
+  # ---- The app itself: only with --profile app ------------------------
+  migrate:
+    profiles: [app]
+    build: { context: ., target: migrate }
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/school
+      SEED_DEMO: 'true'
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    profiles: [app]
+    build: { context: ., target: api }
+    environment:
+      # development: sign-in codes go to the log and the test payment
+      # gateway is on, so every demo role can sign in without SMS or
+      # Razorpay. A real deployment runs NODE_ENV=production.
+      NODE_ENV: development
+      APP_DATABASE_URL: postgresql://school_app:school_app@postgres:5432/school
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-demo-stack-only-secret-not-for-real-schools}
+      BETTER_AUTH_URL: http://localhost:3000
+      TRUSTED_ORIGINS: http://localhost:3000
+      ROOT_DOMAIN: localhost
+    ports:
+      - '4000:4000'
+    volumes:
+      - api-storage:/data/storage
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    profiles: [app]
+    build:
+      context: .
+      target: web
+      args:
+        API_URL: http://api:4000
+        NEXT_PUBLIC_APP_URL: http://localhost:3000
+    ports:
+      - '3000:3000'
+    depends_on:
+      api: { condition: service_healthy }
 
 volumes:
   postgres-data:
+  api-storage:
