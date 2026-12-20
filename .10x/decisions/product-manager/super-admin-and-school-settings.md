@@ -3,6 +3,7 @@
 Scope and rules: `specs/2026-12-20-super-admin-and-school-settings-design.md`.
 
 User stories
+
 - As a developer (super admin) I create a school from the web, open it, and change its policy.
 - As a principal I edit my school's Front office, Administration and Academics settings.
 - As a super admin I am the only one who can delete records or a whole school.

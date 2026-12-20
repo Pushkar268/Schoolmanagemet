@@ -2,10 +2,11 @@
 
 ## Current
 
-From: EM + Senior Engineer -> SDE (super-admin-and-school-settings)
+From: DevOps + SRE -> reviewer (super-admin-and-school-settings)
 
-- Spec `specs/2026-12-20-super-admin-and-school-settings-design.md`, ADR-008, plan in `decisions/engineering-manager/super-admin-and-school-settings.md`.
-- Super admin = platform-admin flag, virtual role `super_admin` added by the school guard. Only it holds `records.delete`.
+- Ready for review (ADR-008). One additive migration. First super admin: `pnpm --filter api super-admin:create`.
+- Reviews: `reviews/2026-12-20-super-admin-and-settings-*`. Tech debt in `decisions/sde/super-admin-and-school-settings.md` (stored-only settings, no mobile settings screen).
+- Behaviour change to call out: school admins and staff can no longer delete anything; only the super admin can.
 
 ## Before that (setup)
 

@@ -38,16 +38,8 @@ export async function apiFetch<T>(
       ...headers,
     },
   });
-  if (!res.ok) {
-    let message = res.statusText;
-    try {
-      const body = (await res.json()) as { message?: unknown };
-      if (typeof body.message === 'string') message = body.message;
-    } catch {
-      // keep the status text
-    }
-    throw new ApiError(res.status, message);
-  }
+  if (!res.ok) throw await errorFrom(res);
+  if (res.status === 204) return undefined as T;
   return (await res.json()) as T;
 }
 

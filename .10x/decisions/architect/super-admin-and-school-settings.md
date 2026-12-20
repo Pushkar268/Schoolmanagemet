@@ -1,6 +1,7 @@
 # Architect: super admin and school settings
 
 ADR-008.
+
 - `super_admin` virtual access role added by `SchoolAccessGuard` for platform admins; never in `memberships`. Tenant client keeps RLS to the opened school (no bypass).
 - `records.delete` only for `super_admin`; all `@Delete` routes need it.
 - `school_settings`: one row per school, three jsonb sections, zod schemas in `@school/validation`, defaults on read. `SchoolSettingsService` reads it where a rule applies.

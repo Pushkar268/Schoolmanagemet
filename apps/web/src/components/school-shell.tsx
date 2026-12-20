@@ -40,10 +40,12 @@ function Header() {
         </div>
         <div className="flex items-center gap-1 text-sm">
           <Link
-            href="/schools"
+            href={ctx.roles.includes('super_admin') ? '/platform' : '/schools'}
             className="rounded-lg px-3 py-2 text-brand hover:bg-brand/5"
           >
-            Switch school
+            {ctx.roles.includes('super_admin')
+              ? 'Super admin console'
+              : 'Switch school'}
           </Link>
           <SignOutButton />
         </div>

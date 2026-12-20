@@ -27,16 +27,16 @@ Automated tests attack both layers on every pull request.
 
 ## Roles
 
-| Role                   | Signs in with        | Can (today, and as modules arrive)                         |
-| ---------------------- | -------------------- | ---------------------------------------------------------- |
-| Platform admin (us)    | Email + password     | Onboard schools                                            |
-| School admin           | Email + password     | Everything in their school, including users and roles      |
-| Principal              | Email + password     | Read everything; approve admissions, concessions, results  |
-| Front office           | Email + password     | Admissions, student records, fee collection at the counter |
-| Back office (accounts) | Email + password     | Fee structures, concessions, refunds, staff records        |
-| Teacher                | Email + password     | Attendance, homework, marks for their classes              |
-| Student                | Mobile number + code | Their own timetable, homework, results                     |
-| Parent                 | Mobile number + code | Their children's fees, attendance, results                 |
+| Role                   | Signs in with        | Can (today, and as modules arrive)                                                                               |
+| ---------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Super admin (us)       | Email + password     | Create, suspend and delete schools; open any school with every permission; the only role that can delete records |
+| School admin           | Email + password     | Everything in their school except deleting, including users, roles, settings and modules                         |
+| Principal              | Email + password     | Read everything; edit school settings; approve admissions, concessions, results                                  |
+| Front office           | Email + password     | Admissions, student records, fee collection at the counter                                                       |
+| Back office (accounts) | Email + password     | Fee structures, concessions, refunds, staff records                                                              |
+| Teacher                | Email + password     | Attendance, homework, marks for their classes                                                                    |
+| Student                | Mobile number + code | Their own timetable, homework, results                                                                           |
+| Parent                 | Mobile number + code | Their children's fees, attendance, results                                                                       |
 
 Roles are granted per school: the same person can be a teacher at one school and a parent at another. Each role is a bundle of permissions defined in [`packages/types/src/permissions.ts`](packages/types/src/permissions.ts). Nobody can sign themselves up; a school adds people.
 
@@ -79,16 +79,20 @@ This builds the production images for the API and web app (`Dockerfile`), migrat
 
 Open http://localhost:3000. Staff password: `Password123!`
 
-| Role           | Sign in                                   |
-| -------------- | ----------------------------------------- |
-| School admin   | `admin@demo.school`                       |
-| Principal      | `principal@demo.school`                   |
-| Front office   | `frontoffice@demo.school`                 |
-| Back office    | `accounts@demo.school`                    |
-| Teacher        | `teacher@demo.school`                     |
-| Platform admin | `platform@school.dev`                     |
-| Parent         | `9800000001`, code printed in the API log |
-| Student        | `9800000002`, code printed in the API log |
+| Role         | Sign in                                   |
+| ------------ | ----------------------------------------- |
+| School admin | `admin@demo.school`                       |
+| Principal    | `principal@demo.school`                   |
+| Front office | `frontoffice@demo.school`                 |
+| Back office  | `accounts@demo.school`                    |
+| Teacher      | `teacher@demo.school`                     |
+| Super admin  | `platform@school.dev`                     |
+| Parent       | `9800000001`, code printed in the API log |
+| Student      | `9800000002`, code printed in the API log |
+
+The super admin lands on the console at `/platform`. To make a super admin on any database: `pnpm --filter api super-admin:create you@example.com "Your Name"` (prints a temporary password for a new sign-in).
+
+Each school's own policy (Front office, Administration, Academics) is at `/settings` inside the school.
 
 In development, sign-in codes are printed to the API log. In production the API refuses to send codes until an SMS gateway is connected.
 

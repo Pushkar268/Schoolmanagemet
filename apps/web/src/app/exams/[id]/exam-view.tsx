@@ -252,7 +252,7 @@ export function ExamView() {
                     </ul>
                   </td>
                   <td className="border-b border-line py-2 text-right">
-                    {draft && can('exams.manage') ? (
+                    {draft && can('records.delete') ? (
                       <Button
                         variant="ghost"
                         onClick={() =>

@@ -155,6 +155,7 @@ function Guardians({
   canManage: boolean;
   onChange: (s: StudentDto) => void;
 }) {
+  const { can } = useSchool();
   const [adding, setAdding] = useState<GuardianDraft[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -218,7 +219,7 @@ function Guardians({
                     Make main contact
                   </Button>
                 ) : null}
-                {student.guardians.length > 1 ? (
+                {student.guardians.length > 1 && can('records.delete') ? (
                   <Button
                     variant="ghost"
                     onClick={() =>

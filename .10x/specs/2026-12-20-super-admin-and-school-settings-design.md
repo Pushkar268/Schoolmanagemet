@@ -8,12 +8,12 @@ Defaults were chosen without a brainstorm round (the person was away); the readi
 
 ## Who uses it
 
-| Person       | What they do                                                                                                    |
-| ------------ | --------------------------------------------------------------------------------------------------------------- |
+| Person       | What they do                                                                                                                                                                              |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Super admin  | Us, the developers. Creates schools, opens any school with every permission, edits its settings, suspends, reactivates and deletes schools, and is the only person who can delete records |
-| Principal    | Edits their own school's settings (all three sections, except switching modules)                                 |
-| School admin | Edits their own school's settings and switches modules, as before; can no longer delete records                  |
-| Other staff  | Read the settings that affect their work                                                                         |
+| Principal    | Edits their own school's settings (all three sections, except switching modules)                                                                                                          |
+| School admin | Edits their own school's settings and switches modules, as before; can no longer delete records                                                                                           |
+| Other staff  | Read the settings that affect their work                                                                                                                                                  |
 
 ## Rules we chose
 
@@ -26,21 +26,24 @@ Defaults were chosen without a brainstorm round (the person was away); the readi
 ## Settings
 
 **Front office**
-- Admissions open (on/off). Off: new enquiries and applications are refused with a clear message. *Enforced.*
-- Admission number prefix (up to 8 letters, digits or `-`), e.g. `DPS-` gives `DPS-2026-0001`. *Enforced on admission.*
-- Enquiry follow-up days (1 to 30), office opening and closing time. *Stored and shown.*
+
+- Admissions open (on/off). Off: new enquiries and applications are refused with a clear message. _Enforced._
+- Admission number prefix (up to 8 letters, digits or `-`), e.g. `DPS-` gives `DPS-2026-0001`. _Enforced on admission._
+- Enquiry follow-up days (1 to 30), office opening and closing time. _Stored and shown._
 
 **Administration**
-- School profile: name (also renames the school), address, phone, email, board (CBSE, ICSE, State board, IB, Cambridge, Other), affiliation number. *Stored and shown.*
-- Modules switched on (admissions, fees, attendance, timetable, exams). Switching a module off closes its screens and API for that school. *Enforced* (existing module guard). Needs `school.modules.manage` (school admin, super admin).
+
+- School profile: name (also renames the school), address, phone, email, board (CBSE, ICSE, State board, IB, Cambridge, Other), affiliation number. _Stored and shown._
+- Modules switched on (admissions, fees, attendance, timetable, exams). Switching a module off closes its screens and API for that school. _Enforced_ (existing module guard). Needs `school.modules.manage` (school admin, super admin).
 
 **Academics**
-- Working days (Monday to Saturday). Attendance cannot be recorded on a day the school does not work. *Enforced.*
-- Minimum attendance percent (0 to 100, default 75) and default pass percent (0 to 100, default 33). *Stored and shown.*
+
+- Working days (Monday to Saturday). Attendance cannot be recorded on a day the school does not work. _Enforced._
+- Minimum attendance percent (0 to 100, default 75) and default pass percent (0 to 100, default 33). _Stored and shown._
 
 ## Screens
 
-- `/platform` (super admin console): list schools with status, create a school (name, address, first school admin), open a school, suspend or reactivate, delete (type the school address to confirm).
+- `/platform` (super admin console): list schools with status, create a school (name, web address, first school admin; the rest is set on its settings page), open a school, suspend or reactivate, delete (type the school address to confirm).
 - `/settings` (inside a school): three tabs, Front office, Administration, Academics. Read-only for people without `school.policy.manage`.
 - The school chooser sends a super admin to the console.
 

@@ -1,25 +1,25 @@
 # Status
 
 **Feature:** super-admin-and-school-settings
-**Phase:** 4 Implementation
+**Phase:** 6 Delivery Complete (awaiting PR review)
 
-| Phase            | State       | Notes                                                       |
-| ---------------- | ----------- | ----------------------------------------------------------- |
-| 0 Brainstorming  | Done        | specs/2026-12-20-super-admin-and-school-settings-design.md (defaults chosen) |
-| 1 Strategy       | Done        | decisions/cto, decisions/product-manager                    |
-| 2 Design         | Done        | ADR-008                                                     |
-| 3 Planning       | Done        | decisions/engineering-manager, decisions/senior-engineer    |
-| 4 Implementation | In progress |                                                             |
-| 5 Verification   | Pending     |                                                             |
-| 6 Delivery       | Pending     |                                                             |
+| Phase            | State | Notes                                                                        |
+| ---------------- | ----- | ---------------------------------------------------------------------------- |
+| 0 Brainstorming  | Done  | specs/2026-12-20-super-admin-and-school-settings-design.md (defaults chosen) |
+| 1 Strategy       | Done  | decisions/cto, decisions/product-manager                                     |
+| 2 Design         | Done  | ADR-008                                                                      |
+| 3 Planning       | Done  | decisions/engineering-manager, decisions/senior-engineer                     |
+| 4 Implementation | Done  | decisions/sde, decisions/dba                                                 |
+| 5 Verification   | Done  | reviews/2026-12-20-super-admin-and-settings-*                                |
+| 6 Delivery       | Done  | decisions/devops, decisions/sre                                              |
 
 ## Tasks
 
-- [ ] Types, permissions, settings validation
-- [ ] school_settings migration with RLS
-- [ ] Guard super admin, delete routes, settings and platform APIs, enforcement
-- [ ] Web console and settings page
-- [ ] Integration tests and checks
+- [x] Types, permissions, settings validation
+- [x] school_settings migration with RLS
+- [x] Guard super admin, delete routes, settings and platform APIs, enforcement
+- [x] Web console and settings page
+- [x] Integration tests and checks
 
 ## Earlier: academics
 
@@ -64,7 +64,7 @@ Delivered (PR 8).
 
 ## Before production launch
 
-- S1 second factor for admin/principal/accounts (needs SMS gateway)
+- S1 second factor for super admin, admin, principal and accounts (needs SMS gateway)
 - S2 invite links instead of temporary passwords
 - S3 shared rate-limit storage
 - Staging environment on AWS ap-south-1, S3 driver for documents

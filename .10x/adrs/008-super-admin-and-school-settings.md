@@ -19,27 +19,31 @@ The developers need full access to every school, a way to create schools from th
 
 ## Alternatives Considered
 
-| Alternative                                          | Pros                         | Cons                                                                  | Why Not                                      |
-| ---------------------------------------------------- | ---------------------------- | --------------------------------------------------------------------- | -------------------------------------------- |
-| Store `super_admin` memberships in every school      | Fits the membership model    | A row per school to keep in step; new schools need backfill           | The flag already exists and is checked once  |
-| Typed columns per setting                            | Database types every value   | A migration for every new setting                                     | Settings will grow often; zod gives the type |
-| Key/value rows per setting                           | Very flexible                | Many rows, weak typing, awkward reads                                 | Three sections map naturally to three columns |
-| Soft delete flags instead of `records.delete`        | Reversible                   | Every query must filter deleted rows; large change                    | Reserving the permission meets the ask now   |
-| Give super admin the RLS bypass inside a school      | Simpler                      | One wrong query reads every school                                    | Keep one-school blast radius                 |
+| Alternative                                     | Pros                       | Cons                                                        | Why Not                                       |
+| ----------------------------------------------- | -------------------------- | ----------------------------------------------------------- | --------------------------------------------- |
+| Store `super_admin` memberships in every school | Fits the membership model  | A row per school to keep in step; new schools need backfill | The flag already exists and is checked once   |
+| Typed columns per setting                       | Database types every value | A migration for every new setting                           | Settings will grow often; zod gives the type  |
+| Key/value rows per setting                      | Very flexible              | Many rows, weak typing, awkward reads                       | Three sections map naturally to three columns |
+| Soft delete flags instead of `records.delete`   | Reversible                 | Every query must filter deleted rows; large change          | Reserving the permission meets the ask now    |
+| Give super admin the RLS bypass inside a school | Simpler                    | One wrong query reads every school                          | Keep one-school blast radius                  |
 
 ## Consequences
 
 ### Positive
+
 - One permission (`records.delete`) answers "who can delete" across the product.
 - New settings are a schema change in one package, no migration.
 
 ### Negative
+
 - School admins lose deletes they had (fee instalments, periods, exam papers, documents, guardian links): they ask a super admin.
 - Settings JSON is not type-checked by PostgreSQL; zod on both write and read is the guard.
 
 ### Risks
+
 - Deleting a school is permanent. Mitigation: typed confirmation, super admin only, audited; suspend is offered first.
 - A super admin account is very powerful. Mitigation: only via the CLI script or the seed; S1 (second factor) in status.md now covers super admins too.
 
 ## Dependencies
+
 - ADR-002 (tenancy and RLS), ADR-003 (auth and permissions).
