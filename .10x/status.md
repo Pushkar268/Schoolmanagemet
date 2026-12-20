@@ -1,7 +1,29 @@
 # Status
 
-**Feature:** academics
-**Phase:** 6 Delivery Complete (awaiting PR review)
+**Feature:** super-admin-and-school-settings
+**Phase:** 4 Implementation
+
+| Phase            | State       | Notes                                                       |
+| ---------------- | ----------- | ----------------------------------------------------------- |
+| 0 Brainstorming  | Done        | specs/2026-12-20-super-admin-and-school-settings-design.md (defaults chosen) |
+| 1 Strategy       | Done        | decisions/cto, decisions/product-manager                    |
+| 2 Design         | Done        | ADR-008                                                     |
+| 3 Planning       | Done        | decisions/engineering-manager, decisions/senior-engineer    |
+| 4 Implementation | In progress |                                                             |
+| 5 Verification   | Pending     |                                                             |
+| 6 Delivery       | Pending     |                                                             |
+
+## Tasks
+
+- [ ] Types, permissions, settings validation
+- [ ] school_settings migration with RLS
+- [ ] Guard super admin, delete routes, settings and platform APIs, enforcement
+- [ ] Web console and settings page
+- [ ] Integration tests and checks
+
+## Earlier: academics
+
+Delivered (PR 8).
 
 | Phase            | State | Notes                                                    |
 | ---------------- | ----- | -------------------------------------------------------- |

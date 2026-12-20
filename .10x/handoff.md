@@ -2,6 +2,13 @@
 
 ## Current
 
+From: EM + Senior Engineer -> SDE (super-admin-and-school-settings)
+
+- Spec `specs/2026-12-20-super-admin-and-school-settings-design.md`, ADR-008, plan in `decisions/engineering-manager/super-admin-and-school-settings.md`.
+- Super admin = platform-admin flag, virtual role `super_admin` added by the school guard. Only it holds `records.delete`.
+
+## Before that (setup)
+
 From: DevOps -> SRE, then whoever picks hosting
 
 - Setup: `pnpm bootstrap` then `pnpm dev`; or the whole app in Docker with `pnpm stack:up`. See `decisions/devops/local-setup-and-images.md`.
