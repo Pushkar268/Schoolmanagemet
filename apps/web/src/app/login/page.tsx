@@ -9,6 +9,7 @@ import {
   phoneNumberSchema,
 } from '@school/validation';
 import { Button, Card, ErrorText, Field } from '@/components/ui';
+import { LoginBackdrop } from '@/components/login-backdrop';
 import { authClient } from '@/lib/auth-client';
 
 type Mode = 'staff' | 'family';
@@ -16,35 +17,38 @@ type Mode = 'staff' | 'family';
 export default function LoginPage() {
   const [mode, setMode] = useState<Mode>('staff');
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-4 py-12">
-      <div className="text-center">
-        <h1 className="text-2xl font-semibold">{appName}</h1>
-        <p className="mt-1 text-sm text-muted">Sign in to your school</p>
-      </div>
-      <Card>
-        <div
-          role="tablist"
-          className="mb-6 grid grid-cols-2 rounded-lg bg-canvas p-1 text-sm"
-        >
-          {(
-            [
-              ['staff', 'Staff'],
-              ['family', 'Parent or student'],
-            ] as const
-          ).map(([value, label]) => (
-            <button
-              key={value}
-              role="tab"
-              aria-selected={mode === value}
-              onClick={() => setMode(value)}
-              className={`h-9 rounded-md font-medium ${mode === value ? 'bg-white shadow-sm' : 'text-muted'}`}
-            >
-              {label}
-            </button>
-          ))}
+    <main className="relative isolate flex flex-1 flex-col">
+      <LoginBackdrop />
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-4 py-12">
+        <div className="text-center text-white">
+          <h1 className="text-2xl font-semibold">{appName}</h1>
+          <p className="mt-1 text-sm text-blue-100">Sign in to your school</p>
         </div>
-        {mode === 'staff' ? <StaffForm /> : <PhoneForm />}
-      </Card>
+        <Card className="shadow-xl shadow-blue-950/30">
+          <div
+            role="tablist"
+            className="mb-6 grid grid-cols-2 rounded-lg bg-canvas p-1 text-sm"
+          >
+            {(
+              [
+                ['staff', 'Staff'],
+                ['family', 'Parent or student'],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                role="tab"
+                aria-selected={mode === value}
+                onClick={() => setMode(value)}
+                className={`h-9 rounded-md font-medium ${mode === value ? 'bg-white shadow-sm' : 'text-muted'}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {mode === 'staff' ? <StaffForm /> : <PhoneForm />}
+        </Card>
+      </div>
     </main>
   );
 }
