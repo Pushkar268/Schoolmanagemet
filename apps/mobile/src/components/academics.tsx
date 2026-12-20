@@ -4,7 +4,7 @@ import {
   type AttendanceStatus,
   type MyStudentDto,
   type Permission,
-  type SchoolRole,
+  type AccessRole,
 } from '@school/types';
 import { colors, radius, spacing } from '@school/ui';
 import { Pressable, Text, View } from 'react-native';
@@ -27,7 +27,7 @@ export function StatusPill({ status }: { status: AttendanceStatus }) {
 }
 
 /** Staff work school-wide or with their own classes; others are families. */
-export function isStaff(roles: SchoolRole[], permission: Permission): boolean {
+export function isStaff(roles: AccessRole[], permission: Permission): boolean {
   const scope = scopeFor(roles, permission);
   return scope === 'school' || scope === 'own_classes';
 }

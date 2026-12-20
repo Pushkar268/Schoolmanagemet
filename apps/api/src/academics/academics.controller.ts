@@ -209,7 +209,7 @@ export class AcademicsController {
 
   @Delete('periods/:id')
   @HttpCode(204)
-  @SchoolRoute('school.settings.manage')
+  @SchoolRoute('records.delete')
   async deletePeriod(
     @CurrentSchool() ctx: SchoolContext,
     @Req() request: AppRequest,

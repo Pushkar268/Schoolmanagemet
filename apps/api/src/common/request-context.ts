@@ -1,4 +1,4 @@
-import type { Permission, SchoolRole } from '@school/types';
+import type { AccessRole, Permission } from '@school/types';
 import type { Request } from 'express';
 import type { AuthSession, AuthUser } from '../auth/auth.js';
 import type {
@@ -9,7 +9,7 @@ import type {
 
 export interface SchoolContext {
   school: { id: string; slug: string; name: string };
-  roles: SchoolRole[];
+  roles: AccessRole[];
   permissions: Permission[];
   /** The signed-in person's user id. */
   userId: string;

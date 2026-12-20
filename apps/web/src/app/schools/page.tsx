@@ -16,6 +16,11 @@ export default function SchoolsPage() {
   useEffect(() => {
     apiFetch<MeResponse>('/me')
       .then((data) => {
+        // Super admins pick a school from their console.
+        if (data.user.isPlatformAdmin) {
+          router.replace('/platform');
+          return;
+        }
         if (data.memberships.length === 1) {
           setSelectedSchool(data.memberships[0]!.school.slug);
           router.replace('/dashboard');
@@ -46,9 +51,7 @@ export default function SchoolsPage() {
         <Card>
           <p className="font-medium">You are not part of any school yet.</p>
           <p className="mt-1 text-sm text-muted">
-            {me.user.isPlatformAdmin
-              ? 'As a platform admin, onboard a school through the platform API.'
-              : 'Ask your school office to add you.'}
+            Ask your school office to add you.
           </p>
         </Card>
       ) : null}

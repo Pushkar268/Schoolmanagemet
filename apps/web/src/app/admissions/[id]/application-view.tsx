@@ -353,7 +353,8 @@ export function ApplicationView() {
           }
           canVerify={manage}
           canDelete={
-            manage && (a.status === 'submitted' || a.status === 'approved')
+            can('records.delete') &&
+            (a.status === 'submitted' || a.status === 'approved')
           }
           onChange={load}
         />

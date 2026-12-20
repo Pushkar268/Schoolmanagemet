@@ -11,6 +11,7 @@ import { HealthController } from './health/health.controller.js';
 import { MeController } from './me/me.controller.js';
 import { PlatformModule } from './platform/platform.module.js';
 import { SchoolModule } from './school/school.module.js';
+import { SettingsModule } from './settings/settings.module.js';
 import { SetupModule } from './setup/setup.module.js';
 import { StorageModule } from './storage/storage.module.js';
 import { StudentsModule } from './students/students.module.js';
@@ -41,6 +42,7 @@ class ConfigModule {}
     DocumentsModule,
     FeesModule,
     AcademicsModule,
+    SettingsModule,
   ],
   controllers: [HealthController, MeController],
 })

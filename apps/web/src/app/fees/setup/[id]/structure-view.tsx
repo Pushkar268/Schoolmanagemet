@@ -28,6 +28,8 @@ export function StructureView() {
   const { can } = useSchool();
   const staff = useFeesStaff();
   const canEdit = can('fees.structure.manage');
+  // Only the super admin deletes (ADR-008).
+  const canDelete = can('records.delete');
   const [structure, setStructure] = useState<FeeStructureDto | null>(null);
   const [heads, setHeads] = useState<FeeHeadDto[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -176,7 +178,7 @@ export function StructureView() {
           <Card key={inst.id}>
             <SectionTitle
               action={
-                canEdit && structure.invoiceCount === 0 ? (
+                canDelete && structure.invoiceCount === 0 ? (
                   <Button
                     variant="ghost"
                     className="h-8"
@@ -229,20 +231,22 @@ export function StructureView() {
                             )
                           }
                         />
-                        <Button
-                          variant="ghost"
-                          className="h-8"
-                          onClick={() =>
-                            run(() =>
-                              schoolFetch(
-                                `/fees/setup/items/${item.id}`,
-                                'DELETE',
-                              ),
-                            )
-                          }
-                        >
-                          Remove
-                        </Button>
+                        {canDelete ? (
+                          <Button
+                            variant="ghost"
+                            className="h-8"
+                            onClick={() =>
+                              run(() =>
+                                schoolFetch(
+                                  `/fees/setup/items/${item.id}`,
+                                  'DELETE',
+                                ),
+                              )
+                            }
+                          >
+                            Remove
+                          </Button>
+                        ) : null}
                       </>
                     ) : (
                       <span className="tabular-nums">

@@ -1,4 +1,4 @@
-import type { SchoolRole } from './roles.js';
+import type { AccessRole } from './roles.js';
 
 /**
  * Every action is guarded by a named permission, never by a role name.
@@ -10,7 +10,9 @@ import type { SchoolRole } from './roles.js';
 export const PERMISSIONS = [
   // School setup and users
   'school.read',
+  'school.settings.read',
   'school.settings.manage',
+  'school.policy.manage',
   'school.modules.manage',
   'users.read',
   'users.manage',
@@ -46,6 +48,8 @@ export const PERMISSIONS = [
   // Staff (phase 5)
   'staff.read',
   'staff.manage',
+  // Deleting any record. Only the super admin holds it (ADR-008).
+  'records.delete',
 ] as const;
 
 export type Permission = (typeof PERMISSIONS)[number];
@@ -57,7 +61,8 @@ export type Permission = (typeof PERMISSIONS)[number];
  */
 export type AccessScope = 'school' | 'own_classes' | 'self' | 'own_children';
 
-export const ROLE_SCOPE: Record<SchoolRole, AccessScope> = {
+export const ROLE_SCOPE: Record<AccessRole, AccessScope> = {
+  super_admin: 'school',
   school_admin: 'school',
   principal: 'school',
   front_office: 'school',
@@ -69,14 +74,24 @@ export const ROLE_SCOPE: Record<SchoolRole, AccessScope> = {
 
 const ALL: readonly Permission[] = PERMISSIONS;
 
+/** Permissions only the super admin holds. */
+export const SUPER_ADMIN_ONLY: readonly Permission[] = ['records.delete'];
+
+/** Everything a school can hold: all permissions except super-admin-only ones. */
+const ALL_SCHOOL: readonly Permission[] = PERMISSIONS.filter(
+  (p) => !SUPER_ADMIN_ONLY.includes(p),
+);
+
 const READ_ALL: readonly Permission[] = PERMISSIONS.filter((p) =>
   p.endsWith('.read'),
 );
 
-export const ROLE_PERMISSIONS: Record<SchoolRole, readonly Permission[]> = {
-  school_admin: ALL,
+export const ROLE_PERMISSIONS: Record<AccessRole, readonly Permission[]> = {
+  super_admin: ALL,
+  school_admin: ALL_SCHOOL,
   principal: [
     ...READ_ALL,
+    'school.policy.manage',
     'admissions.approve',
     'fees.concession.approve',
     'marks.publish',
@@ -85,6 +100,7 @@ export const ROLE_PERMISSIONS: Record<SchoolRole, readonly Permission[]> = {
   ],
   front_office: [
     'school.read',
+    'school.settings.read',
     'users.read',
     'admissions.read',
     'admissions.manage',
@@ -96,6 +112,7 @@ export const ROLE_PERMISSIONS: Record<SchoolRole, readonly Permission[]> = {
   ],
   back_office: [
     'school.read',
+    'school.settings.read',
     'users.read',
     'students.read',
     'fees.read',
@@ -109,6 +126,7 @@ export const ROLE_PERMISSIONS: Record<SchoolRole, readonly Permission[]> = {
   ],
   teacher: [
     'school.read',
+    'school.settings.read',
     'students.read',
     'attendance.read',
     'attendance.mark',
@@ -141,7 +159,7 @@ export const ROLE_PERMISSIONS: Record<SchoolRole, readonly Permission[]> = {
 
 /** All permissions granted by a set of roles, without duplicates. */
 export function permissionsForRoles(
-  roles: readonly SchoolRole[],
+  roles: readonly AccessRole[],
 ): Permission[] {
   const granted = new Set<Permission>();
   for (const role of roles) {
@@ -151,7 +169,7 @@ export function permissionsForRoles(
 }
 
 export function hasPermission(
-  roles: readonly SchoolRole[],
+  roles: readonly AccessRole[],
   permission: Permission,
 ): boolean {
   return roles.some((role) => ROLE_PERMISSIONS[role].includes(permission));
@@ -170,7 +188,7 @@ const SCOPE_BREADTH: readonly AccessScope[] = [
  * reads students school-wide; a teacher reads only their own classes.
  */
 export function scopeFor(
-  roles: readonly SchoolRole[],
+  roles: readonly AccessRole[],
   permission: Permission,
 ): AccessScope | null {
   const scopes = roles

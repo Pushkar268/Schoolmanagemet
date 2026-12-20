@@ -112,6 +112,7 @@ function Subjects({ onChange }: { onChange: () => void }) {
 }
 
 function Periods() {
+  const { can } = useSchool();
   const [version, setVersion] = useState(0);
   const { data } = useSchoolData<PeriodDto[]>('/academics/periods', version);
   const [error, setError] = useState<string | null>(null);
@@ -159,14 +160,16 @@ function Periods() {
               </span>{' '}
               {p.isBreak ? <Badge>Break</Badge> : null}
             </span>
-            <Button
-              variant="danger"
-              onClick={() =>
-                run(() => schoolFetch(`/academics/periods/${p.id}`, 'DELETE'))
-              }
-            >
-              Remove
-            </Button>
+            {can('records.delete') ? (
+              <Button
+                variant="danger"
+                onClick={() =>
+                  run(() => schoolFetch(`/academics/periods/${p.id}`, 'DELETE'))
+                }
+              >
+                Remove
+              </Button>
+            ) : null}
           </li>
         ))}
       </ul>

@@ -295,7 +295,7 @@ export class ExamsController {
 
   @Delete('papers/:id')
   @HttpCode(204)
-  @SchoolRoute('exams.manage', 'exams')
+  @SchoolRoute('records.delete', 'exams')
   async deletePaper(
     @CurrentSchool() ctx: SchoolContext,
     @Req() request: AppRequest,

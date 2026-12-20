@@ -56,7 +56,34 @@ export async function createSchool(
       { schoolId: school.id, moduleKey: 'exams' },
     ],
   });
+  // Every day is a working day, so tests that use "today" pass on Sundays.
+  await db.schoolSetting.create({
+    data: {
+      schoolId: school.id,
+      academics: { workingDays: [0, 1, 2, 3, 4, 5, 6] },
+    },
+  });
   return { id: school.id, slug, users };
+}
+
+/**
+ * A super admin (ADR-008) for the whole run: signs in with PASSWORD, opens
+ * every school, and is the only person who can delete records.
+ */
+export async function createSuperAdmin(
+  prisma: PrismaClient,
+  login: string,
+): Promise<string> {
+  const user = await findOrCreateEmailUser(prisma, {
+    name: 'Super Admin',
+    email: login,
+    password: PASSWORD,
+  });
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { isPlatformAdmin: true },
+  });
+  return user.id;
 }
 
 export interface SchoolStructure {

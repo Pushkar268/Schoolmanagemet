@@ -3,8 +3,9 @@
  * roles at different schools (teacher at one, parent at another), so roles
  * are always granted per school through a membership.
  *
- * The platform admin (us, the SaaS operator) is not a school role: it is a
- * flag on the user and is checked separately.
+ * The super admin (us, the developers and SaaS operator) is not a school
+ * role: it is a flag on the user (users.is_platform_admin). Inside a school
+ * it shows up as the access role 'super_admin', which is never stored.
  */
 export const SCHOOL_ROLES = [
   'school_admin',
@@ -18,7 +19,14 @@ export const SCHOOL_ROLES = [
 
 export type SchoolRole = (typeof SCHOOL_ROLES)[number];
 
-export const ROLE_LABELS: Record<SchoolRole, string> = {
+/** The super admin's role inside any school they open. Never stored. */
+export const SUPER_ADMIN_ROLE = 'super_admin' as const;
+
+/** A role a person acts with at a school: a stored school role or super admin. */
+export type AccessRole = SchoolRole | typeof SUPER_ADMIN_ROLE;
+
+export const ROLE_LABELS: Record<AccessRole, string> = {
+  super_admin: 'Super admin',
   school_admin: 'School admin',
   principal: 'Principal',
   front_office: 'Front office',

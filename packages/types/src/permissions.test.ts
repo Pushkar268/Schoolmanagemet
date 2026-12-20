@@ -74,3 +74,25 @@ describe('scopeFor', () => {
     expect(scopeFor([], 'students.read')).toBeNull();
   });
 });
+
+describe('super admin and school policy (ADR-008)', () => {
+  it('gives the super admin every permission', () => {
+    expect(permissionsForRoles(['super_admin'])).toEqual([...PERMISSIONS]);
+    expect(scopeFor(['super_admin'], 'students.read')).toBe('school');
+  });
+
+  it('lets only the super admin delete records', () => {
+    expect(hasPermission(['super_admin'], 'records.delete')).toBe(true);
+    for (const role of SCHOOL_ROLES) {
+      expect(hasPermission([role], 'records.delete')).toBe(false);
+    }
+  });
+
+  it('lets the principal and school admin edit school policy, not teachers', () => {
+    expect(hasPermission(['principal'], 'school.policy.manage')).toBe(true);
+    expect(hasPermission(['school_admin'], 'school.policy.manage')).toBe(true);
+    expect(hasPermission(['teacher'], 'school.policy.manage')).toBe(false);
+    expect(hasPermission(['teacher'], 'school.settings.read')).toBe(true);
+    expect(hasPermission(['parent'], 'school.settings.read')).toBe(false);
+  });
+});

@@ -18,6 +18,14 @@ export interface Area {
 
 export const AREAS: readonly Area[] = [
   {
+    key: 'settings',
+    label: 'School settings',
+    description: 'Front office, administration and academics policy',
+    permission: 'school.settings.read',
+    phase: 0,
+    href: '/settings',
+  },
+  {
     key: 'users',
     label: 'Users and roles',
     description: 'Staff, parents and students, and what each can do',

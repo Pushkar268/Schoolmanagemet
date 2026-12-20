@@ -3,20 +3,33 @@ import {
   Body,
   ConflictException,
   Controller,
+  Delete,
   Get,
+  HttpCode,
   Inject,
+  NotFoundException,
+  Param,
+  Patch,
   Post,
   Req,
 } from '@nestjs/common';
-import { BUILT_MODULES } from '@school/types';
-import { createSchoolSchema } from '@school/validation';
+import { BUILT_MODULES, type PlatformSchoolDto } from '@school/types';
+import {
+  createSchoolSchema,
+  deletePlatformSchoolSchema,
+  updatePlatformSchoolSchema,
+} from '@school/validation';
+import { parseId } from '../common/http.js';
 import { AuditService } from '../audit/audit.service.js';
 import { PlatformRoute } from '../common/decorators.js';
 import type { AppRequest } from '../common/request-context.js';
 import { PrismaService } from '../database/prisma.service.js';
 import { findOrCreateEmailUser } from '../users/accounts.js';
 
-/** Our own (SaaS operator) routes: onboarding schools. Every change is audited. */
+/**
+ * Super admin (us, the developers and SaaS operator) routes: creating,
+ * renaming, suspending and deleting schools. Every change is audited.
+ */
 @Controller('platform')
 @PlatformRoute()
 export class PlatformController {
@@ -26,8 +39,8 @@ export class PlatformController {
   ) {}
 
   @Get('schools')
-  async listSchools() {
-    return this.prisma.school.findMany({
+  async listSchools(@Req() request: AppRequest): Promise<PlatformSchoolDto[]> {
+    const schools = await this.prisma.school.findMany({
       orderBy: { createdAt: 'desc' },
       select: {
         id: true,
@@ -36,6 +49,83 @@ export class PlatformController {
         status: true,
         createdAt: true,
       },
+    });
+    // memberships is a tenant table: counting across schools is platform work.
+    const counts = await this.prisma
+      .forTenant({ userId: request.auth!.user.id, platformAdmin: true })
+      .membership.groupBy({ by: ['schoolId'], _count: { _all: true } });
+    const bySchool = new Map(counts.map((c) => [c.schoolId, c._count._all]));
+    return schools.map((s) => ({
+      ...s,
+      createdAt: s.createdAt.toISOString(),
+      memberCount: bySchool.get(s.id) ?? 0,
+    }));
+  }
+
+  /** Renames a school, or suspends or reactivates it. */
+  @Patch('schools/:id')
+  async updateSchool(
+    @Req() request: AppRequest,
+    @Param('id') rawId: string,
+    @Body() body: unknown,
+  ) {
+    const parsed = updatePlatformSchoolSchema.safeParse(body);
+    if (!parsed.success) throw new BadRequestException(parsed.error.issues);
+    const id = parseId(rawId);
+    const before = await this.prisma.school.findUnique({ where: { id } });
+    if (!before) throw new NotFoundException('No such school');
+    const school = await this.prisma.school.update({
+      where: { id },
+      data: parsed.data,
+      select: { id: true, slug: true, name: true, status: true },
+    });
+    const db = this.prisma.forTenant({
+      schoolId: id,
+      userId: request.auth!.user.id,
+      platformAdmin: true,
+    });
+    await this.audit.record(db, request, {
+      action: 'school.updated',
+      entityType: 'school',
+      entityId: id,
+      before: { name: before.name, status: before.status },
+      after: { name: school.name, status: school.status },
+    });
+    return school;
+  }
+
+  /**
+   * Deletes a school and everything in it, permanently. The school's
+   * address must be typed back. The audit entry has no school, so it
+   * outlives the school.
+   */
+  @Delete('schools/:id')
+  @HttpCode(204)
+  async deleteSchool(
+    @Req() request: AppRequest,
+    @Param('id') rawId: string,
+    @Body() body: unknown,
+  ): Promise<void> {
+    const parsed = deletePlatformSchoolSchema.safeParse(body);
+    if (!parsed.success) throw new BadRequestException(parsed.error.issues);
+    const id = parseId(rawId);
+    const school = await this.prisma.school.findUnique({ where: { id } });
+    if (!school) throw new NotFoundException('No such school');
+    if (parsed.data.confirmSlug !== school.slug) {
+      throw new BadRequestException(
+        'Type the school address exactly to confirm',
+      );
+    }
+    const db = this.prisma.forTenant({
+      userId: request.auth!.user.id,
+      platformAdmin: true,
+    });
+    await this.prisma.school.delete({ where: { id } });
+    await this.audit.record(db, request, {
+      action: 'school.deleted',
+      entityType: 'school',
+      entityId: id,
+      before: { slug: school.slug, name: school.name, status: school.status },
     });
   }
 

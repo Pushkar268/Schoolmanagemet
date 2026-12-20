@@ -9,6 +9,7 @@ import {
   createStructure,
   type SchoolFixture,
   type SchoolStructure,
+  createSuperAdmin,
 } from './fixtures.js';
 import {
   createTestApp,
@@ -124,6 +125,10 @@ describe('academics', () => {
     ({ app, otp } = await createTestApp());
     for (const key of ['admin', 'principal', 'front', 'teacher', 'teacher2']) {
       cookies[key] = await signInWithEmail(app, email(key, S));
+    }
+    {
+      await createSuperAdmin(owner, email('super', S));
+      cookies.super = await signInWithEmail(app, email('super', S));
     }
     cookies.parent = await signInWithPhone(app, otp, PARENT);
   });
@@ -307,7 +312,11 @@ describe('academics', () => {
         where: { sectionId: s.sectionB, subjectId: ids.Mathematics },
       });
       expect(still.teacherUserId).toBe(school.users.teacher2);
+      // Only the super admin deletes (ADR-008); a used period still cannot go.
       await as('admin')
+        .delete(`/academics/periods/${ids['Period 1']}`)
+        .expect(403);
+      await as('super')
         .delete(`/academics/periods/${ids['Period 1']}`)
         .expect(409);
     });
@@ -339,6 +348,36 @@ describe('academics', () => {
         studentId: ids[key],
         status,
       })),
+    });
+
+    it('refuses attendance on a day the school does not work', async () => {
+      const day = new Date(`${today}T00:00:00Z`).getUTCDay();
+      const others = [0, 1, 2, 3, 4, 5, 6].filter((d) => d !== day);
+      const academics = (workingDays: number[]) => ({
+        workingDays,
+        minAttendancePercent: 75,
+        defaultPassPercent: 33,
+      });
+      await as('principal')
+        .put('/settings/academics')
+        .send(academics(others))
+        .expect(200);
+      try {
+        const view = await as('teacher')
+          .get(`/attendance/sections/${s.sectionA}?date=${today}`)
+          .expect(200);
+        expect(view.body.canMark).toBe(false);
+        const refused = await as('teacher')
+          .put(`/attendance/sections/${s.sectionA}`)
+          .send(register(today, { asha: 'present', kabir: 'absent' }))
+          .expect(400);
+        expect(refused.body.message).toMatch(/does not work on/);
+      } finally {
+        await as('principal')
+          .put('/settings/academics')
+          .send(academics([0, 1, 2, 3, 4, 5, 6]))
+          .expect(200);
+      }
     });
 
     it('lets the class teacher take today’s attendance for everyone', async () => {

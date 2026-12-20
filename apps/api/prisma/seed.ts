@@ -1,5 +1,5 @@
 /**
- * Development data: one platform admin and a demo school with one person in
+ * Development data: one super admin (platform admin) and a demo school with one person in
  * every role. Safe to run more than once. Never run against production.
  *
  *   pnpm db:seed
@@ -44,7 +44,7 @@ async function main() {
 
   try {
     const platformAdmin = await findOrCreateEmailUser(prisma, {
-      name: 'Platform Admin',
+      name: 'Super Admin',
       email: 'platform@school.dev',
       password: DEV_PASSWORD,
     });
@@ -106,7 +106,7 @@ async function main() {
     await seedAcademics(db, school.id, people);
 
     console.log(`Seeded school "${school.name}" (slug: ${school.slug}).`);
-    console.log(`Staff and platform admin password: ${DEV_PASSWORD}`);
+    console.log(`Staff and super admin password: ${DEV_PASSWORD}`);
   } finally {
     await prisma.$disconnect();
   }

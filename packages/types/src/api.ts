@@ -1,5 +1,5 @@
 import type { Permission } from './permissions.js';
-import type { SchoolRole } from './roles.js';
+import type { AccessRole, SchoolRole } from './roles.js';
 
 /** Header the apps send to say which school a request is for. */
 export const SCHOOL_HEADER = 'x-school-slug';
@@ -30,7 +30,7 @@ export interface MeResponse {
 /** GET /api/school/context: the signed-in person's view of one school. */
 export interface SchoolContextResponse {
   school: SchoolSummary;
-  roles: SchoolRole[];
+  roles: AccessRole[];
   permissions: Permission[];
   enabledModules: string[];
 }

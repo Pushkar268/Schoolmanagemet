@@ -7,6 +7,7 @@ import {
   createStructure,
   type SchoolFixture,
   type SchoolStructure,
+  createSuperAdmin,
 } from './fixtures.js';
 import {
   createTestApp,
@@ -87,6 +88,10 @@ describe('admissions and student records', () => {
       'teacher2',
     ]) {
       cookies[who] = await signInWithEmail(app, email(who, S));
+    }
+    {
+      await createSuperAdmin(owner, email('super', S));
+      cookies.super = await signInWithEmail(app, email('super', S));
     }
   });
 
@@ -416,7 +421,11 @@ describe('admissions and student records', () => {
       const grandma = added.body.guardians.find(
         (g: { relation: string }) => g.relation === 'grandparent',
       );
-      const removed = await as('front')
+      // Front office edits guardians; only the super admin removes one.
+      await as('front')
+        .delete(`/students/${studentId}/guardians/${grandma.id}`)
+        .expect(403);
+      const removed = await as('super')
         .delete(`/students/${studentId}/guardians/${grandma.id}`)
         .expect(200);
       expect(removed.body.guardians).toHaveLength(2);
@@ -427,10 +436,10 @@ describe('admissions and student records', () => {
       ).toHaveLength(1);
 
       const [first, second] = removed.body.guardians;
-      await as('front')
+      await as('super')
         .delete(`/students/${studentId}/guardians/${first.id}`)
         .expect(200);
-      await as('front')
+      await as('super')
         .delete(`/students/${studentId}/guardians/${second.id}`)
         .expect(409);
     });
@@ -569,6 +578,65 @@ describe('admissions and student records', () => {
       const res = await as('principal').get('/admissions/summary').expect(200);
       expect(res.body.applications.admitted).toBeGreaterThanOrEqual(5);
       expect(res.body).toHaveProperty('followUpsDue');
+    });
+  });
+
+  describe('school settings (Front office)', () => {
+    const frontOffice = (overrides: Record<string, unknown>) => ({
+      admissionsOpen: true,
+      admissionNumberPrefix: '',
+      enquiryFollowUpDays: 3,
+      officeOpensAt: '08:00',
+      officeClosesAt: '16:00',
+      ...overrides,
+    });
+
+    it('puts the school prefix on new admission numbers', async () => {
+      await as('principal')
+        .put('/settings/frontOffice')
+        .send(frontOffice({ admissionNumberPrefix: 'gv-' }))
+        .expect(200);
+      const created = await as('front')
+        .post('/admissions/applications')
+        .send(applicationBody({ firstName: 'Prefixed' }))
+        .expect(201);
+      await as('principal')
+        .post(`/admissions/applications/${created.body.id}/decision`)
+        .send({ decision: 'approved' })
+        .expect(201);
+      const admitted = await as('front')
+        .post(`/admissions/applications/${created.body.id}/admit`)
+        .send({ sectionId: s.sectionA })
+        .expect(201);
+      expect(admitted.body.admissionNumber).toMatch(/^GV-2026-\d{4}$/);
+    });
+
+    it('refuses new enquiries and applications while admissions are closed', async () => {
+      await as('principal')
+        .put('/settings/frontOffice')
+        .send(frontOffice({ admissionsOpen: false }))
+        .expect(200);
+      try {
+        await as('front')
+          .post('/admissions/enquiries')
+          .send({
+            childName: 'Late',
+            guardianName: 'Parent',
+            phoneNumber: phone(),
+          })
+          .expect(409);
+        await as('front')
+          .post('/admissions/applications')
+          .send(applicationBody({ firstName: 'Late' }))
+          .expect(409);
+        // Existing records can still be read.
+        await as('front').get('/admissions/applications').expect(200);
+      } finally {
+        await as('principal')
+          .put('/settings/frontOffice')
+          .send(frontOffice({}))
+          .expect(200);
+      }
     });
   });
 });

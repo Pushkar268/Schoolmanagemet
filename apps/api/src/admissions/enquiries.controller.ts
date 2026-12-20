@@ -19,6 +19,7 @@ import { AuditService } from '../audit/audit.service.js';
 import { CurrentSchool, SchoolRoute } from '../common/decorators.js';
 import { parseId, parseInput, toDate, todayInIndia } from '../common/http.js';
 import type { AppRequest, SchoolContext } from '../common/request-context.js';
+import { assertAdmissionsOpen } from './admissions.service.js';
 import { ENQUIRY_INCLUDE, toEnquiryDto } from './mappers.js';
 
 const listQuery = z.object({
@@ -58,6 +59,7 @@ export class EnquiriesController {
     @Body() body: unknown,
   ): Promise<EnquiryDto> {
     const input = parseInput(enquirySchema, body);
+    await assertAdmissionsOpen(ctx);
     await this.assertClass(ctx, input.classId);
     const created = await ctx.db.enquiry.create({
       data: {

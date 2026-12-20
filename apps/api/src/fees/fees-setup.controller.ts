@@ -314,7 +314,7 @@ export class FeesSetupController {
 
   /** Only before any invoice was raised for it. */
   @Delete('instalments/:id')
-  @SchoolRoute('fees.structure.manage', 'fees', 'school')
+  @SchoolRoute('records.delete', 'fees', 'school')
   async deleteInstalment(
     @CurrentSchool() ctx: SchoolContext,
     @Req() request: AppRequest,
@@ -410,7 +410,7 @@ export class FeesSetupController {
   }
 
   @Delete('items/:id')
-  @SchoolRoute('fees.structure.manage', 'fees', 'school')
+  @SchoolRoute('records.delete', 'fees', 'school')
   async deleteItem(
     @CurrentSchool() ctx: SchoolContext,
     @Req() request: AppRequest,

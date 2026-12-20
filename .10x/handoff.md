@@ -2,6 +2,14 @@
 
 ## Current
 
+From: DevOps + SRE -> reviewer (super-admin-and-school-settings)
+
+- Ready for review (ADR-008). One additive migration. First super admin: `pnpm --filter api super-admin:create`.
+- Reviews: `reviews/2026-12-20-super-admin-and-settings-*`. Tech debt in `decisions/sde/super-admin-and-school-settings.md` (stored-only settings, no mobile settings screen).
+- Behaviour change to call out: school admins and staff can no longer delete anything; only the super admin can.
+
+## Before that (setup)
+
 From: DevOps -> SRE, then whoever picks hosting
 
 - Setup: `pnpm bootstrap` then `pnpm dev`; or the whole app in Docker with `pnpm stack:up`. See `decisions/devops/local-setup-and-images.md`.

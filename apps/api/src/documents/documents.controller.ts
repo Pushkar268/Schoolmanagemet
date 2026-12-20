@@ -95,7 +95,7 @@ export class ApplicationDocumentsController {
 
   @Delete(':documentId')
   @HttpCode(204)
-  @SchoolRoute('admissions.manage', 'admissions')
+  @SchoolRoute('records.delete', 'admissions')
   async remove(
     @CurrentSchool() ctx: SchoolContext,
     @Req() request: AppRequest,
