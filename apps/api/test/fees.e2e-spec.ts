@@ -10,6 +10,7 @@ import {
   createStructure,
   type SchoolFixture,
   type SchoolStructure,
+  createSuperAdmin,
 } from './fixtures.js';
 import {
   appRoleClient,
@@ -179,6 +180,10 @@ describe('fees and payments', () => {
     for (const key of ['admin', 'principal', 'front', 'accounts', 'teacher']) {
       cookies[key] = await signInWithEmail(app, email(key, S));
     }
+    {
+      await createSuperAdmin(owner, email('super', S));
+      cookies.super = await signInWithEmail(app, email('super', S));
+    }
     cookies.parent = await signInWithPhone(app, otp, PARENT);
   });
 
@@ -282,6 +287,9 @@ describe('fees and payments', () => {
 
     it('will not delete an instalment that has invoices', async () => {
       await as('accounts')
+        .delete(`/fees/setup/instalments/${ids['Term 1']}`)
+        .expect(403);
+      await as('super')
         .delete(`/fees/setup/instalments/${ids['Term 1']}`)
         .expect(409);
     });

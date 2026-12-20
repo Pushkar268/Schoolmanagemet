@@ -10,6 +10,7 @@ import {
   createStructure,
   type SchoolFixture,
   type SchoolStructure,
+  createSuperAdmin,
 } from './fixtures.js';
 import {
   appRoleClient,
@@ -58,6 +59,7 @@ describe('tenant isolation', () => {
         role: 'school_admin',
       },
     ]);
+    await createSuperAdmin(owner, email('super', 'iso'));
     sa = await createStructure(owner, a.id);
     sb = await createStructure(owner, b.id);
     const dbB = createScopedClient(owner, {
@@ -378,6 +380,10 @@ describe('tenant isolation', () => {
       ['get', '/api/school/members'],
       ['get', '/api/school/audit-logs'],
       ['post', '/api/school/members'],
+      // School settings (ADR-008)
+      ['get', '/api/school/settings'],
+      ['put', `/api/school/settings/${ID}`],
+      ['put', '/api/school/modules'],
       // School setup
       ['get', '/api/school/setup/academic-years'],
       ['post', '/api/school/setup/academic-years'],
@@ -719,10 +725,21 @@ describe('tenant isolation', () => {
       await call('patch', `/api/school/academics/subjects/${bRows.subject}`, {
         name: 'Hacked',
       }).expect(404);
+      // Only a super admin deletes, and even they only reach the school
+      // they opened (no RLS bypass): another school's period is not found.
       await call(
         'delete',
         `/api/school/academics/periods/${bRows.period}`,
-      ).expect(404);
+      ).expect(403);
+      const superCookie = await signInWithEmail(app, email('super', 'iso'));
+      await request(app.getHttpServer())
+        .delete(`/api/school/academics/periods/${bRows.period}`)
+        .set('Cookie', superCookie)
+        .set('x-school-slug', a.slug)
+        .expect(404);
+      expect(
+        await owner.period.findUnique({ where: { id: bRows.period } }),
+      ).not.toBeNull();
       await call('put', '/api/school/academics/assignments', {
         academicYearId: sa.yearId,
         sectionId: sa.sectionA,
@@ -879,6 +896,7 @@ describe('tenant isolation', () => {
       'exams',
       'exam_papers',
       'marks',
+      'school_settings',
     ];
 
     it.each(NEW_TABLES)('%s has forced row-level security', async (table) => {

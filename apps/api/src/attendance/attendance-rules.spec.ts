@@ -26,6 +26,33 @@ describe('attendance days', () => {
     );
   });
 
+  it('refuses days the school does not work (school settings)', () => {
+    const base = { ...year, today: '2026-12-20', scope: 'school' as const };
+    const monToSat = [1, 2, 3, 4, 5, 6];
+    // 2026-12-20 is a Sunday, 2026-12-19 a Saturday.
+    expect(
+      attendanceDateProblem({
+        ...base,
+        date: '2026-12-20',
+        workingDays: monToSat,
+      }),
+    ).toMatch(/does not work on Sundays/);
+    expect(
+      attendanceDateProblem({
+        ...base,
+        date: '2026-12-19',
+        workingDays: monToSat,
+      }),
+    ).toBeNull();
+    expect(
+      attendanceDateProblem({
+        ...base,
+        date: '2026-12-19',
+        workingDays: [1, 2, 3, 4, 5],
+      }),
+    ).toMatch(/Saturdays/);
+  });
+
   it('knows how long a month is', () => {
     expect(monthRange('2027-02')).toEqual({
       first: '2027-02-01',

@@ -24,6 +24,7 @@ import {
 } from '@school/validation';
 import { z } from 'zod';
 import { AuditService } from '../audit/audit.service.js';
+import { readSchoolSettings } from '../settings/read-settings.js';
 import { CurrentSchool, SchoolRoute } from '../common/decorators.js';
 import {
   fromDate,
@@ -90,7 +91,7 @@ export class AttendanceController {
     const canMark =
       hasPermission(ctx.roles, 'attendance.mark') &&
       (reach === null || reach.classTeacherOf.has(sectionId)) &&
-      this.dateProblem(ctx, date, year) === null;
+      (await this.dateProblem(ctx, date, year)) === null;
 
     return {
       date,
@@ -138,7 +139,7 @@ export class AttendanceController {
       );
     }
     const year = await this.requireYear(ctx);
-    const problem = this.dateProblem(ctx, input.date, year);
+    const problem = await this.dateProblem(ctx, input.date, year);
     if (problem) throw new BadRequestException(problem);
 
     const roster = await sectionRoster(ctx.db, sectionId, year.id);
@@ -314,7 +315,11 @@ export class AttendanceController {
     return year;
   }
 
-  private dateProblem(ctx: SchoolContext, date: string, year: CurrentYear) {
+  private async dateProblem(
+    ctx: SchoolContext,
+    date: string,
+    year: CurrentYear,
+  ): Promise<string | null> {
     let scope: 'school' | 'own_classes';
     try {
       scope = staffScope(ctx, 'attendance.mark');
@@ -327,6 +332,8 @@ export class AttendanceController {
       scope,
       yearStart: fromDate(year.startDate),
       yearEnd: fromDate(year.endDate),
+      workingDays: (await readSchoolSettings(ctx.db, ctx.school.id)).academics
+        .workingDays,
     });
   }
 }

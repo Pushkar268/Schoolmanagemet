@@ -18,6 +18,7 @@ import {
   formatApplicationNumber,
   nextCounterValue,
 } from './numbering.js';
+import { readSchoolSettings } from '../settings/read-settings.js';
 
 type ParsedApplication = Omit<ApplicationInput, 'guardians'> & {
   guardians: GuardianInput[];
@@ -34,6 +35,7 @@ export class AdmissionsService {
     request: AppRequest,
     input: ParsedApplication,
   ): Promise<string> {
+    await assertAdmissionsOpen(ctx);
     return ctx.transaction(async (tx) => {
       const schoolId = ctx.school.id;
       const year = await this.academicYear(tx, schoolId, input.academicYearId);
@@ -156,9 +158,11 @@ export class AdmissionsService {
           schoolId,
           `admission:${application.academicYearId}`,
         );
+        const { frontOffice } = await readSchoolSettings(tx, schoolId);
         const admissionNumber = formatAdmissionNumber(
           application.academicYear.startDate,
           sequence,
+          frontOffice.admissionNumberPrefix,
         );
         const student = await tx.student.create({
           data: {
@@ -282,5 +286,15 @@ export class AdmissionsService {
     const found = await tx.schoolClass.findFirst({ where: { id, schoolId } });
     if (!found) throw new BadRequestException('No such class');
     return found;
+  }
+}
+
+/** New enquiries and applications only while the school takes admissions. */
+export async function assertAdmissionsOpen(ctx: SchoolContext): Promise<void> {
+  const { frontOffice } = await readSchoolSettings(ctx.db, ctx.school.id);
+  if (!frontOffice.admissionsOpen) {
+    throw new ConflictException(
+      'Admissions are closed at this school (School settings, Front office)',
+    );
   }
 }

@@ -21,12 +21,16 @@ export async function nextCounterValue(
   return Number(value);
 }
 
-/** Admission number: start year of the academic year and a sequence, 2026-0001. */
+/**
+ * Admission number: the school's prefix (settings, ADR-008), the start year
+ * of the academic year and a sequence: 2026-0001, or DPS-2026-0001.
+ */
 export function formatAdmissionNumber(
   yearStart: Date,
   sequence: number,
+  prefix = '',
 ): string {
-  return `${yearStart.getUTCFullYear()}-${String(sequence).padStart(4, '0')}`;
+  return `${prefix}${yearSequence(yearStart, sequence)}`;
 }
 
 /** Application number: APP-2026-0001. */
@@ -34,5 +38,9 @@ export function formatApplicationNumber(
   yearStart: Date,
   sequence: number,
 ): string {
-  return `APP-${formatAdmissionNumber(yearStart, sequence)}`;
+  return `APP-${yearSequence(yearStart, sequence)}`;
+}
+
+function yearSequence(yearStart: Date, sequence: number): string {
+  return `${yearStart.getUTCFullYear()}-${String(sequence).padStart(4, '0')}`;
 }

@@ -85,6 +85,8 @@ model School {
   examPapers          ExamPaper[]
   marks               Mark[]
 
+  settings SchoolSetting?
+
   @@map("schools")
 }
 
@@ -1124,4 +1126,22 @@ model Mark {
   @@unique([paperId, studentId])
   @@index([schoolId, studentId])
   @@map("marks")
+}
+
+// ---------------------------------------------------------------------------
+// School policy (ADR-008): one row per school, one jsonb column per section.
+// Validated by @school/validation; missing keys mean the default.
+// ---------------------------------------------------------------------------
+
+model SchoolSetting {
+  schoolId       String   @id @map("school_id") @db.Uuid
+  frontOffice    Json     @default("{}") @map("front_office")
+  administration Json     @default("{}")
+  academics      Json     @default("{}")
+  updatedById    String?  @map("updated_by_id")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@map("school_settings")
 }

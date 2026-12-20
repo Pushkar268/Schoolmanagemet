@@ -367,7 +367,7 @@ export class StudentsController {
 
   /** Unlinks a guardian from this student; the last one cannot go. */
   @Delete(':id/guardians/:guardianId')
-  @SchoolRoute('students.manage', 'students')
+  @SchoolRoute('records.delete', 'students')
   async unlinkGuardian(
     @CurrentSchool() ctx: SchoolContext,
     @Req() request: AppRequest,
