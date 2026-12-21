@@ -20,9 +20,27 @@ export const emailSignInSchema = z.object({
 export type EmailSignInInput = z.infer<typeof emailSignInSchema>;
 
 /** PATCH /api/me: what a person can change on their own profile. */
-export const updateProfileSchema = z.object({
-  name: z.string().trim().min(2, 'Enter your name').max(200),
-});
+/**
+ * A profile photo as a small data URL. The apps shrink the picture to 256
+ * pixels before sending, so 300 kB of text is plenty.
+ */
+export const profileImageSchema = z
+  .string()
+  .max(300_000, 'Choose a smaller photo')
+  .regex(
+    /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/,
+    'Choose a PNG, JPEG or WebP photo',
+  );
+
+export const updateProfileSchema = z
+  .object({
+    name: z.string().trim().min(2, 'Enter your name').max(200).optional(),
+    /** null removes the photo. */
+    image: profileImageSchema.nullable().optional(),
+  })
+  .refine((v) => v.name !== undefined || v.image !== undefined, {
+    message: 'Nothing to change',
+  });
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 
 /**
@@ -54,6 +72,21 @@ export const supportCapabilitiesSchema = z
   .array(z.enum(SUPPORT_CAPABILITIES))
   .max(SUPPORT_CAPABILITIES.length)
   .transform((list) => SUPPORT_CAPABILITIES.filter((c) => list.includes(c)));
+
+/** "Forgot password?": choosing a new password with the emailed link. */
+export const resetPasswordSchema = z
+  .object({
+    newPassword: z
+      .string()
+      .min(8, 'New password must be at least 8 characters')
+      .max(128, 'New password must be at most 128 characters'),
+    confirmPassword: z.string(),
+  })
+  .refine((v) => v.newPassword === v.confirmPassword, {
+    message: 'The new passwords do not match',
+    path: ['confirmPassword'],
+  });
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
 
 export const addSupportStaffSchema = z.object({
   name: z.string().trim().min(2).max(200),

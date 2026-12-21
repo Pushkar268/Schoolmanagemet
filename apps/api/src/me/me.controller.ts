@@ -53,7 +53,7 @@ export class MeController {
 
     const flags = await this.prisma.user.findUnique({
       where: { id: user.id },
-      select: { isSupportStaff: true, supportAccess: true },
+      select: { isSupportStaff: true, supportAccess: true, image: true },
     });
     const credential = await this.prisma.account.findFirst({
       where: { userId: user.id, providerId: 'credential' },
@@ -68,6 +68,7 @@ export class MeController {
         phoneNumber:
           (user as AuthUser & { phoneNumber?: string | null }).phoneNumber ??
           null,
+        image: flags?.image ?? null,
         isPlatformAdmin: Boolean(user.isPlatformAdmin),
         isSupportStaff: Boolean(flags?.isSupportStaff),
         supportCapabilities: flags?.isSupportStaff
@@ -79,19 +80,26 @@ export class MeController {
     };
   }
 
-  /** Changes the person's own name. Email and mobile are the school's to change. */
+  /**
+   * Changes the person's own name or photo. Email and mobile are the
+   * school's to change.
+   */
   @Patch()
   async update(
     @CurrentUser() user: AuthUser,
     @Body() body: unknown,
-  ): Promise<{ name: string }> {
+  ): Promise<{ name: string; image: string | null }> {
     const parsed = updateProfileSchema.safeParse(body);
     if (!parsed.success) throw new BadRequestException(parsed.error.issues);
-    const updated = await this.prisma.user.update({
+    return this.prisma.user.update({
       where: { id: user.id },
-      data: { name: parsed.data.name },
-      select: { name: true },
+      data: {
+        ...(parsed.data.name !== undefined ? { name: parsed.data.name } : {}),
+        ...(parsed.data.image !== undefined
+          ? { image: parsed.data.image }
+          : {}),
+      },
+      select: { name: true, image: true },
     });
-    return updated;
   }
 }

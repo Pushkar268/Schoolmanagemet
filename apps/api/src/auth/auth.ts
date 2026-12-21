@@ -6,12 +6,14 @@ import { SESSION_POLICY } from '@school/types';
 import { phoneNumberSchema } from '@school/validation';
 import type { AppConfig } from '../config.js';
 import type { PrismaClient } from '../generated/prisma/client.js';
+import type { MailSender } from './mail-sender.js';
 import type { OtpSender } from './otp-sender.js';
 
 /**
  * Sign-in, built on Better Auth and mounted at /api/auth.
  *
- * - Staff sign in with email and password.
+ * - Staff sign in with email and password, and can reset a forgotten
+ *   password with a link sent to their email.
  * - Parents and students sign in with their mobile number and a one-time code.
  * - Nobody can sign themselves up: schools add people (see SchoolController),
  *   and a one-time code is only sent to numbers a school has registered.
@@ -26,6 +28,7 @@ export function createAuth(
   config: AppConfig,
   prisma: PrismaClient,
   otpSender: OtpSender,
+  mailSender: MailSender,
 ) {
   return betterAuth({
     appName: 'School Manager',
@@ -54,6 +57,14 @@ export function createAuth(
       enabled: true,
       disableSignUp: true,
       minPasswordLength: 8,
+      maxPasswordLength: 128,
+      // "Forgot password?" on the sign-in page: a one-hour link by email.
+      // The answer is the same whether or not the address has an account.
+      resetPasswordTokenExpiresIn: 60 * 60,
+      revokeSessionsOnPasswordReset: true,
+      sendResetPassword: async ({ user, url }) => {
+        await mailSender.sendPasswordReset(user.email, user.name, url);
+      },
     },
     session: {
       // Ends after 30 minutes without a request; each use within that time
@@ -110,3 +121,4 @@ export type AuthUser = AuthSession['user'];
 
 export const AUTH = Symbol('AUTH');
 export const OTP_SENDER = Symbol('OTP_SENDER');
+export const MAIL_SENDER = Symbol('MAIL_SENDER');

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   useEffect,
@@ -17,6 +18,7 @@ import { Button, Card, ErrorText, Field } from '@/components/ui';
 import { SIGNED_OUT_REASON, resetActivity } from '@/components/auto-sign-out';
 import { LoginBackdrop } from '@/components/login-backdrop';
 import { authClient } from '@/lib/auth-client';
+import { setMe } from '@/lib/use-me';
 
 type Mode = 'staff' | 'family';
 
@@ -37,7 +39,10 @@ export default function LoginPage() {
         : null;
 
   // A fresh start for the 2-minute idle and screen-lock rules (ADR-011).
-  useEffect(() => resetActivity(), []);
+  useEffect(() => {
+    resetActivity();
+    setMe(null);
+  }, []);
 
   return (
     <main className="relative isolate flex flex-1 flex-col">
@@ -131,6 +136,12 @@ function StaffForm() {
       <Button type="submit" disabled={busy}>
         {busy ? 'Signing in…' : 'Sign in'}
       </Button>
+      <Link
+        href="/forgot-password"
+        className="text-center text-sm text-brand hover:underline"
+      >
+        Forgot password?
+      </Link>
     </form>
   );
 }

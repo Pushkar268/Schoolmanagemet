@@ -5,10 +5,13 @@ import { useEffect } from 'react';
 import { SESSION_POLICY } from '@school/types';
 import { setSelectedSchool } from '@/lib/api';
 import { authClient } from '@/lib/auth-client';
+import { setMe } from '@/lib/use-me';
 
 const LAST_ACTIVE = 'session-last-active';
 const LAST_VISIBLE = 'session-last-visible';
 export const SIGNED_OUT_REASON = 'signed-out-reason';
+/** Pages for people who are not signed in. */
+const PUBLIC_PATHS = ['/login', '/forgot-password', '/reset-password'];
 
 const ACTIVITY = [
   'pointerdown',
@@ -39,7 +42,7 @@ function read(key: string): number | null {
 export function AutoSignOut() {
   const pathname = usePathname();
   const router = useRouter();
-  const active = pathname !== '/login';
+  const active = !PUBLIC_PATHS.includes(pathname);
 
   useEffect(() => {
     if (!active) return;
@@ -66,6 +69,7 @@ export function AutoSignOut() {
       resetActivity();
       window.sessionStorage.setItem(SIGNED_OUT_REASON, reason);
       setSelectedSchool(null);
+      setMe(null);
       await authClient.signOut().catch(() => undefined);
       router.replace('/login');
     }

@@ -13,7 +13,9 @@ import {
 } from 'react-native';
 import { Button, Card, ErrorText, Field, Muted, Screen } from '@/components/ui';
 import { ApiError, apiFetch, errorMessage } from '@/lib/api';
+import { Avatar } from '@/components/profile-button';
 import { authClient } from '@/lib/auth-client';
+import { setSelectedSchool } from '@/lib/school';
 
 /** The signed-in person's profile: name, roles and password (ADR-009). */
 export default function Profile() {
@@ -56,6 +58,7 @@ export default function Profile() {
       >
         <Screen>
           <Card>
+            <Avatar name={me.user.name} image={me.user.image} size={72} />
             <Text
               style={{ fontSize: 18, fontWeight: '600', color: colors.text }}
             >
@@ -70,7 +73,8 @@ export default function Profile() {
               </Muted>
             ))}
             <Muted>
-              To change your email or mobile number, ask your school office.
+              To change your email or mobile number, ask your school office. Add
+              a photo on the web app (My profile).
             </Muted>
           </Card>
           <NameForm
@@ -87,6 +91,15 @@ export default function Profile() {
               </Muted>
             </Card>
           )}
+          <Button
+            variant="ghost"
+            title="Sign out"
+            onPress={async () => {
+              await authClient.signOut();
+              await setSelectedSchool(null);
+              router.replace('/sign-in');
+            }}
+          />
         </Screen>
       </ScrollView>
     </KeyboardAvoidingView>

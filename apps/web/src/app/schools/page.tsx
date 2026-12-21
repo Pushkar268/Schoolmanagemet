@@ -1,10 +1,9 @@
 'use client';
 
-import Link from 'next/link';
+import { ProfileLink } from '@/components/avatar';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ROLE_LABELS, type MeResponse } from '@school/types';
-import { SignOutButton } from '@/components/sign-out-button';
 import { Card } from '@/components/ui';
 import { ApiError, apiFetch, setSelectedSchool } from '@/lib/api';
 
@@ -45,13 +44,7 @@ export default function SchoolsPage() {
       <header className="flex items-center justify-between">
         <h1 className="text-xl font-semibold">Choose a school</h1>
         <div className="flex items-center gap-1 text-sm">
-          <Link
-            href="/profile"
-            className="rounded-lg px-3 py-2 text-brand hover:bg-brand/5"
-          >
-            My profile
-          </Link>
-          <SignOutButton />
+          <ProfileLink />
         </div>
       </header>
       {error ? <p className="text-danger">{error}</p> : null}

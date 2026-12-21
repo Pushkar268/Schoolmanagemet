@@ -1,8 +1,8 @@
 'use client';
 
+import { ProfileLink } from '@/components/avatar';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import Link from 'next/link';
 import {
   SUPPORT_CAPABILITIES,
   SUPPORT_CAPABILITY_LABELS,
@@ -14,7 +14,6 @@ import {
 } from '@school/types';
 import { addSupportStaffSchema, createSchoolSchema } from '@school/validation';
 import { SchoolUsers } from '@/components/school-users';
-import { SignOutButton } from '@/components/sign-out-button';
 import {
   Badge,
   Button,
@@ -92,13 +91,7 @@ export default function PlatformPage() {
             </p>
           </div>
           <div className="flex items-center gap-1 text-sm">
-            <Link
-              href="/profile"
-              className="rounded-lg px-3 py-2 text-brand hover:bg-brand/5"
-            >
-              My profile
-            </Link>
-            <SignOutButton />
+            <ProfileLink />
           </div>
         </div>
       </header>

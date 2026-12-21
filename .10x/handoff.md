@@ -2,6 +2,13 @@
 
 ## Current
 
+From: SDE + QA + Security -> reviewer (password-reset-and-avatar)
+
+- ADR-012. Reset links are logged in development; production needs an email provider.
+- CLI reset: `pnpm --filter api password:reset <email>`.
+
+## Before that (session security)
+
 From: SDE + QA + Security -> reviewer (session-security)
 
 - ADR-011: one sign-in per person; 2-minute idle and 30-second lock sign-out on web and mobile; 30-minute server expiry. Numbers in `SESSION_POLICY`.

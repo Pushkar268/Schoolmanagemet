@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  resetPasswordSchema,
   changePasswordSchema,
   updateProfileSchema,
   addMemberSchema,
@@ -84,5 +85,37 @@ describe('profile schemas', () => {
   it('trims the name and needs two characters', () => {
     expect(updateProfileSchema.parse({ name: '  Asha  ' }).name).toBe('Asha');
     expect(updateProfileSchema.safeParse({ name: 'A' }).success).toBe(false);
+  });
+});
+
+describe('profile photo and reset schemas', () => {
+  it('accepts a small image data URL and null, rejects other things', () => {
+    const png = 'data:image/png;base64,iVBORw0KGgo=';
+    expect(updateProfileSchema.safeParse({ image: png }).success).toBe(true);
+    expect(updateProfileSchema.safeParse({ image: null }).success).toBe(true);
+    expect(
+      updateProfileSchema.safeParse({ image: 'data:text/html;base64,PGI+' })
+        .success,
+    ).toBe(false);
+    expect(
+      updateProfileSchema.safeParse({ image: 'https://example.com/a.png' })
+        .success,
+    ).toBe(false);
+    expect(updateProfileSchema.safeParse({}).success).toBe(false);
+  });
+
+  it('checks the reset password is typed twice', () => {
+    expect(
+      resetPasswordSchema.safeParse({
+        newPassword: 'long-enough',
+        confirmPassword: 'long-enough',
+      }).success,
+    ).toBe(true);
+    expect(
+      resetPasswordSchema.safeParse({
+        newPassword: 'long-enough',
+        confirmPassword: 'different',
+      }).success,
+    ).toBe(false);
   });
 });

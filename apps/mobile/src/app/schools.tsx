@@ -1,11 +1,11 @@
 import { ROLE_LABELS, type MeResponse } from '@school/types';
 import { colors, radius, spacing } from '@school/ui';
-import { router } from 'expo-router';
+import { Stack, router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { FlatList, Pressable, Text } from 'react-native';
-import { Button, Card, ErrorText, Muted, Screen } from '@/components/ui';
+import { ProfileButton } from '@/components/profile-button';
+import { Card, ErrorText, Muted, Screen } from '@/components/ui';
 import { ApiError, apiFetch } from '@/lib/api';
-import { authClient } from '@/lib/auth-client';
 import { setSelectedSchool } from '@/lib/school';
 
 export default function Schools() {
@@ -29,14 +29,9 @@ export default function Schools() {
       });
   }, []);
 
-  async function signOut() {
-    await authClient.signOut();
-    await setSelectedSchool(null);
-    router.replace('/sign-in');
-  }
-
   return (
     <Screen>
+      <Stack.Screen options={{ headerRight: () => <ProfileButton /> }} />
       <ErrorText>{error}</ErrorText>
       {me && me.memberships.length === 0 ? (
         <Card>
@@ -74,12 +69,6 @@ export default function Schools() {
           </Pressable>
         )}
       />
-      <Button
-        variant="ghost"
-        title="My profile"
-        onPress={() => router.push('/profile')}
-      />
-      <Button variant="ghost" title="Sign out" onPress={signOut} />
     </Screen>
   );
 }
