@@ -2,6 +2,13 @@
 
 ## Current
 
+From: SDE + QA + Security -> reviewer (session-security)
+
+- ADR-011: one sign-in per person; 2-minute idle and 30-second lock sign-out on web and mobile; 30-minute server expiry. Numbers in `SESSION_POLICY`.
+- Follow-up idea: make the idle time a school setting.
+
+## Before that (support capabilities)
+
 From: SDE + QA + Security -> reviewer (support-capabilities)
 
 - ADR-010: per-person support ticks (edit, delete, users); one additive migration (`users.support_access`).

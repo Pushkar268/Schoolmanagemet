@@ -7,3 +7,4 @@ export * from './permissions.js';
 export * from './roles.js';
 export * from './areas.js';
 export * from './settings.js';
+export * from './session.js';

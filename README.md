@@ -95,6 +95,8 @@ The super admin lands on the console at `/platform`. To make a super admin on an
 
 The support team opens the same console: they can open any active school and see everything. In the console's **Support team** section the super admin adds and removes support staff and ticks what else each may do: **Add and edit records**, **Delete records**, **Add users to schools**. In the demo, `support1` is read only and `support2` can add and edit records and add users.
 
+Sign-in rules for every role: one active sign-in per person (signing in elsewhere signs the other device out), signed out after 2 minutes without activity or 30 seconds after the screen is locked, and sessions end on the server after 30 minutes unused. The numbers are in `packages/types/src/session.ts`.
+
 Everyone has **My profile** (`/profile` on the web, in the mobile app's menu) to change their name and, for password sign-ins, their password. Changing the password signs out their other devices.
 
 Each school's own policy (Front office, Administration, Academics) is at `/settings` inside the school.
