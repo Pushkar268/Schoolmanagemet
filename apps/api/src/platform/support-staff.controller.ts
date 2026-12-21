@@ -8,11 +8,19 @@ import {
   Inject,
   NotFoundException,
   Param,
+  Patch,
   Post,
   Req,
 } from '@nestjs/common';
-import type { AddSupportStaffResponse, SupportStaffDto } from '@school/types';
-import { addSupportStaffSchema } from '@school/validation';
+import {
+  isSupportCapability,
+  type AddSupportStaffResponse,
+  type SupportStaffDto,
+} from '@school/types';
+import {
+  addSupportStaffSchema,
+  updateSupportStaffSchema,
+} from '@school/validation';
 import { AuditService } from '../audit/audit.service.js';
 import { PlatformRoute } from '../common/decorators.js';
 import type { AppRequest } from '../common/request-context.js';
@@ -21,8 +29,9 @@ import { findOrCreateEmailUser } from '../users/accounts.js';
 
 /**
  * The operator's support team (ADR-009), managed by the super admin. Support
- * staff open any active school read-only. Adding and removing are audited;
- * the audit rows have no school.
+ * staff open any active school, read everything, and do what the super admin
+ * ticked for them (ADR-010). Every change is audited; the audit rows have no
+ * school.
  */
 @Controller('platform/support-staff')
 @PlatformRoute()
@@ -36,10 +45,10 @@ export class SupportStaffController {
   async list(): Promise<SupportStaffDto[]> {
     const users = await this.prisma.user.findMany({
       where: { isSupportStaff: true },
-      select: { id: true, name: true, email: true },
+      select: { id: true, name: true, email: true, supportAccess: true },
       orderBy: { name: 'asc' },
     });
-    return users.map((u) => ({ userId: u.id, name: u.name, email: u.email }));
+    return users.map(toDto);
   }
 
   /** Adds a person by email; a new sign-in gets a temporary password. */
@@ -53,21 +62,52 @@ export class SupportStaffController {
     const person = await findOrCreateEmailUser(this.prisma, parsed.data);
     const user = await this.prisma.user.update({
       where: { id: person.id },
-      data: { isSupportStaff: true },
-      select: { id: true, name: true, email: true },
+      data: { isSupportStaff: true, supportAccess: parsed.data.capabilities },
+      select: { id: true, name: true, email: true, supportAccess: true },
     });
     await this.audit.record(this.platformDb(request), request, {
       action: 'support_staff.added',
       entityType: 'user',
       entityId: user.id,
-      after: { email: user.email, isSupportStaff: true },
+      after: {
+        email: user.email,
+        isSupportStaff: true,
+        capabilities: user.supportAccess,
+      },
     });
     return {
-      userId: user.id,
-      name: user.name,
-      email: user.email,
+      ...toDto(user),
       temporaryPassword: person.temporaryPassword ?? null,
     };
+  }
+
+  /** Changes what a support team member may do besides reading (ADR-010). */
+  @Patch(':userId')
+  async update(
+    @Req() request: AppRequest,
+    @Param('userId') userId: string,
+    @Body() body: unknown,
+  ): Promise<SupportStaffDto> {
+    const parsed = updateSupportStaffSchema.safeParse(body);
+    if (!parsed.success) throw new BadRequestException(parsed.error.issues);
+    const before = await this.prisma.user.findFirst({
+      where: { id: userId, isSupportStaff: true },
+      select: { id: true, supportAccess: true },
+    });
+    if (!before) throw new NotFoundException('Not on the support team');
+    const user = await this.prisma.user.update({
+      where: { id: before.id },
+      data: { supportAccess: parsed.data.capabilities },
+      select: { id: true, name: true, email: true, supportAccess: true },
+    });
+    await this.audit.record(this.platformDb(request), request, {
+      action: 'support_staff.access_changed',
+      entityType: 'user',
+      entityId: user.id,
+      before: { capabilities: before.supportAccess },
+      after: { capabilities: user.supportAccess },
+    });
+    return toDto(user);
   }
 
   /**
@@ -87,7 +127,7 @@ export class SupportStaffController {
     if (!user) throw new NotFoundException('Not on the support team');
     await this.prisma.user.update({
       where: { id: user.id },
-      data: { isSupportStaff: false },
+      data: { isSupportStaff: false, supportAccess: [] },
     });
     await this.prisma.session.deleteMany({ where: { userId: user.id } });
     await this.audit.record(this.platformDb(request), request, {
@@ -104,4 +144,18 @@ export class SupportStaffController {
       platformAdmin: true,
     });
   }
+}
+
+function toDto(user: {
+  id: string;
+  name: string;
+  email: string;
+  supportAccess: string[];
+}): SupportStaffDto {
+  return {
+    userId: user.id,
+    name: user.name,
+    email: user.email,
+    capabilities: user.supportAccess.filter(isSupportCapability),
+  };
 }

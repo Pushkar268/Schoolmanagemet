@@ -35,8 +35,14 @@ const families: { role: SchoolRole; name: string; phoneNumber: string }[] = [
 ];
 
 const supportTeam = [
-  { name: 'Sunita Rao', email: 'support1@school.dev' },
-  { name: 'Kabir Mehta', email: 'support2@school.dev' },
+  // Read only.
+  { name: 'Sunita Rao', email: 'support1@school.dev', access: [] },
+  // Can also add and edit records and add users (ADR-010).
+  {
+    name: 'Kabir Mehta',
+    email: 'support2@school.dev',
+    access: ['edit', 'users'],
+  },
 ];
 
 async function main() {
@@ -61,12 +67,13 @@ async function main() {
     // The operator's support team (ADR-009): read-only in every school.
     for (const person of supportTeam) {
       const user = await findOrCreateEmailUser(prisma, {
-        ...person,
+        name: person.name,
+        email: person.email,
         password: DEV_PASSWORD,
       });
       await prisma.user.update({
         where: { id: user.id },
-        data: { isSupportStaff: true },
+        data: { isSupportStaff: true, supportAccess: person.access },
       });
     }
 

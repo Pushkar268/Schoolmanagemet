@@ -1,5 +1,5 @@
 import type { Permission } from './permissions.js';
-import type { AccessRole, SchoolRole } from './roles.js';
+import type { AccessRole, SchoolRole, SupportCapability } from './roles.js';
 
 /** Header the apps send to say which school a request is for. */
 export const SCHOOL_HEADER = 'x-school-slug';
@@ -25,6 +25,8 @@ export interface MeResponse {
     isPlatformAdmin: boolean;
     /** On the operator's support team (ADR-009): reads any active school. */
     isSupportStaff: boolean;
+    /** What a support team member may do besides reading (ADR-010). */
+    supportCapabilities: SupportCapability[];
     /** Signs in with a password (staff); false for one-time-code sign-in. */
     hasPassword: boolean;
   };
@@ -44,6 +46,8 @@ export interface SupportStaffDto {
   userId: string;
   name: string;
   email: string;
+  /** What they can do inside schools besides reading (ADR-010). */
+  capabilities: SupportCapability[];
 }
 
 /** POST /api/platform/support-staff */

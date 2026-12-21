@@ -10,7 +10,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import {
   SUPER_ADMIN_ROLE,
-  SUPPORT_ROLE,
+  supportRolesFor,
   isSchoolRole,
   type AccessRole,
   permissionsForRoles,
@@ -58,8 +58,8 @@ export class SchoolAccessGuard implements CanActivate {
     // every permission. Their database client is still bound to this one
     // school: no Row-Level Security bypass.
     const isSuperAdmin = Boolean(user.isPlatformAdmin);
-    // The support team (ADR-009) opens every active school read-only, also
-    // through a client bound to this one school.
+    // The support team (ADR-009, ADR-010) opens every active school with the
+    // capabilities the super admin gave them, through a one-school client.
     const isSupport = Boolean(user.isSupportStaff) && !isSuperAdmin;
     // The same answer for "no such school" and "not your school", so the
     // API does not reveal which schools exist.
@@ -76,7 +76,17 @@ export class SchoolAccessGuard implements CanActivate {
       .map((m) => m.role)
       .filter(isSchoolRole);
     if (isSuperAdmin) roles.unshift(SUPER_ADMIN_ROLE);
-    else if (isSupport) roles.unshift(SUPPORT_ROLE);
+    else if (isSupport) {
+      // What else the super admin let this person do (ADR-010). Read fresh,
+      // so a change applies on the next request.
+      const flags = await this.prisma.user.findUnique({
+        where: { id: user.id },
+        select: { isSupportStaff: true, supportAccess: true },
+      });
+      if (flags?.isSupportStaff) {
+        roles.unshift(...supportRolesFor(flags.supportAccess));
+      }
+    }
     if (roles.length === 0) {
       throw new ForbiddenException('You do not have access to this school');
     }

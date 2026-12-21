@@ -3,7 +3,11 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
-import { ROLE_LABELS, type MeResponse } from '@school/types';
+import {
+  ROLE_LABELS,
+  SUPPORT_CAPABILITY_LABELS,
+  type MeResponse,
+} from '@school/types';
 import { changePasswordSchema, updateProfileSchema } from '@school/validation';
 import { SignOutButton } from '@/components/sign-out-button';
 import {
@@ -109,7 +113,16 @@ function Details({ me }: { me: MeResponse }) {
               {me.user.isPlatformAdmin ? (
                 <Badge>Super admin</Badge>
               ) : (
-                <Badge>Support team · read-only, every school</Badge>
+                <Badge>
+                  Support team · every active school:{' '}
+                  {['Read everything']
+                    .concat(
+                      me.user.supportCapabilities.map(
+                        (c) => SUPPORT_CAPABILITY_LABELS[c],
+                      ),
+                    )
+                    .join(', ')}
+                </Badge>
               )}
             </dd>
           </>

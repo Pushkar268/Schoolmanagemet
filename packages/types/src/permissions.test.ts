@@ -6,7 +6,7 @@ import {
   permissionsForRoles,
   scopeFor,
 } from './permissions.js';
-import { SCHOOL_ROLES } from './roles.js';
+import { SCHOOL_ROLES, supportRolesFor } from './roles.js';
 
 describe('role permissions', () => {
   it('gives every role at least school.read', () => {
@@ -114,5 +114,39 @@ describe('support team (ADR-009)', () => {
     ] as const) {
       expect(hasPermission(['support'], p)).toBe(false);
     }
+  });
+});
+
+describe('support capabilities (ADR-010)', () => {
+  it('always reads, and adds only what was ticked', () => {
+    expect(supportRolesFor([])).toEqual(['support']);
+    expect(supportRolesFor(['users', 'edit', 'bogus'])).toEqual([
+      'support',
+      'support_edit',
+      'support_users',
+    ]);
+  });
+
+  it('edit adds and changes records but not users or deletes', () => {
+    const roles = supportRolesFor(['edit']);
+    expect(hasPermission(roles, 'students.manage')).toBe(true);
+    expect(hasPermission(roles, 'marks.enter')).toBe(true);
+    expect(hasPermission(roles, 'users.manage')).toBe(false);
+    expect(hasPermission(roles, 'records.delete')).toBe(false);
+  });
+
+  it('delete and add users are separate ticks', () => {
+    expect(hasPermission(supportRolesFor(['delete']), 'records.delete')).toBe(
+      true,
+    );
+    expect(hasPermission(supportRolesFor(['delete']), 'students.manage')).toBe(
+      false,
+    );
+    expect(hasPermission(supportRolesFor(['users']), 'users.manage')).toBe(
+      true,
+    );
+    expect(hasPermission(supportRolesFor(['users']), 'fees.collect')).toBe(
+      false,
+    );
   });
 });

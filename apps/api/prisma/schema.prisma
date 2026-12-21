@@ -106,6 +106,8 @@ model User {
   // Our own fields
   isPlatformAdmin Boolean @default(false) @map("is_platform_admin")
   isSupportStaff  Boolean @default(false) @map("is_support_staff")
+  // What a support team member may do besides reading (ADR-010).
+  supportAccess   String[] @default([]) @map("support_access")
 
   sessions       Session[]
   accounts       Account[]

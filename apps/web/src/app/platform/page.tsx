@@ -3,11 +3,14 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import type {
-  AddSupportStaffResponse,
-  MeResponse,
-  PlatformSchoolDto,
-  SupportStaffDto,
+import {
+  SUPPORT_CAPABILITIES,
+  SUPPORT_CAPABILITY_LABELS,
+  type AddSupportStaffResponse,
+  type MeResponse,
+  type PlatformSchoolDto,
+  type SupportCapability,
+  type SupportStaffDto,
 } from '@school/types';
 import { addSupportStaffSchema, createSchoolSchema } from '@school/validation';
 import { SchoolUsers } from '@/components/school-users';
@@ -32,7 +35,8 @@ interface Created {
 /**
  * Super admin console (ADR-008): create schools, open any school with full
  * access, suspend or reactivate, delete, and manage the support team. The
- * support team (ADR-009) sees it read-only: the schools list and Open.
+ * support team (ADR-009, ADR-010) sees the schools list and Open, and the
+ * Users panel when allowed to add users.
  */
 export default function PlatformPage() {
   const router = useRouter();
@@ -64,6 +68,9 @@ export default function PlatformPage() {
   }, [router, load]);
 
   const isAdmin = Boolean(me?.user.isPlatformAdmin);
+  // Support staff with the "add users" tick (ADR-010) get the Users panel too.
+  const canAddUsers =
+    isAdmin || Boolean(me?.user.supportCapabilities.includes('users'));
 
   function open(slug: string, path = '/dashboard') {
     setSelectedSchool(slug);
@@ -80,7 +87,7 @@ export default function PlatformPage() {
             </p>
             <p className="text-sm text-muted">
               {me
-                ? `${me.user.name} · ${isAdmin ? 'full access to every school' : 'read-only access to every active school'}`
+                ? `${me.user.name} · ${isAdmin ? 'full access to every school' : 'access to every active school'}`
                 : ' '}
             </p>
           </div>
@@ -150,6 +157,7 @@ export default function PlatformPage() {
                     onOpen={open}
                     onChanged={load}
                     canManage={isAdmin}
+                    canAddUsers={canAddUsers}
                   />
                 ))}
               </ul>
@@ -258,12 +266,15 @@ function SchoolRow({
   onOpen,
   onChanged,
   canManage,
+  canAddUsers,
 }: {
   school: PlatformSchoolDto;
   onOpen: (slug: string, path?: string) => void;
   onChanged: () => void;
   /** Super admin only; the support team just opens schools. */
   canManage: boolean;
+  /** Super admin, or support staff allowed to add users. */
+  canAddUsers: boolean;
 }) {
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -306,14 +317,17 @@ function SchoolRow({
           >
             Open
           </Button>
+          {canAddUsers ? (
+            <Button
+              variant={showUsers ? 'primary' : 'outline'}
+              disabled={!canManage && suspended}
+              onClick={() => setShowUsers(!showUsers)}
+            >
+              Users
+            </Button>
+          ) : null}
           {canManage ? (
             <>
-              <Button
-                variant={showUsers ? 'primary' : 'outline'}
-                onClick={() => setShowUsers(!showUsers)}
-              >
-                Users
-              </Button>
               <Button
                 variant="outline"
                 onClick={() => onOpen(school.slug, '/settings')}
@@ -350,7 +364,9 @@ function SchoolRow({
           ) : null}
         </div>
       </div>
-      {showUsers && canManage ? <SchoolUsers schoolSlug={school.slug} /> : null}
+      {showUsers && canAddUsers ? (
+        <SchoolUsers schoolSlug={school.slug} />
+      ) : null}
       {confirming ? (
         <div className="flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm">
           <p>
@@ -408,9 +424,12 @@ function SupportTeam() {
     setError(null);
     setAdded(null);
     const form = e.currentTarget;
-    const parsed = addSupportStaffSchema.safeParse(
-      Object.fromEntries(new FormData(form)),
-    );
+    const data = new FormData(form);
+    const parsed = addSupportStaffSchema.safeParse({
+      name: data.get('name'),
+      email: data.get('email'),
+      capabilities: data.getAll('capabilities'),
+    });
     if (!parsed.success) {
       setError(parsed.error.issues[0]?.message ?? 'Check the form');
       return;
@@ -451,13 +470,23 @@ function SupportTeam() {
     <Card>
       <SectionTitle>Support team</SectionTitle>
       <p className="mb-4 text-sm text-muted">
-        Support staff can open any active school and see everything, but cannot
-        change or delete anything.
+        Support staff can open any active school and see everything. Tick what
+        else each person may do; changes apply on their next click.
       </p>
       <form onSubmit={add} className="grid gap-4 sm:grid-cols-[1fr_1fr_auto]">
         <Field label="Name" name="name" required />
         <Field label="Email" name="email" type="email" required />
-        <div className="flex items-end">
+        <fieldset className="flex flex-wrap gap-x-5 gap-y-2 text-sm sm:col-span-3">
+          <legend className="mb-1 font-medium">Access</legend>
+          <span className="text-muted">Read everything (always)</span>
+          {SUPPORT_CAPABILITIES.map((c) => (
+            <label key={c} className="flex items-center gap-2">
+              <input type="checkbox" name="capabilities" value={c} />
+              {SUPPORT_CAPABILITY_LABELS[c]}
+            </label>
+          ))}
+        </fieldset>
+        <div className="flex items-end sm:col-start-3 sm:row-start-1">
           <Button type="submit" disabled={busy}>
             Add to support team
           </Button>
@@ -497,6 +526,7 @@ function SupportTeam() {
                 <p className="font-medium">{person.name}</p>
                 <p className="text-sm text-muted">{person.email}</p>
               </div>
+              <AccessTicks person={person} onSaved={load} />
               <Button
                 variant="ghost"
                 disabled={busy}
@@ -509,5 +539,67 @@ function SupportTeam() {
         </ul>
       )}
     </Card>
+  );
+}
+
+/** One support team member's ticks; each change saves at once (ADR-010). */
+function AccessTicks({
+  person,
+  onSaved,
+}: {
+  person: SupportStaffDto;
+  onSaved: () => void;
+}) {
+  const [capabilities, setCapabilities] = useState<SupportCapability[]>(
+    person.capabilities,
+  );
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  async function toggle(c: SupportCapability, on: boolean) {
+    const next = on
+      ? [...capabilities, c]
+      : capabilities.filter((x) => x !== c);
+    const previous = capabilities;
+    setCapabilities(next);
+    setError(null);
+    setSaved(false);
+    setBusy(true);
+    try {
+      const res = await apiFetch<SupportStaffDto>(
+        `/platform/support-staff/${person.userId}`,
+        { method: 'PATCH', body: JSON.stringify({ capabilities: next }) },
+      );
+      setCapabilities(res.capabilities);
+      setSaved(true);
+      onSaved();
+    } catch (err) {
+      setCapabilities(previous);
+      setError(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-1 text-sm">
+      <div className="flex flex-wrap gap-x-4 gap-y-1">
+        <span className="text-muted">Read</span>
+        {SUPPORT_CAPABILITIES.map((c) => (
+          <label key={c} className="flex items-center gap-1.5">
+            <input
+              type="checkbox"
+              checked={capabilities.includes(c)}
+              disabled={busy}
+              onChange={(e) => toggle(c, e.target.checked)}
+            />
+            {SUPPORT_CAPABILITY_LABELS[c]}
+          </label>
+        ))}
+      </div>
+      {saved ? <span className="text-xs text-green-700">Saved.</span> : null}
+      <ErrorText>{error}</ErrorText>
+    </div>
   );
 }

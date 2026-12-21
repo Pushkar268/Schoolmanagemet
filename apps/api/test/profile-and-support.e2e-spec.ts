@@ -148,6 +148,10 @@ describe('profile and support team', () => {
           .send({ name: 'Sneaky', email: email('sneaky', S) })
           .expect(403);
         await as(who).delete('/platform/support-staff/anyone').expect(403);
+        await as(who)
+          .patch('/platform/support-staff/anyone')
+          .send({ capabilities: ['edit'] })
+          .expect(403);
       }
     });
 
@@ -161,6 +165,7 @@ describe('profile and support team', () => {
         .send({ name: 'Sunita Rao', email: supportLogin })
         .expect(201);
       expect(res.body.email).toBe(supportLogin);
+      expect(res.body.capabilities).toEqual([]);
       expect(typeof res.body.temporaryPassword).toBe('string');
 
       const list = (
@@ -244,6 +249,103 @@ describe('profile and support team', () => {
         .send({ status: 'suspended' })
         .expect(403);
       await as('support').get('/platform/support-staff').expect(403);
+    });
+
+    it('gets the capabilities the super admin ticks, audited (ADR-010)', async () => {
+      const user = await owner.user.findUniqueOrThrow({
+        where: { email: supportLogin },
+      });
+      const path = `/platform/support-staff/${user.id}`;
+      const missing = '00000000-0000-4000-8000-000000000000';
+      const settings = {
+        workingDays: [0, 1, 2, 3, 4, 5, 6],
+        minAttendancePercent: 75,
+        defaultPassPercent: 33,
+      };
+      const newMember = () => ({
+        name: 'Support Added',
+        email: email(`sa${Math.random().toString(36).slice(2, 7)}`, S),
+        role: 'teacher',
+      });
+
+      await as('super')
+        .patch(path)
+        .send({ capabilities: ['admin'] })
+        .expect(400);
+      await as('super')
+        .patch('/platform/support-staff/nobody')
+        .send({ capabilities: [] })
+        .expect(404);
+      await as('support')
+        .patch(path)
+        .send({ capabilities: ['edit'] })
+        .expect(403);
+
+      // Add and edit records: settings change works; adding users and deleting do not.
+      let res = await as('super')
+        .patch(path)
+        .send({ capabilities: ['edit'] })
+        .expect(200);
+      expect(res.body.capabilities).toEqual(['edit']);
+      await as('support')
+        .put('/school/settings/academics')
+        .send(settings)
+        .expect(200);
+      await as('support').post('/school/members').send(newMember()).expect(403);
+      await as('support')
+        .delete(`/school/fees/setup/instalments/${missing}`)
+        .expect(403);
+
+      // Add users only.
+      await as('super')
+        .patch(path)
+        .send({ capabilities: ['users'] })
+        .expect(200);
+      await as('support').post('/school/members').send(newMember()).expect(201);
+      await as('support')
+        .put('/school/settings/academics')
+        .send(settings)
+        .expect(403);
+
+      // Delete: passes the permission check (then the record is not found).
+      await as('super')
+        .patch(path)
+        .send({ capabilities: ['delete'] })
+        .expect(200);
+      await as('support')
+        .delete(`/school/fees/setup/instalments/${missing}`)
+        .expect(404);
+
+      res = await as('super')
+        .patch(path)
+        .send({ capabilities: ['users', 'edit', 'edit'] })
+        .expect(200);
+      expect(res.body.capabilities).toEqual(['edit', 'users']);
+      const ctx = await as('support').get('/school/context').expect(200);
+      expect(ctx.body.roles).toEqual([
+        'support',
+        'support_edit',
+        'support_users',
+      ]);
+
+      const list = (
+        await as('super').get('/platform/support-staff').expect(200)
+      ).body as SupportStaffDto[];
+      expect(list.find((p) => p.userId === user.id)?.capabilities).toEqual([
+        'edit',
+        'users',
+      ]);
+      const audit = await owner.auditLog.count({
+        where: { action: 'support_staff.access_changed', entityId: user.id },
+      });
+      expect(audit).toBe(4);
+
+      // Back to read only.
+      await as('super').patch(path).send({ capabilities: [] }).expect(200);
+      await as('support')
+        .put('/school/settings/academics')
+        .send(settings)
+        .expect(403);
     });
 
     it('loses access when removed, and is signed out', async () => {

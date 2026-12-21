@@ -6,7 +6,12 @@ import {
   Inject,
   Patch,
 } from '@nestjs/common';
-import { isSchoolRole, type MeResponse, type SchoolRole } from '@school/types';
+import {
+  isSchoolRole,
+  isSupportCapability,
+  type MeResponse,
+  type SchoolRole,
+} from '@school/types';
 import { updateProfileSchema } from '@school/validation';
 import type { AuthUser } from '../auth/auth.js';
 import { CurrentUser } from '../common/decorators.js';
@@ -46,6 +51,10 @@ export class MeController {
       bySchool.set(row.school.id, entry);
     }
 
+    const flags = await this.prisma.user.findUnique({
+      where: { id: user.id },
+      select: { isSupportStaff: true, supportAccess: true },
+    });
     const credential = await this.prisma.account.findFirst({
       where: { userId: user.id, providerId: 'credential' },
       select: { id: true },
@@ -60,7 +69,10 @@ export class MeController {
           (user as AuthUser & { phoneNumber?: string | null }).phoneNumber ??
           null,
         isPlatformAdmin: Boolean(user.isPlatformAdmin),
-        isSupportStaff: Boolean(user.isSupportStaff),
+        isSupportStaff: Boolean(flags?.isSupportStaff),
+        supportCapabilities: flags?.isSupportStaff
+          ? flags.supportAccess.filter(isSupportCapability)
+          : [],
         hasPassword: Boolean(credential),
       },
       memberships: [...bySchool.values()],

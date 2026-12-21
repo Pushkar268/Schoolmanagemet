@@ -64,6 +64,9 @@ export type AccessScope = 'school' | 'own_classes' | 'self' | 'own_children';
 export const ROLE_SCOPE: Record<AccessRole, AccessScope> = {
   super_admin: 'school',
   support: 'school',
+  support_edit: 'school',
+  support_delete: 'school',
+  support_users: 'school',
   school_admin: 'school',
   principal: 'school',
   front_office: 'school',
@@ -89,9 +92,12 @@ const READ_ALL: readonly Permission[] = PERMISSIONS.filter((p) =>
 
 export const ROLE_PERMISSIONS: Record<AccessRole, readonly Permission[]> = {
   super_admin: ALL,
-  // The support team (ADR-009) reads everything a school-wide reader can, and
-  // changes nothing.
+  // The support team (ADR-009, ADR-010). Everyone on it reads everything;
+  // the super admin ticks what else each person may do.
   support: READ_ALL,
+  support_edit: ALL_SCHOOL.filter((p) => p !== 'users.manage'),
+  support_delete: ['records.delete'],
+  support_users: ['users.read', 'users.manage'],
   school_admin: ALL_SCHOOL,
   principal: [
     ...READ_ALL,
