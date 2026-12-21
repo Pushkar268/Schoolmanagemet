@@ -2,6 +2,13 @@
 
 ## Current
 
+From: SDE + QA + Security -> reviewer (support-capabilities)
+
+- ADR-010: per-person support ticks (edit, delete, users); one additive migration (`users.support_access`).
+- User said they will take up the rest (forced password change etc.).
+
+## Before that (profile and support team)
+
 From: DevOps + SRE -> reviewer (profile-and-support-team)
 
 - Ready for review (ADR-009). One additive migration (`users.is_support_staff`).

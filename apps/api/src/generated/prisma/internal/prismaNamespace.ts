@@ -3703,7 +3703,8 @@ export const UserScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   isPlatformAdmin: 'isPlatformAdmin',
-  isSupportStaff: 'isSupportStaff'
+  isSupportStaff: 'isSupportStaff',
+  supportAccess: 'supportAccess'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

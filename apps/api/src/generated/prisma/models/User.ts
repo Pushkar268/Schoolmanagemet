@@ -64,6 +64,7 @@ export type UserCountAggregateOutputType = {
   updatedAt: number
   isPlatformAdmin: number
   isSupportStaff: number
+  supportAccess: number
   _all: number
 }
 
@@ -108,6 +109,7 @@ export type UserCountAggregateInputType = {
   updatedAt?: true
   isPlatformAdmin?: true
   isSupportStaff?: true
+  supportAccess?: true
   _all?: true
 }
 
@@ -195,6 +197,7 @@ export type UserGroupByOutputType = {
   updatedAt: Date
   isPlatformAdmin: boolean
   isSupportStaff: boolean
+  supportAccess: string[]
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -230,6 +233,7 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   isPlatformAdmin?: Prisma.BoolFilter<"User"> | boolean
   isSupportStaff?: Prisma.BoolFilter<"User"> | boolean
+  supportAccess?: Prisma.StringNullableListFilter<"User">
   sessions?: Prisma.SessionListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
@@ -251,6 +255,7 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   isPlatformAdmin?: Prisma.SortOrder
   isSupportStaff?: Prisma.SortOrder
+  supportAccess?: Prisma.SortOrder
   sessions?: Prisma.SessionOrderByRelationAggregateInput
   accounts?: Prisma.AccountOrderByRelationAggregateInput
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
@@ -275,6 +280,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   isPlatformAdmin?: Prisma.BoolFilter<"User"> | boolean
   isSupportStaff?: Prisma.BoolFilter<"User"> | boolean
+  supportAccess?: Prisma.StringNullableListFilter<"User">
   sessions?: Prisma.SessionListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
@@ -296,6 +302,7 @@ export type UserOrderByWithAggregationInput = {
   updatedAt?: Prisma.SortOrder
   isPlatformAdmin?: Prisma.SortOrder
   isSupportStaff?: Prisma.SortOrder
+  supportAccess?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -316,6 +323,7 @@ export type UserScalarWhereWithAggregatesInput = {
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   isPlatformAdmin?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   isSupportStaff?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  supportAccess?: Prisma.StringNullableListFilter<"User">
 }
 
 export type UserCreateInput = {
@@ -330,6 +338,7 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
@@ -351,6 +360,7 @@ export type UserUncheckedCreateInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
@@ -372,6 +382,7 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
@@ -393,6 +404,7 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -414,6 +426,7 @@ export type UserCreateManyInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
 }
 
 export type UserUpdateManyMutationInput = {
@@ -428,6 +441,7 @@ export type UserUpdateManyMutationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -442,6 +456,15 @@ export type UserUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -456,6 +479,7 @@ export type UserCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   isPlatformAdmin?: Prisma.SortOrder
   isSupportStaff?: Prisma.SortOrder
+  supportAccess?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -496,6 +520,10 @@ export type UserNullableScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput | null
 }
 
+export type UserCreatesupportAccessInput = {
+  set: string[]
+}
+
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
@@ -506,6 +534,11 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type NullableBoolFieldUpdateOperationsInput = {
   set?: boolean | null
+}
+
+export type UserUpdatesupportAccessInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type UserCreateNestedOneWithoutSessionsInput = {
@@ -624,6 +657,7 @@ export type UserCreateWithoutSessionsInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionCreateNestedManyWithoutClassTeacherInput
@@ -644,6 +678,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionUncheckedCreateNestedManyWithoutClassTeacherInput
@@ -680,6 +715,7 @@ export type UserUpdateWithoutSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUpdateManyWithoutClassTeacherNestedInput
@@ -700,6 +736,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUncheckedUpdateManyWithoutClassTeacherNestedInput
@@ -720,6 +757,7 @@ export type UserCreateWithoutAccountsInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionCreateNestedManyWithoutClassTeacherInput
@@ -740,6 +778,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionUncheckedCreateNestedManyWithoutClassTeacherInput
@@ -776,6 +815,7 @@ export type UserUpdateWithoutAccountsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUpdateManyWithoutClassTeacherNestedInput
@@ -796,6 +836,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUncheckedUpdateManyWithoutClassTeacherNestedInput
@@ -816,6 +857,7 @@ export type UserCreateWithoutMembershipsInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionCreateNestedManyWithoutClassTeacherInput
@@ -836,6 +878,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   classTeacherOf?: Prisma.SectionUncheckedCreateNestedManyWithoutClassTeacherInput
@@ -872,6 +915,7 @@ export type UserUpdateWithoutMembershipsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUpdateManyWithoutClassTeacherNestedInput
@@ -892,6 +936,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   classTeacherOf?: Prisma.SectionUncheckedUpdateManyWithoutClassTeacherNestedInput
@@ -912,6 +957,7 @@ export type UserCreateWithoutClassTeacherOfInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
@@ -932,6 +978,7 @@ export type UserUncheckedCreateWithoutClassTeacherOfInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
@@ -968,6 +1015,7 @@ export type UserUpdateWithoutClassTeacherOfInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
@@ -988,6 +1036,7 @@ export type UserUncheckedUpdateWithoutClassTeacherOfInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -1008,6 +1057,7 @@ export type UserCreateWithoutStudentRecordsInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
@@ -1028,6 +1078,7 @@ export type UserUncheckedCreateWithoutStudentRecordsInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
@@ -1064,6 +1115,7 @@ export type UserUpdateWithoutStudentRecordsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
@@ -1084,6 +1136,7 @@ export type UserUncheckedUpdateWithoutStudentRecordsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -1104,6 +1157,7 @@ export type UserCreateWithoutTeachesInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
@@ -1124,6 +1178,7 @@ export type UserUncheckedCreateWithoutTeachesInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
@@ -1160,6 +1215,7 @@ export type UserUpdateWithoutTeachesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
@@ -1180,6 +1236,7 @@ export type UserUncheckedUpdateWithoutTeachesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -1200,6 +1257,7 @@ export type UserCreateWithoutTeachesSlotsInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
@@ -1220,6 +1278,7 @@ export type UserUncheckedCreateWithoutTeachesSlotsInput = {
   updatedAt?: Date | string
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: Prisma.UserCreatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
@@ -1256,6 +1315,7 @@ export type UserUpdateWithoutTeachesSlotsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
@@ -1276,6 +1336,7 @@ export type UserUncheckedUpdateWithoutTeachesSlotsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPlatformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSupportStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  supportAccess?: Prisma.UserUpdatesupportAccessInput | string[]
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -1381,6 +1442,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: boolean
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
@@ -1403,6 +1465,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1417,6 +1480,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -1431,9 +1495,10 @@ export type UserSelectScalar = {
   updatedAt?: boolean
   isPlatformAdmin?: boolean
   isSupportStaff?: boolean
+  supportAccess?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "phoneNumber" | "phoneNumberVerified" | "createdAt" | "updatedAt" | "isPlatformAdmin" | "isSupportStaff", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "phoneNumber" | "phoneNumberVerified" | "createdAt" | "updatedAt" | "isPlatformAdmin" | "isSupportStaff" | "supportAccess", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
@@ -1470,6 +1535,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     updatedAt: Date
     isPlatformAdmin: boolean
     isSupportStaff: boolean
+    supportAccess: string[]
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1911,6 +1977,7 @@ export interface UserFieldRefs {
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly isPlatformAdmin: Prisma.FieldRef<"User", 'Boolean'>
   readonly isSupportStaff: Prisma.FieldRef<"User", 'Boolean'>
+  readonly supportAccess: Prisma.FieldRef<"User", 'String[]'>
 }
     
 

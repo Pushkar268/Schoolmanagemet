@@ -1,27 +1,25 @@
 # Status
 
-**Feature:** profile-and-support-team
+**Feature:** support-capabilities
 **Phase:** 6 Delivery Complete (awaiting PR review)
 
-| Phase            | State | Notes                                                                            |
-| ---------------- | ----- | -------------------------------------------------------------------------------- |
-| 0 Brainstorming  | Done  | specs/2026-12-21-profile-and-support-team-design.md (asked; recommended default) |
-| 1 Strategy       | Done  | decisions/cto, decisions/product-manager                                         |
-| 2 Design         | Done  | ADR-009                                                                          |
-| 3 Planning       | Done  | decisions/engineering-manager, decisions/senior-engineer                         |
-| 4 Implementation | Done  | decisions/sde, decisions/dba                                                     |
-| 5 Verification   | Done  | reviews/2026-12-21-profile-and-support-*                                         |
-| 6 Delivery       | Done  | decisions/devops, decisions/sre                                                  |
+| Phase            | State | Notes                                             |
+| ---------------- | ----- | ------------------------------------------------- |
+| 0 Brainstorming  | Done  | specs/2026-12-21-support-capabilities-design.md   |
+| 2 Design         | Done  | ADR-010                                           |
+| 4 Implementation | Done  | decisions/sde, decisions/dba                      |
+| 5 Verification   | Done  | reviews/2026-12-21-support-capabilities-review.md |
 
 ## Tasks
 
-- [x] Types, permissions, validation
-- [x] Migration, Prisma, auth field
-- [x] Guard, platform support-staff routes, PATCH /me
-- [x] Integration tests
-- [x] Web profile page and console support section
-- [x] Mobile profile screen
-- [x] Seed support users, README, reviews
+- [x] Capabilities in types, validation, migration
+- [x] Guard, PATCH route, /me
+- [x] Console ticks, Users panel for support, profile badge, seed
+- [x] Integration tests and checks
+
+## Earlier: profile and support team
+
+Delivered (PR 13).
 
 ## Earlier: super admin and school settings
 

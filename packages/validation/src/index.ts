@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SCHOOL_ROLES } from '@school/types';
+import { SCHOOL_ROLES, SUPPORT_CAPABILITIES } from '@school/types';
 import { phoneNumberSchema } from './phone.js';
 
 export { phoneNumberSchema } from './phone.js';
@@ -49,10 +49,23 @@ export const changePasswordSchema = z
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 
 /** POST /api/platform/support-staff: add someone to the support team. */
+/** What a support team member may do besides reading; no duplicates. */
+export const supportCapabilitiesSchema = z
+  .array(z.enum(SUPPORT_CAPABILITIES))
+  .max(SUPPORT_CAPABILITIES.length)
+  .transform((list) => SUPPORT_CAPABILITIES.filter((c) => list.includes(c)));
+
 export const addSupportStaffSchema = z.object({
   name: z.string().trim().min(2).max(200),
   email: z.email('Enter a valid email address'),
+  capabilities: supportCapabilitiesSchema.default([]),
 });
+
+/** PATCH /api/platform/support-staff/:userId: change what they can do. */
+export const updateSupportStaffSchema = z.object({
+  capabilities: supportCapabilitiesSchema,
+});
+export type UpdateSupportStaffInput = z.infer<typeof updateSupportStaffSchema>;
 export type AddSupportStaffInput = z.infer<typeof addSupportStaffSchema>;
 
 export const phoneSignInSchema = z.object({

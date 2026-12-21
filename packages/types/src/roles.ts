@@ -23,18 +23,76 @@ export type SchoolRole = (typeof SCHOOL_ROLES)[number];
 export const SUPER_ADMIN_ROLE = 'super_admin' as const;
 
 /**
- * The support team's role inside any active school they open (ADR-009).
- * Read-only. Comes from users.is_support_staff, never stored.
+ * What a support team member (ADR-009, ADR-010) can do inside a school, on
+ * top of reading everything. The super admin ticks these per person; they
+ * are stored in users.support_access.
+ */
+export const SUPPORT_CAPABILITIES = ['edit', 'delete', 'users'] as const;
+export type SupportCapability = (typeof SUPPORT_CAPABILITIES)[number];
+
+export const SUPPORT_CAPABILITY_LABELS: Record<SupportCapability, string> = {
+  edit: 'Add and edit records',
+  delete: 'Delete records',
+  users: 'Add users to schools',
+};
+
+/**
+ * The support team's roles inside any active school they open: `support`
+ * (read everything) always, plus one per capability. Never stored in
+ * memberships.
  */
 export const SUPPORT_ROLE = 'support' as const;
+export const SUPPORT_ROLES = [
+  'support',
+  'support_edit',
+  'support_delete',
+  'support_users',
+] as const;
+export type SupportRole = (typeof SUPPORT_ROLES)[number];
+
+export const SUPPORT_ROLE_FOR: Record<SupportCapability, SupportRole> = {
+  edit: 'support_edit',
+  delete: 'support_delete',
+  users: 'support_users',
+};
+
+export function isSupportCapability(
+  value: unknown,
+): value is SupportCapability {
+  return (
+    typeof value === 'string' &&
+    (SUPPORT_CAPABILITIES as readonly string[]).includes(value)
+  );
+}
+
+export function isSupportRole(value: unknown): value is SupportRole {
+  return (
+    typeof value === 'string' &&
+    (SUPPORT_ROLES as readonly string[]).includes(value)
+  );
+}
+
+/** The support roles a person acts with, from their stored capabilities. */
+export function supportRolesFor(
+  capabilities: readonly string[],
+): SupportRole[] {
+  return [
+    SUPPORT_ROLE,
+    ...SUPPORT_CAPABILITIES.filter((c) => capabilities.includes(c)).map(
+      (c) => SUPPORT_ROLE_FOR[c],
+    ),
+  ];
+}
 
 /** A role a person acts with at a school: a stored school role, super admin or support. */
-export type AccessRole =
-  SchoolRole | typeof SUPER_ADMIN_ROLE | typeof SUPPORT_ROLE;
+export type AccessRole = SchoolRole | typeof SUPER_ADMIN_ROLE | SupportRole;
 
 export const ROLE_LABELS: Record<AccessRole, string> = {
   super_admin: 'Super admin',
   support: 'Support team',
+  support_edit: 'Support: add and edit',
+  support_delete: 'Support: delete',
+  support_users: 'Support: add users',
   school_admin: 'School admin',
   principal: 'Principal',
   front_office: 'Front office',
