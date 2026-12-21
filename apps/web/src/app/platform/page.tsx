@@ -10,6 +10,7 @@ import type {
   SupportStaffDto,
 } from '@school/types';
 import { addSupportStaffSchema, createSchoolSchema } from '@school/validation';
+import { SchoolUsers } from '@/components/school-users';
 import { SignOutButton } from '@/components/sign-out-button';
 import {
   Badge,
@@ -266,6 +267,7 @@ function SchoolRow({
 }) {
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
+  const [showUsers, setShowUsers] = useState(false);
   const [typed, setTyped] = useState('');
   const [busy, setBusy] = useState(false);
   const suspended = school.status === 'suspended';
@@ -307,6 +309,12 @@ function SchoolRow({
           {canManage ? (
             <>
               <Button
+                variant={showUsers ? 'primary' : 'outline'}
+                onClick={() => setShowUsers(!showUsers)}
+              >
+                Users
+              </Button>
+              <Button
                 variant="outline"
                 onClick={() => onOpen(school.slug, '/settings')}
               >
@@ -342,6 +350,7 @@ function SchoolRow({
           ) : null}
         </div>
       </div>
+      {showUsers && canManage ? <SchoolUsers schoolSlug={school.slug} /> : null}
       {confirming ? (
         <div className="flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm">
           <p>

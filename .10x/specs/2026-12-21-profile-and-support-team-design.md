@@ -30,3 +30,7 @@ Forcing a password change on first sign-in with a temporary password, password r
 ## Testing
 
 Integration: profile read, name edit, password change (old password stops working, wrong current password rejected), OTP users have no password; support staff list schools, read school data, get 403 on every write, on platform changes and on support-team management; school staff get 403 on all support-team routes.
+
+## Added during the work: adding users from the console
+
+The user asked for "an option to add users on the super admin page". Each school row on the console has a **Users** button (super admin only) that lists the school's people and adds a person with any school role: staff by email (temporary password shown once), parents and students by mobile number. It reuses `GET|POST /api/school/members` with the school's header; the super admin already holds `users.manage` in every school, and the route already audits `membership.created`. No new API route.

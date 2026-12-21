@@ -208,6 +208,10 @@ describe('profile and support team', () => {
         .post('/school/admissions/enquiries')
         .send({})
         .expect(403);
+      await as('support')
+        .post('/school/members')
+        .send({ name: 'New Teacher', email: email('nt', S), role: 'teacher' })
+        .expect(403);
     });
 
     it('cannot open a suspended school', async () => {
@@ -259,6 +263,39 @@ describe('profile and support team', () => {
       );
       await as('support').get('/school/context').expect(403);
       await as('support').get('/platform/schools').expect(403);
+    });
+  });
+
+  describe('super admin console: adding users', () => {
+    it('adds a person with a role to a school the super admin is not in, audited', async () => {
+      const login = email('console-teacher', O);
+      const res = await as('super', O)
+        .post('/school/members')
+        .send({ name: 'Console Teacher', email: login, role: 'teacher' })
+        .expect(201);
+      expect(res.body.role).toBe('teacher');
+      expect(typeof res.body.temporaryPassword).toBe('string');
+      const members = (await as('super', O).get('/school/members').expect(200))
+        .body as { email: string | null; role: string }[];
+      expect(members).toContainEqual(
+        expect.objectContaining({ email: login, role: 'teacher' }),
+      );
+      const audit = await owner.auditLog.findFirst({
+        where: {
+          action: 'membership.created',
+          after: { path: ['userId'], equals: res.body.userId },
+        },
+      });
+      expect(audit).not.toBeNull();
+      // A person from another school cannot add users here.
+      await as('admin', O)
+        .post('/school/members')
+        .send({
+          name: 'Intruder',
+          email: email('intruder', O),
+          role: 'teacher',
+        })
+        .expect(403);
     });
   });
 });
