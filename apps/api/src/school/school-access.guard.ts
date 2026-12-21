@@ -10,6 +10,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import {
   SUPER_ADMIN_ROLE,
+  SUPPORT_ROLE,
   isSchoolRole,
   type AccessRole,
   permissionsForRoles,
@@ -57,6 +58,9 @@ export class SchoolAccessGuard implements CanActivate {
     // every permission. Their database client is still bound to this one
     // school: no Row-Level Security bypass.
     const isSuperAdmin = Boolean(user.isPlatformAdmin);
+    // The support team (ADR-009) opens every active school read-only, also
+    // through a client bound to this one school.
+    const isSupport = Boolean(user.isSupportStaff) && !isSuperAdmin;
     // The same answer for "no such school" and "not your school", so the
     // API does not reveal which schools exist.
     if (!school || (school.status !== 'active' && !isSuperAdmin)) {
@@ -72,6 +76,7 @@ export class SchoolAccessGuard implements CanActivate {
       .map((m) => m.role)
       .filter(isSchoolRole);
     if (isSuperAdmin) roles.unshift(SUPER_ADMIN_ROLE);
+    else if (isSupport) roles.unshift(SUPPORT_ROLE);
     if (roles.length === 0) {
       throw new ForbiddenException('You do not have access to this school');
     }

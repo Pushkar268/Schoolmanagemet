@@ -105,6 +105,7 @@ model User {
 
   // Our own fields
   isPlatformAdmin Boolean @default(false) @map("is_platform_admin")
+  isSupportStaff  Boolean @default(false) @map("is_support_staff")
 
   sessions       Session[]
   accounts       Account[]

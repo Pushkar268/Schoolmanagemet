@@ -19,6 +19,42 @@ export const emailSignInSchema = z.object({
 });
 export type EmailSignInInput = z.infer<typeof emailSignInSchema>;
 
+/** PATCH /api/me: what a person can change on their own profile. */
+export const updateProfileSchema = z.object({
+  name: z.string().trim().min(2, 'Enter your name').max(200),
+});
+export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
+
+/**
+ * Changing one's own password (Better Auth's change-password endpoint).
+ * The confirmation is checked here, in the form, on web and mobile.
+ */
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Enter your current password'),
+    newPassword: z
+      .string()
+      .min(8, 'New password must be at least 8 characters')
+      .max(128, 'New password must be at most 128 characters'),
+    confirmPassword: z.string(),
+  })
+  .refine((v) => v.newPassword === v.confirmPassword, {
+    message: 'The new passwords do not match',
+    path: ['confirmPassword'],
+  })
+  .refine((v) => v.newPassword !== v.currentPassword, {
+    message: 'Choose a password different from your current one',
+    path: ['newPassword'],
+  });
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+
+/** POST /api/platform/support-staff: add someone to the support team. */
+export const addSupportStaffSchema = z.object({
+  name: z.string().trim().min(2).max(200),
+  email: z.email('Enter a valid email address'),
+});
+export type AddSupportStaffInput = z.infer<typeof addSupportStaffSchema>;
+
 export const phoneSignInSchema = z.object({
   phoneNumber: phoneNumberSchema,
 });

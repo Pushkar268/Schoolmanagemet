@@ -96,3 +96,23 @@ describe('super admin and school policy (ADR-008)', () => {
     expect(hasPermission(['parent'], 'school.settings.read')).toBe(false);
   });
 });
+
+describe('support team (ADR-009)', () => {
+  it('reads every area school-wide and changes nothing', () => {
+    const granted = permissionsForRoles(['support']);
+    expect(granted.length).toBeGreaterThan(0);
+    expect(granted.every((p) => p.endsWith('.read'))).toBe(true);
+    expect(hasPermission(['support'], 'students.read')).toBe(true);
+    expect(hasPermission(['support'], 'fees.read')).toBe(true);
+    expect(scopeFor(['support'], 'students.read')).toBe('school');
+    for (const p of [
+      'students.manage',
+      'fees.collect',
+      'marks.enter',
+      'users.manage',
+      'records.delete',
+    ] as const) {
+      expect(hasPermission(['support'], p)).toBe(false);
+    }
+  });
+});

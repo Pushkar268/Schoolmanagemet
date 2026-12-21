@@ -7,7 +7,10 @@ import {
 } from '@nestjs/common';
 import type { AccessScope, ModuleKey, Permission } from '@school/types';
 import { SchoolAccessGuard } from '../school/school-access.guard.js';
-import { PlatformAdminGuard } from '../platform/platform-admin.guard.js';
+import {
+  ALLOW_SUPPORT,
+  PlatformAdminGuard,
+} from '../platform/platform-admin.guard.js';
 import type { AppRequest } from './request-context.js';
 
 export const IS_PUBLIC = 'isPublic';
@@ -38,8 +41,14 @@ export const SchoolRoute = (
     UseGuards(SchoolAccessGuard),
   );
 
-/** The route is for platform admins (the SaaS operator) only. */
+/**
+ * The route is for platform admins (the SaaS operator) only. On a single
+ * handler, `PlatformReadRoute()` also lets the support team in (ADR-009).
+ */
 export const PlatformRoute = () => UseGuards(PlatformAdminGuard);
+
+/** A read-only platform route the support team may also call (ADR-009). */
+export const PlatformReadRoute = () => SetMetadata(ALLOW_SUPPORT, true);
 
 export const CurrentUser = createParamDecorator(
   (_: unknown, ctx: ExecutionContext) =>

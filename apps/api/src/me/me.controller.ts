@@ -1,9 +1,21 @@
-import { Controller, Get, Inject } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  Inject,
+  Patch,
+} from '@nestjs/common';
 import { isSchoolRole, type MeResponse, type SchoolRole } from '@school/types';
+import { updateProfileSchema } from '@school/validation';
 import type { AuthUser } from '../auth/auth.js';
 import { CurrentUser } from '../common/decorators.js';
 import { PrismaService } from '../database/prisma.service.js';
 
+/**
+ * The signed-in person's own profile. Password changes go to Better Auth's
+ * POST /api/auth/change-password, which checks the current password.
+ */
 @Controller('me')
 export class MeController {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
@@ -34,6 +46,11 @@ export class MeController {
       bySchool.set(row.school.id, entry);
     }
 
+    const credential = await this.prisma.account.findFirst({
+      where: { userId: user.id, providerId: 'credential' },
+      select: { id: true },
+    });
+
     return {
       user: {
         id: user.id,
@@ -43,8 +60,26 @@ export class MeController {
           (user as AuthUser & { phoneNumber?: string | null }).phoneNumber ??
           null,
         isPlatformAdmin: Boolean(user.isPlatformAdmin),
+        isSupportStaff: Boolean(user.isSupportStaff),
+        hasPassword: Boolean(credential),
       },
       memberships: [...bySchool.values()],
     };
+  }
+
+  /** Changes the person's own name. Email and mobile are the school's to change. */
+  @Patch()
+  async update(
+    @CurrentUser() user: AuthUser,
+    @Body() body: unknown,
+  ): Promise<{ name: string }> {
+    const parsed = updateProfileSchema.safeParse(body);
+    if (!parsed.success) throw new BadRequestException(parsed.error.issues);
+    const updated = await this.prisma.user.update({
+      where: { id: user.id },
+      data: { name: parsed.data.name },
+      select: { name: true },
+    });
+    return updated;
   }
 }
