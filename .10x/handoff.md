@@ -2,6 +2,15 @@
 
 ## Current
 
+From: DevOps + SRE -> reviewer (profile-and-support-team)
+
+- Ready for review (ADR-009). One additive migration (`users.is_support_staff`).
+- Support staff: read-only `support` role in every active school; managed by the super admin in the console. Seeded `support1@school.dev`, `support2@school.dev`.
+- Profile: web `/profile`, mobile Profile screen; password change via Better Auth.
+- Reviews: `reviews/2026-12-21-profile-and-support-*`. Tech debt in `decisions/sde/profile-and-support-team.md`.
+
+## Before that (super admin)
+
 From: DevOps + SRE -> reviewer (super-admin-and-school-settings)
 
 - Ready for review (ADR-008). One additive migration. First super admin: `pnpm --filter api super-admin:create`.

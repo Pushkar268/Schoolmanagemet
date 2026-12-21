@@ -58,13 +58,24 @@ export default function DashboardPage() {
           <nav className="flex items-center gap-2 text-sm">
             <Link
               href={
-                ctx.roles.includes('super_admin') ? '/platform' : '/schools'
+                ctx.roles.includes('super_admin') ||
+                ctx.roles.includes('support')
+                  ? '/platform'
+                  : '/schools'
               }
               className="rounded-lg px-3 py-2 text-brand hover:bg-brand/5"
             >
               {ctx.roles.includes('super_admin')
                 ? 'Super admin console'
-                : 'Switch school'}
+                : ctx.roles.includes('support')
+                  ? 'Support console'
+                  : 'Switch school'}
+            </Link>
+            <Link
+              href="/profile"
+              className="rounded-lg px-3 py-2 text-brand hover:bg-brand/5"
+            >
+              My profile
             </Link>
             <SignOutButton />
           </nav>

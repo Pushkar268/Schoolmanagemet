@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  changePasswordSchema,
+  updateProfileSchema,
   addMemberSchema,
   phoneNumberSchema,
   schoolSlugSchema,
@@ -48,5 +50,39 @@ describe('addMemberSchema', () => {
         phoneNumber: '9876543210',
       }).success,
     ).toBe(false);
+  });
+});
+
+describe('profile schemas', () => {
+  it('checks the new password is typed twice and differs', () => {
+    const ok = {
+      currentPassword: 'old-password',
+      newPassword: 'new-password',
+      confirmPassword: 'new-password',
+    };
+    expect(changePasswordSchema.safeParse(ok).success).toBe(true);
+    expect(
+      changePasswordSchema.safeParse({ ...ok, confirmPassword: 'other-one' })
+        .success,
+    ).toBe(false);
+    expect(
+      changePasswordSchema.safeParse({
+        ...ok,
+        newPassword: 'old-password',
+        confirmPassword: 'old-password',
+      }).success,
+    ).toBe(false);
+    expect(
+      changePasswordSchema.safeParse({
+        ...ok,
+        newPassword: 'short',
+        confirmPassword: 'short',
+      }).success,
+    ).toBe(false);
+  });
+
+  it('trims the name and needs two characters', () => {
+    expect(updateProfileSchema.parse({ name: '  Asha  ' }).name).toBe('Asha');
+    expect(updateProfileSchema.safeParse({ name: 'A' }).success).toBe(false);
   });
 });

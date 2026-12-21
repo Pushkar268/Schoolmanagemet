@@ -38,6 +38,12 @@ export function createAuth(
           defaultValue: false,
           input: false,
         },
+        // The operator's support team (ADR-009). Never settable by sign-in.
+        isSupportStaff: {
+          type: 'boolean',
+          defaultValue: false,
+          input: false,
+        },
       },
     },
     emailAndPassword: {

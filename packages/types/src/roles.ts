@@ -22,11 +22,19 @@ export type SchoolRole = (typeof SCHOOL_ROLES)[number];
 /** The super admin's role inside any school they open. Never stored. */
 export const SUPER_ADMIN_ROLE = 'super_admin' as const;
 
-/** A role a person acts with at a school: a stored school role or super admin. */
-export type AccessRole = SchoolRole | typeof SUPER_ADMIN_ROLE;
+/**
+ * The support team's role inside any active school they open (ADR-009).
+ * Read-only. Comes from users.is_support_staff, never stored.
+ */
+export const SUPPORT_ROLE = 'support' as const;
+
+/** A role a person acts with at a school: a stored school role, super admin or support. */
+export type AccessRole =
+  SchoolRole | typeof SUPER_ADMIN_ROLE | typeof SUPPORT_ROLE;
 
 export const ROLE_LABELS: Record<AccessRole, string> = {
   super_admin: 'Super admin',
+  support: 'Support team',
   school_admin: 'School admin',
   principal: 'Principal',
   front_office: 'Front office',

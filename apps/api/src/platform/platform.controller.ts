@@ -21,7 +21,7 @@ import {
 } from '@school/validation';
 import { parseId } from '../common/http.js';
 import { AuditService } from '../audit/audit.service.js';
-import { PlatformRoute } from '../common/decorators.js';
+import { PlatformReadRoute, PlatformRoute } from '../common/decorators.js';
 import type { AppRequest } from '../common/request-context.js';
 import { PrismaService } from '../database/prisma.service.js';
 import { findOrCreateEmailUser } from '../users/accounts.js';
@@ -38,7 +38,9 @@ export class PlatformController {
     @Inject(AuditService) private readonly audit: AuditService,
   ) {}
 
+  /** Also open to the support team (ADR-009): they open schools to help. */
   @Get('schools')
+  @PlatformReadRoute()
   async listSchools(@Req() request: AppRequest): Promise<PlatformSchoolDto[]> {
     const schools = await this.prisma.school.findMany({
       orderBy: { createdAt: 'desc' },

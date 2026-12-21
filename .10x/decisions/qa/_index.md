@@ -1,3 +1,3 @@
 # QA
 
-Active features: `foundation-skeleton`, `admissions-and-records`, `fees-and-payments`, `academics`, `super-admin-and-school-settings`
+Active features: `foundation-skeleton`, `admissions-and-records`, `fees-and-payments`, `academics`, `super-admin-and-school-settings`, `profile-and-support-team`

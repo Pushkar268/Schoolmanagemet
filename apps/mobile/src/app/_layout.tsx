@@ -28,6 +28,7 @@ export default function RootLayout() {
         <Stack.Screen name="attendance" options={{ title: 'Attendance' }} />
         <Stack.Screen name="timetable" options={{ title: 'Timetable' }} />
         <Stack.Screen name="results" options={{ title: 'Results' }} />
+        <Stack.Screen name="profile" options={{ title: 'My profile' }} />
       </Stack>
     </>
   );

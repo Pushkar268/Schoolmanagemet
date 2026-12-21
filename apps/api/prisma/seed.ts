@@ -34,6 +34,11 @@ const families: { role: SchoolRole; name: string; phoneNumber: string }[] = [
   { role: 'student', name: 'Arjun Nair', phoneNumber: '+919800000002' },
 ];
 
+const supportTeam = [
+  { name: 'Sunita Rao', email: 'support1@school.dev' },
+  { name: 'Kabir Mehta', email: 'support2@school.dev' },
+];
+
 async function main() {
   if (process.env.NODE_ENV === 'production') {
     throw new Error('Refusing to seed a production database');
@@ -52,6 +57,18 @@ async function main() {
       where: { id: platformAdmin.id },
       data: { isPlatformAdmin: true },
     });
+
+    // The operator's support team (ADR-009): read-only in every school.
+    for (const person of supportTeam) {
+      const user = await findOrCreateEmailUser(prisma, {
+        ...person,
+        password: DEV_PASSWORD,
+      });
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { isSupportStaff: true },
+      });
+    }
 
     const school = await prisma.school.upsert({
       where: { slug: DEMO_SCHOOL_SLUG },
@@ -106,7 +123,8 @@ async function main() {
     await seedAcademics(db, school.id, people);
 
     console.log(`Seeded school "${school.name}" (slug: ${school.slug}).`);
-    console.log(`Staff and super admin password: ${DEV_PASSWORD}`);
+    console.log(`Support team: ${supportTeam.map((p) => p.email).join(', ')}`);
+    console.log(`Staff, super admin and support password: ${DEV_PASSWORD}`);
   } finally {
     await prisma.$disconnect();
   }

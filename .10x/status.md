@@ -1,25 +1,31 @@
 # Status
 
-**Feature:** super-admin-and-school-settings
+**Feature:** profile-and-support-team
 **Phase:** 6 Delivery Complete (awaiting PR review)
 
-| Phase            | State | Notes                                                                        |
-| ---------------- | ----- | ---------------------------------------------------------------------------- |
-| 0 Brainstorming  | Done  | specs/2026-12-20-super-admin-and-school-settings-design.md (defaults chosen) |
-| 1 Strategy       | Done  | decisions/cto, decisions/product-manager                                     |
-| 2 Design         | Done  | ADR-008                                                                      |
-| 3 Planning       | Done  | decisions/engineering-manager, decisions/senior-engineer                     |
-| 4 Implementation | Done  | decisions/sde, decisions/dba                                                 |
-| 5 Verification   | Done  | reviews/2026-12-20-super-admin-and-settings-*                                |
-| 6 Delivery       | Done  | decisions/devops, decisions/sre                                              |
+| Phase            | State | Notes                                                                            |
+| ---------------- | ----- | -------------------------------------------------------------------------------- |
+| 0 Brainstorming  | Done  | specs/2026-12-21-profile-and-support-team-design.md (asked; recommended default) |
+| 1 Strategy       | Done  | decisions/cto, decisions/product-manager                                         |
+| 2 Design         | Done  | ADR-009                                                                          |
+| 3 Planning       | Done  | decisions/engineering-manager, decisions/senior-engineer                         |
+| 4 Implementation | Done  | decisions/sde, decisions/dba                                                     |
+| 5 Verification   | Done  | reviews/2026-12-21-profile-and-support-*                                         |
+| 6 Delivery       | Done  | decisions/devops, decisions/sre                                                  |
 
 ## Tasks
 
-- [x] Types, permissions, settings validation
-- [x] school_settings migration with RLS
-- [x] Guard super admin, delete routes, settings and platform APIs, enforcement
-- [x] Web console and settings page
-- [x] Integration tests and checks
+- [x] Types, permissions, validation
+- [x] Migration, Prisma, auth field
+- [x] Guard, platform support-staff routes, PATCH /me
+- [x] Integration tests
+- [x] Web profile page and console support section
+- [x] Mobile profile screen
+- [x] Seed support users, README, reviews
+
+## Earlier: super admin and school settings
+
+Delivered (PR 12).
 
 ## Earlier: academics
 

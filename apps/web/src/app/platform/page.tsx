@@ -2,8 +2,15 @@
 
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import type { MeResponse, PlatformSchoolDto } from '@school/types';
-import { createSchoolSchema } from '@school/validation';
+import Link from 'next/link';
+import type {
+  AddSupportStaffResponse,
+  MeResponse,
+  PlatformSchoolDto,
+  SupportStaffDto,
+} from '@school/types';
+import { addSupportStaffSchema, createSchoolSchema } from '@school/validation';
+import { SchoolUsers } from '@/components/school-users';
 import { SignOutButton } from '@/components/sign-out-button';
 import {
   Badge,
@@ -24,7 +31,8 @@ interface Created {
 
 /**
  * Super admin console (ADR-008): create schools, open any school with full
- * access, suspend or reactivate, and delete.
+ * access, suspend or reactivate, delete, and manage the support team. The
+ * support team (ADR-009) sees it read-only: the schools list and Open.
  */
 export default function PlatformPage() {
   const router = useRouter();
@@ -42,7 +50,7 @@ export default function PlatformPage() {
   useEffect(() => {
     apiFetch<MeResponse>('/me')
       .then((data) => {
-        if (!data.user.isPlatformAdmin) {
+        if (!data.user.isPlatformAdmin && !data.user.isSupportStaff) {
           router.replace('/schools');
           return;
         }
@@ -55,6 +63,8 @@ export default function PlatformPage() {
       });
   }, [router, load]);
 
+  const isAdmin = Boolean(me?.user.isPlatformAdmin);
+
   function open(slug: string, path = '/dashboard') {
     setSelectedSchool(slug);
     router.push(path);
@@ -65,17 +75,29 @@ export default function PlatformPage() {
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4">
           <div>
-            <p className="font-semibold">Super admin console</p>
+            <p className="font-semibold">
+              {me && !isAdmin ? 'Support console' : 'Super admin console'}
+            </p>
             <p className="text-sm text-muted">
-              {me ? `${me.user.name} · full access to every school` : ' '}
+              {me
+                ? `${me.user.name} · ${isAdmin ? 'full access to every school' : 'read-only access to every active school'}`
+                : ' '}
             </p>
           </div>
-          <SignOutButton />
+          <div className="flex items-center gap-1 text-sm">
+            <Link
+              href="/profile"
+              className="rounded-lg px-3 py-2 text-brand hover:bg-brand/5"
+            >
+              My profile
+            </Link>
+            <SignOutButton />
+          </div>
         </div>
       </header>
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
         <ErrorText>{error}</ErrorText>
-        {me ? (
+        {isAdmin ? (
           <CreateSchool
             onCreated={(c) => {
               setCreated(c);
@@ -127,12 +149,14 @@ export default function PlatformPage() {
                     school={s}
                     onOpen={open}
                     onChanged={load}
+                    canManage={isAdmin}
                   />
                 ))}
               </ul>
             )}
           </Card>
         ) : null}
+        {isAdmin ? <SupportTeam /> : null}
       </main>
     </div>
   );
@@ -233,13 +257,17 @@ function SchoolRow({
   school,
   onOpen,
   onChanged,
+  canManage,
 }: {
   school: PlatformSchoolDto;
   onOpen: (slug: string, path?: string) => void;
   onChanged: () => void;
+  /** Super admin only; the support team just opens schools. */
+  canManage: boolean;
 }) {
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
+  const [showUsers, setShowUsers] = useState(false);
   const [typed, setTyped] = useState('');
   const [busy, setBusy] = useState(false);
   const suspended = school.status === 'suspended';
@@ -271,43 +299,58 @@ function SchoolRow({
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => onOpen(school.slug)}>
-            Open
-          </Button>
           <Button
             variant="outline"
-            onClick={() => onOpen(school.slug, '/settings')}
+            disabled={!canManage && suspended}
+            onClick={() => onOpen(school.slug)}
           >
-            Settings
+            Open
           </Button>
-          <Button
-            variant="ghost"
-            disabled={busy}
-            onClick={() =>
-              act(() =>
-                apiFetch(`/platform/schools/${school.id}`, {
-                  method: 'PATCH',
-                  body: JSON.stringify({
-                    status: suspended ? 'active' : 'suspended',
-                  }),
-                }),
-              )
-            }
-          >
-            {suspended ? 'Reactivate' : 'Suspend'}
-          </Button>
-          <Button
-            variant="danger"
-            disabled={busy}
-            onClick={() => {
-              setConfirming(!confirming);
-              setTyped('');
-            }}
-          >
-            Delete
-          </Button>
+          {canManage ? (
+            <>
+              <Button
+                variant={showUsers ? 'primary' : 'outline'}
+                onClick={() => setShowUsers(!showUsers)}
+              >
+                Users
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => onOpen(school.slug, '/settings')}
+              >
+                Settings
+              </Button>
+              <Button
+                variant="ghost"
+                disabled={busy}
+                onClick={() =>
+                  act(() =>
+                    apiFetch(`/platform/schools/${school.id}`, {
+                      method: 'PATCH',
+                      body: JSON.stringify({
+                        status: suspended ? 'active' : 'suspended',
+                      }),
+                    }),
+                  )
+                }
+              >
+                {suspended ? 'Reactivate' : 'Suspend'}
+              </Button>
+              <Button
+                variant="danger"
+                disabled={busy}
+                onClick={() => {
+                  setConfirming(!confirming);
+                  setTyped('');
+                }}
+              >
+                Delete
+              </Button>
+            </>
+          ) : null}
         </div>
       </div>
+      {showUsers && canManage ? <SchoolUsers schoolSlug={school.slug} /> : null}
       {confirming ? (
         <div className="flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm">
           <p>
@@ -343,5 +386,128 @@ function SchoolRow({
       ) : null}
       <ErrorText>{error}</ErrorText>
     </li>
+  );
+}
+
+/** The support team (ADR-009): add by email, remove access. Super admin only. */
+function SupportTeam() {
+  const [staff, setStaff] = useState<SupportStaffDto[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [added, setAdded] = useState<AddSupportStaffResponse | null>(null);
+
+  const load = useCallback(() => {
+    apiFetch<SupportStaffDto[]>('/platform/support-staff')
+      .then(setStaff)
+      .catch((e: unknown) => setError(errorMessage(e)));
+  }, []);
+  useEffect(load, [load]);
+
+  async function add(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError(null);
+    setAdded(null);
+    const form = e.currentTarget;
+    const parsed = addSupportStaffSchema.safeParse(
+      Object.fromEntries(new FormData(form)),
+    );
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? 'Check the form');
+      return;
+    }
+    setBusy(true);
+    try {
+      const res = await apiFetch<AddSupportStaffResponse>(
+        '/platform/support-staff',
+        { method: 'POST', body: JSON.stringify(parsed.data) },
+      );
+      setAdded(res);
+      form.reset();
+      load();
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function remove(person: SupportStaffDto) {
+    setError(null);
+    setBusy(true);
+    try {
+      await apiFetch(`/platform/support-staff/${person.userId}`, {
+        method: 'DELETE',
+      });
+      if (added?.userId === person.userId) setAdded(null);
+      load();
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card>
+      <SectionTitle>Support team</SectionTitle>
+      <p className="mb-4 text-sm text-muted">
+        Support staff can open any active school and see everything, but cannot
+        change or delete anything.
+      </p>
+      <form onSubmit={add} className="grid gap-4 sm:grid-cols-[1fr_1fr_auto]">
+        <Field label="Name" name="name" required />
+        <Field label="Email" name="email" type="email" required />
+        <div className="flex items-end">
+          <Button type="submit" disabled={busy}>
+            Add to support team
+          </Button>
+        </div>
+      </form>
+      <div className="mt-2">
+        <ErrorText>{error}</ErrorText>
+      </div>
+      {added ? (
+        <p className="mt-3 rounded-lg bg-green-50 p-3 text-sm">
+          {added.name} is on the support team.{' '}
+          {added.temporaryPassword ? (
+            <>
+              Temporary password{' '}
+              <code className="rounded bg-white px-1">
+                {added.temporaryPassword}
+              </code>{' '}
+              (shown once; they can change it on My profile).
+            </>
+          ) : (
+            'They sign in with their existing password.'
+          )}
+        </p>
+      ) : null}
+      {staff === null ? (
+        <p className="mt-4 text-sm text-muted">Loading…</p>
+      ) : staff.length === 0 ? (
+        <p className="mt-4 text-sm text-muted">Nobody on the team yet.</p>
+      ) : (
+        <ul className="mt-4 divide-y divide-line">
+          {staff.map((person) => (
+            <li
+              key={person.userId}
+              className="flex flex-wrap items-center justify-between gap-3 py-3"
+            >
+              <div>
+                <p className="font-medium">{person.name}</p>
+                <p className="text-sm text-muted">{person.email}</p>
+              </div>
+              <Button
+                variant="ghost"
+                disabled={busy}
+                onClick={() => remove(person)}
+              >
+                Remove access
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
   );
 }

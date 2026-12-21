@@ -79,18 +79,23 @@ This builds the production images for the API and web app (`Dockerfile`), migrat
 
 Open http://localhost:3000. Staff password: `Password123!`
 
-| Role         | Sign in                                   |
-| ------------ | ----------------------------------------- |
-| School admin | `admin@demo.school`                       |
-| Principal    | `principal@demo.school`                   |
-| Front office | `frontoffice@demo.school`                 |
-| Back office  | `accounts@demo.school`                    |
-| Teacher      | `teacher@demo.school`                     |
-| Super admin  | `platform@school.dev`                     |
-| Parent       | `9800000001`, code printed in the API log |
-| Student      | `9800000002`, code printed in the API log |
+| Role         | Sign in                                      |
+| ------------ | -------------------------------------------- |
+| School admin | `admin@demo.school`                          |
+| Principal    | `principal@demo.school`                      |
+| Front office | `frontoffice@demo.school`                    |
+| Back office  | `accounts@demo.school`                       |
+| Teacher      | `teacher@demo.school`                        |
+| Super admin  | `platform@school.dev`                        |
+| Support team | `support1@school.dev`, `support2@school.dev` |
+| Parent       | `9800000001`, code printed in the API log    |
+| Student      | `9800000002`, code printed in the API log    |
 
 The super admin lands on the console at `/platform`. To make a super admin on any database: `pnpm --filter api super-admin:create you@example.com "Your Name"` (prints a temporary password for a new sign-in).
+
+The support team opens the same console read-only: they can open any active school and see everything, but cannot change or delete anything. The super admin adds and removes support staff in the console's **Support team** section.
+
+Everyone has **My profile** (`/profile` on the web, in the mobile app's menu) to change their name and, for password sign-ins, their password. Changing the password signs out their other devices.
 
 Each school's own policy (Front office, Administration, Academics) is at `/settings` inside the school.
 

@@ -7,4 +7,4 @@
 - Use `@Inject(Token)` in constructors (esbuild/tsx have no decorator metadata).
 - Amounts in integer paise (from phase 2).
 
-Active features: `foundation-skeleton`, `admissions-and-records`, `fees-and-payments`, `academics`, `super-admin-and-school-settings`
+Active features: `foundation-skeleton`, `admissions-and-records`, `fees-and-payments`, `academics`, `super-admin-and-school-settings`, `profile-and-support-team`

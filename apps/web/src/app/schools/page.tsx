@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ROLE_LABELS, type MeResponse } from '@school/types';
@@ -16,8 +17,8 @@ export default function SchoolsPage() {
   useEffect(() => {
     apiFetch<MeResponse>('/me')
       .then((data) => {
-        // Super admins pick a school from their console.
-        if (data.user.isPlatformAdmin) {
+        // Super admins and the support team pick a school from the console.
+        if (data.user.isPlatformAdmin || data.user.isSupportStaff) {
           router.replace('/platform');
           return;
         }
@@ -43,7 +44,15 @@ export default function SchoolsPage() {
     <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-6 px-4 py-12">
       <header className="flex items-center justify-between">
         <h1 className="text-xl font-semibold">Choose a school</h1>
-        <SignOutButton />
+        <div className="flex items-center gap-1 text-sm">
+          <Link
+            href="/profile"
+            className="rounded-lg px-3 py-2 text-brand hover:bg-brand/5"
+          >
+            My profile
+          </Link>
+          <SignOutButton />
+        </div>
       </header>
       {error ? <p className="text-danger">{error}</p> : null}
       {!me && !error ? <p className="text-muted">Loading…</p> : null}
