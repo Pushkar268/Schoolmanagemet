@@ -4,7 +4,7 @@ import {
   phoneNumberSchema,
 } from '@school/validation';
 import { appName } from '@school/ui';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import {
@@ -24,6 +24,7 @@ import { authClient } from '@/lib/auth-client';
  */
 export default function SignIn() {
   const [mode, setMode] = useState<'phone' | 'staff'>('phone');
+  const { reason } = useLocalSearchParams<{ reason?: string }>();
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
@@ -35,6 +36,14 @@ export default function SignIn() {
       >
         <Screen>
           <Title>{appName}</Title>
+          {reason === 'idle' ? (
+            <Muted>You were signed out after 2 minutes without activity.</Muted>
+          ) : reason === 'away' ? (
+            <Muted>
+              You were signed out because the phone was locked or the app was in
+              the background.
+            </Muted>
+          ) : null}
           <Card>{mode === 'phone' ? <PhoneSignIn /> : <StaffSignIn />}</Card>
           <Button
             variant="ghost"

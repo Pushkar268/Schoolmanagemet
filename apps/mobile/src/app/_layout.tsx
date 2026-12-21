@@ -1,10 +1,14 @@
 import { colors } from '@school/ui';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { View } from 'react-native';
+import { useAutoSignOut } from '@/lib/use-auto-sign-out';
 
 export default function RootLayout() {
+  // Idle and locked-phone sign-out for every role (ADR-011).
+  const onTouch = useAutoSignOut();
   return (
-    <>
+    <View style={{ flex: 1 }} onTouchStart={onTouch}>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -30,6 +34,6 @@ export default function RootLayout() {
         <Stack.Screen name="results" options={{ title: 'Results' }} />
         <Stack.Screen name="profile" options={{ title: 'My profile' }} />
       </Stack>
-    </>
+    </View>
   );
 }

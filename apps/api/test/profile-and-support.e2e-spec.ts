@@ -110,8 +110,6 @@ describe('profile and support team', () => {
         .send({ currentPassword: 'wrong-password', newPassword: 'N3w-pass!' })
         .expect((r) => expect(r.status).toBeGreaterThanOrEqual(400));
 
-      // A second device, signed in before the change.
-      const otherDevice = await signInWithEmail(app, login);
       const res = await as('admin')
         .post('/auth/change-password')
         .send({
@@ -128,11 +126,38 @@ describe('profile and support team', () => {
         .set('Origin', ORIGIN)
         .send({ email: login, password: PASSWORD })
         .expect(401);
-      await signInWithEmail(app, login, 'N3w-pass!');
-      await request(server())
-        .get('/api/me')
-        .set('Cookie', otherDevice)
-        .expect(401);
+      const before = cookies.admin;
+      cookies.admin = await signInWithEmail(app, login, 'N3w-pass!');
+      await request(server()).get('/api/me').set('Cookie', before).expect(401);
+    });
+  });
+
+  describe('one sign-in per person (ADR-011)', () => {
+    it('a new staff sign-in ends the earlier one', async () => {
+      const first = cookies.teacher!;
+      await request(server()).get('/api/me').set('Cookie', first).expect(200);
+      cookies.teacher = await signInWithEmail(app, email('teacher', S));
+      await request(server()).get('/api/me').set('Cookie', first).expect(401);
+      await as('teacher').get('/me').expect(200);
+    });
+
+    it('a new one-time-code sign-in ends the earlier one', async () => {
+      const first = cookies.parent!;
+      cookies.parent = await signInWithPhone(app, otp, parentPhone);
+      await request(server()).get('/api/me').set('Cookie', first).expect(401);
+      await as('parent').get('/me').expect(200);
+    });
+
+    it('a session ends after the idle limit without use', async () => {
+      const user = await owner.user.findUniqueOrThrow({
+        where: { email: email('teacher', S) },
+      });
+      await owner.session.updateMany({
+        where: { userId: user.id },
+        data: { expiresAt: new Date(Date.now() - 1000) },
+      });
+      await as('teacher').get('/me').expect(401);
+      cookies.teacher = await signInWithEmail(app, email('teacher', S));
     });
   });
 

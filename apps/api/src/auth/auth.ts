@@ -2,6 +2,7 @@ import { expo } from '@better-auth/expo';
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { bearer, phoneNumber } from 'better-auth/plugins';
+import { SESSION_POLICY } from '@school/types';
 import { phoneNumberSchema } from '@school/validation';
 import type { AppConfig } from '../config.js';
 import type { PrismaClient } from '../generated/prisma/client.js';
@@ -14,6 +15,9 @@ import type { OtpSender } from './otp-sender.js';
  * - Parents and students sign in with their mobile number and a one-time code.
  * - Nobody can sign themselves up: schools add people (see SchoolController),
  *   and a one-time code is only sent to numbers a school has registered.
+ * - One active sign-in per person, for every role (ADR-011): a new session
+ *   ends all of that person's other sessions. A session also ends after
+ *   30 minutes without use.
  * - The web app uses secure cookies; the mobile app keeps its session token
  *   in the device's secure storage (expo plugin) and sends it as a bearer
  *   token.
@@ -52,8 +56,22 @@ export function createAuth(
       minPasswordLength: 8,
     },
     session: {
-      expiresIn: 60 * 60 * 24 * 30, // 30 days
-      updateAge: 60 * 60 * 24, // refresh once a day of use
+      // Ends after 30 minutes without a request; each use within that time
+      // pushes the end forward (refreshed at most every 5 minutes).
+      expiresIn: SESSION_POLICY.SESSION_IDLE_SECONDS,
+      updateAge: SESSION_POLICY.SESSION_REFRESH_SECONDS,
+    },
+    databaseHooks: {
+      session: {
+        create: {
+          // One active sign-in per person (ADR-011): the newest wins.
+          after: async (session) => {
+            await prisma.session.deleteMany({
+              where: { userId: session.userId, id: { not: session.id } },
+            });
+          },
+        },
+      },
     },
     advanced: {
       useSecureCookies: config.NODE_ENV === 'production',

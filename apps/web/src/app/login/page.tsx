@@ -1,7 +1,12 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from 'react';
 import { appName } from '@school/ui';
 import {
   emailSignInSchema,
@@ -9,13 +14,31 @@ import {
   phoneNumberSchema,
 } from '@school/validation';
 import { Button, Card, ErrorText, Field } from '@/components/ui';
+import { SIGNED_OUT_REASON, resetActivity } from '@/components/auto-sign-out';
 import { LoginBackdrop } from '@/components/login-backdrop';
 import { authClient } from '@/lib/auth-client';
 
 type Mode = 'staff' | 'family';
 
+const noSubscription = () => () => {};
+
 export default function LoginPage() {
   const [mode, setMode] = useState<Mode>('staff');
+  const reason = useSyncExternalStore(
+    noSubscription,
+    () => window.sessionStorage.getItem(SIGNED_OUT_REASON),
+    () => null,
+  );
+  const notice =
+    reason === 'idle'
+      ? 'You were signed out after 2 minutes without activity.'
+      : reason === 'away'
+        ? 'You were signed out because the screen was locked or the app was out of sight.'
+        : null;
+
+  // A fresh start for the 2-minute idle and screen-lock rules (ADR-011).
+  useEffect(() => resetActivity(), []);
+
   return (
     <main className="relative isolate flex flex-1 flex-col">
       <LoginBackdrop />
@@ -24,6 +47,14 @@ export default function LoginPage() {
           <h1 className="text-2xl font-semibold">{appName}</h1>
           <p className="mt-1 text-sm text-blue-100">Sign in to your school</p>
         </div>
+        {notice ? (
+          <p
+            role="status"
+            className="rounded-lg bg-white/90 px-4 py-3 text-center text-sm text-ink"
+          >
+            {notice}
+          </p>
+        ) : null}
         <Card className="shadow-xl shadow-blue-950/30">
           <div
             role="tablist"

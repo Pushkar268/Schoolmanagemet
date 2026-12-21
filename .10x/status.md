@@ -1,21 +1,26 @@
 # Status
 
-**Feature:** support-capabilities
+**Feature:** session-security
 **Phase:** 6 Delivery Complete (awaiting PR review)
 
-| Phase            | State | Notes                                             |
-| ---------------- | ----- | ------------------------------------------------- |
-| 0 Brainstorming  | Done  | specs/2026-12-21-support-capabilities-design.md   |
-| 2 Design         | Done  | ADR-010                                           |
-| 4 Implementation | Done  | decisions/sde, decisions/dba                      |
-| 5 Verification   | Done  | reviews/2026-12-21-support-capabilities-review.md |
+| Phase            | State | Notes                                       |
+| ---------------- | ----- | ------------------------------------------- |
+| 0 Brainstorming  | Done  | specs/2026-12-21-session-security-design.md |
+| 2 Design         | Done  | ADR-011                                     |
+| 4 Implementation | Done  | decisions/sde                               |
+| 5 Verification   | Done  | decisions/qa, decisions/security            |
 
 ## Tasks
 
-- [x] Capabilities in types, validation, migration
-- [x] Guard, PATCH route, /me
-- [x] Console ticks, Users panel for support, profile badge, seed
-- [x] Integration tests and checks
+- [x] One active sign-in per person
+- [x] Server idle expiry
+- [x] Web idle and lock sign-out
+- [x] Mobile idle and lock sign-out
+- [x] Tests and checks
+
+## Earlier: support capabilities
+
+Delivered (PR 14).
 
 ## Earlier: profile and support team
 
