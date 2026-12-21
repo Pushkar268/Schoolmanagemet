@@ -1,18 +1,21 @@
 # Status
 
-**Feature:** password-reset-and-avatar
+**Feature:** console-redesign
 **Phase:** 6 Delivery Complete (awaiting PR review)
 
-| Phase            | State | Notes                                                |
-| ---------------- | ----- | ---------------------------------------------------- |
-| 0 Brainstorming  | Done  | specs/2026-12-21-password-reset-and-avatar-design.md |
-| 2 Design         | Done  | ADR-012                                              |
-| 4 Implementation | Done  | decisions/sde                                        |
-| 5 Verification   | Done  | decisions/qa, decisions/security                     |
+Web-only restyle of the super admin and support console (`/platform`): the
+sign-in page's illustrated blue backdrop as a hero, stat tiles (schools,
+active, suspended, people), school cards with status and a search box once
+there are more than three, Create a school in a side column. No API, data
+or permission changes.
 
 ## Open
 
 - [ ] Connect an email provider so reset links reach people in production
+
+## Earlier: password reset and avatar
+
+Delivered (PR 16).
 
 ## Earlier: session security
 

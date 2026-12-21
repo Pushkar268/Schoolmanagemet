@@ -1,8 +1,15 @@
 'use client';
 
-import { ProfileLink } from '@/components/avatar';
+import { Avatar, ProfileLink } from '@/components/avatar';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
 import {
   SUPPORT_CAPABILITIES,
   SUPPORT_CAPABILITY_LABELS,
@@ -12,16 +19,11 @@ import {
   type SupportCapability,
   type SupportStaffDto,
 } from '@school/types';
+import { appName } from '@school/ui';
 import { addSupportStaffSchema, createSchoolSchema } from '@school/validation';
+import { LoginBackdrop } from '@/components/login-backdrop';
 import { SchoolUsers } from '@/components/school-users';
-import {
-  Badge,
-  Button,
-  Card,
-  ErrorText,
-  Field,
-  SectionTitle,
-} from '@/components/ui';
+import { Badge, Button, Card, ErrorText, Field } from '@/components/ui';
 import { ApiError, apiFetch, errorMessage, setSelectedSchool } from '@/lib/api';
 import { formatDate } from '@/lib/format';
 
@@ -76,91 +78,359 @@ export default function PlatformPage() {
     router.push(path);
   }
 
+  const stats = useMemo(() => {
+    if (!schools) return null;
+    const suspended = schools.filter((s) => s.status === 'suspended').length;
+    return {
+      total: schools.length,
+      active: schools.length - suspended,
+      suspended,
+      people: schools.reduce((sum, s) => sum + s.memberCount, 0),
+    };
+  }, [schools]);
+
+  const name = me?.user.name.trim() ?? '';
+
   return (
-    <div className="flex flex-1 flex-col">
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4">
-          <div>
-            <p className="font-semibold">
-              {me && !isAdmin ? 'Support console' : 'Super admin console'}
-            </p>
-            <p className="text-sm text-muted">
-              {me
-                ? `${me.user.name} · ${isAdmin ? 'full access to every school' : 'access to every active school'}`
-                : ' '}
-            </p>
+    <div className="flex flex-1 flex-col bg-[radial-gradient(circle,#dbe3ee_1px,transparent_1px)] [background-size:22px_22px]">
+      <section className="relative isolate overflow-hidden pb-28 text-white">
+        <LoginBackdrop />
+        <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-5">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur">
+              <Icon name="shield" className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="leading-tight font-semibold">{appName}</p>
+              <p className="text-xs text-blue-100">
+                {me && !isAdmin ? 'Support console' : 'Super admin console'}
+              </p>
+            </div>
           </div>
-          <div className="flex items-center gap-1 text-sm">
+          <div className="flex items-center rounded-full bg-white p-0.5 shadow-lg shadow-blue-950/20">
             <ProfileLink />
           </div>
+        </header>
+        <div className="mx-auto w-full max-w-6xl px-4 pt-6 sm:pt-10">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-blue-50 ring-1 ring-white/20 backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+            {me
+              ? isAdmin
+                ? 'Full access to every school'
+                : 'Access to every active school'
+              : 'Loading…'}
+          </span>
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+            {name ? `Welcome back, ${name}` : 'Welcome back'}
+          </h1>
+          <p className="mt-2 max-w-xl text-blue-100">
+            {me && !isAdmin
+              ? 'Open any active school to help its staff, parents and students.'
+              : 'Create schools, open any of them with full access, and manage who is on the support team.'}
+          </p>
         </div>
-      </header>
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
-        <ErrorText>{error}</ErrorText>
-        {isAdmin ? (
-          <CreateSchool
-            onCreated={(c) => {
-              setCreated(c);
-              load();
-            }}
+      </section>
+
+      <main className="relative mx-auto -mt-20 flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 pb-12">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <StatTile
+            icon="school"
+            tone="bg-blue-50 text-brand"
+            label="Schools"
+            value={stats?.total}
           />
-        ) : null}
+          <StatTile
+            icon="check"
+            tone="bg-emerald-50 text-emerald-700"
+            label="Active"
+            value={stats?.active}
+          />
+          <StatTile
+            icon="pause"
+            tone="bg-amber-50 text-amber-700"
+            label="Suspended"
+            value={stats?.suspended}
+          />
+          <StatTile
+            icon="users"
+            tone="bg-violet-50 text-violet-700"
+            label="People"
+            value={stats?.people}
+          />
+        </div>
+
+        <ErrorText>{error}</ErrorText>
+
         {created ? (
-          <Card className="border-green-200 bg-green-50">
-            <p className="font-medium">{created.school.name} is ready.</p>
-            <p className="mt-1 text-sm">
-              School address: <code>{created.school.slug}</code>. First school
-              admin: {created.adminEmail}
-              {created.admin.temporaryPassword ? (
-                <>
-                  , temporary password{' '}
-                  <code className="rounded bg-white px-1">
-                    {created.admin.temporaryPassword}
-                  </code>{' '}
-                  (shown once).
-                </>
-              ) : (
-                ' (already had a sign-in).'
-              )}
-            </p>
-            <div className="mt-3 flex gap-2">
-              <Button onClick={() => open(created.school.slug, '/settings')}>
-                Set up its policy
-              </Button>
-              <Button variant="ghost" onClick={() => setCreated(null)}>
-                Close
-              </Button>
+          <div className="flex flex-col gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm sm:flex-row sm:items-start">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+              <Icon name="check" className="h-5 w-5" />
+            </span>
+            <div className="flex-1">
+              <p className="font-semibold text-emerald-900">
+                {created.school.name} is ready.
+              </p>
+              <p className="mt-1 text-sm text-emerald-900/80">
+                School address: <code>{created.school.slug}</code>. First school
+                admin: {created.adminEmail}
+                {created.admin.temporaryPassword ? (
+                  <>
+                    , temporary password{' '}
+                    <code className="rounded bg-white px-1">
+                      {created.admin.temporaryPassword}
+                    </code>{' '}
+                    (shown once).
+                  </>
+                ) : (
+                  ' (already had a sign-in).'
+                )}
+              </p>
+              <div className="mt-3 flex gap-2">
+                <Button onClick={() => open(created.school.slug, '/settings')}>
+                  Set up its policy
+                </Button>
+                <Button variant="ghost" onClick={() => setCreated(null)}>
+                  Close
+                </Button>
+              </div>
             </div>
+          </div>
+        ) : null}
+
+        <div
+          className={`grid items-start gap-6 ${isAdmin ? 'lg:grid-cols-[minmax(0,1fr)_22rem]' : ''}`}
+        >
+          <Card className="shadow-md shadow-slate-900/5">
+            <PanelTitle
+              icon="school"
+              title="Schools"
+              subtitle={
+                schools
+                  ? `${schools.length} ${schools.length === 1 ? 'school' : 'schools'} on the platform`
+                  : 'Every school on the platform'
+              }
+            />
+            {me && !schools && !error ? (
+              <p className="text-sm text-muted">Loading schools…</p>
+            ) : null}
+            {schools ? (
+              <SchoolList
+                schools={schools}
+                onOpen={open}
+                onChanged={load}
+                canManage={isAdmin}
+                canAddUsers={canAddUsers}
+              />
+            ) : null}
           </Card>
-        ) : null}
-        {me && !schools && !error ? (
-          <p className="text-muted">Loading schools…</p>
-        ) : null}
-        {schools ? (
-          <Card>
-            <SectionTitle>Schools ({schools.length})</SectionTitle>
-            {schools.length === 0 ? (
-              <p className="text-sm text-muted">No schools yet.</p>
-            ) : (
-              <ul className="divide-y divide-line">
-                {schools.map((s) => (
-                  <SchoolRow
-                    key={s.id}
-                    school={s}
-                    onOpen={open}
-                    onChanged={load}
-                    canManage={isAdmin}
-                    canAddUsers={canAddUsers}
-                  />
-                ))}
-              </ul>
-            )}
-          </Card>
-        ) : null}
+          {isAdmin ? (
+            <div className="lg:sticky lg:top-6">
+              <CreateSchool
+                onCreated={(c) => {
+                  setCreated(c);
+                  load();
+                }}
+              />
+            </div>
+          ) : null}
+        </div>
+
         {isAdmin ? <SupportTeam /> : null}
       </main>
     </div>
   );
+}
+
+const ICONS: Record<string, ReactNode> = {
+  shield: <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" />,
+  school: <path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5M12 10.5v.01" />,
+  check: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 12.5l2.5 2.5L16 9.5" />
+    </>
+  ),
+  pause: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M10 9v6M14 9v6" />
+    </>
+  ),
+  users: (
+    <path d="M16 20v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1M9 11a4 4 0 100-8 4 4 0 000 8zM22 20v-1a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+  ),
+  plus: <path d="M12 5v14M5 12h14" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-3.5-3.5" />
+    </>
+  ),
+  headset: (
+    <path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v6H5a1 1 0 01-1-1zM20 14h-3v6h2a1 1 0 001-1zM17 20c0 1-2 2-5 2" />
+  ),
+};
+
+function Icon({ name, className = '' }: { name: string; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      {ICONS[name]}
+    </svg>
+  );
+}
+
+function StatTile({
+  icon,
+  tone,
+  label,
+  value,
+}: {
+  icon: string;
+  tone: string;
+  label: string;
+  value: number | undefined;
+}) {
+  return (
+    <div className="flex items-center gap-3 rounded-2xl border border-white/60 bg-white/95 p-4 shadow-lg shadow-blue-950/10 backdrop-blur sm:p-5">
+      <span
+        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tone}`}
+      >
+        <Icon name={icon} className="h-5 w-5" />
+      </span>
+      <div className="min-w-0">
+        <p className="text-2xl leading-none font-semibold tabular-nums">
+          {value ?? '–'}
+        </p>
+        <p className="mt-1 truncate text-xs text-muted sm:text-sm">{label}</p>
+      </div>
+    </div>
+  );
+}
+
+function PanelTitle({
+  icon,
+  title,
+  subtitle,
+  action,
+}: {
+  icon: string;
+  title: string;
+  subtitle?: string;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-center gap-3">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand/10 text-brand">
+          <Icon name={icon} className="h-[18px] w-[18px]" />
+        </span>
+        <div>
+          <h2 className="leading-tight font-semibold">{title}</h2>
+          {subtitle ? <p className="text-sm text-muted">{subtitle}</p> : null}
+        </div>
+      </div>
+      {action}
+    </div>
+  );
+}
+
+function SchoolList({
+  schools,
+  ...rowProps
+}: {
+  schools: PlatformSchoolDto[];
+  onOpen: (slug: string, path?: string) => void;
+  onChanged: () => void;
+  canManage: boolean;
+  canAddUsers: boolean;
+}) {
+  const [query, setQuery] = useState('');
+  const q = query.trim().toLowerCase();
+  const shown = q
+    ? schools.filter(
+        (s) =>
+          s.name.toLowerCase().includes(q) || s.slug.toLowerCase().includes(q),
+      )
+    : schools;
+
+  if (schools.length === 0) {
+    return (
+      <div className="rounded-xl border border-dashed border-line px-6 py-10 text-center">
+        <p className="font-medium">No schools yet</p>
+        <p className="mt-1 text-sm text-muted">
+          Schools you create appear here.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {schools.length > 3 ? (
+        <label className="relative mb-3 block">
+          <span className="sr-only">Find a school</span>
+          <Icon
+            name="search"
+            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Find a school by name or address"
+            className="h-11 w-full rounded-lg border border-line bg-canvas pr-3 pl-9 text-base outline-none focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
+          />
+        </label>
+      ) : null}
+      {shown.length === 0 ? (
+        <p className="py-6 text-center text-sm text-muted">
+          No school matches “{query}”.
+        </p>
+      ) : (
+        <ul className="flex flex-col gap-3">
+          {shown.map((s) => (
+            <SchoolRow key={s.id} school={s} {...rowProps} />
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+const SCHOOL_TILE_TONES = [
+  'from-blue-500 to-indigo-600',
+  'from-emerald-500 to-teal-600',
+  'from-amber-400 to-orange-500',
+  'from-fuchsia-500 to-purple-600',
+  'from-sky-400 to-cyan-600',
+  'from-rose-400 to-pink-600',
+];
+
+function schoolTone(slug: string): string {
+  let hash = 0;
+  for (const ch of slug) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return SCHOOL_TILE_TONES[hash % SCHOOL_TILE_TONES.length]!;
+}
+
+function schoolInitials(name: string): string {
+  const words = name
+    .split(/\s+/)
+    .filter((w) => /^[A-Za-z0-9]/.test(w) && !/^(of|the|and)$/i.test(w));
+  return (
+    words
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join('') || '?'
+  ).toUpperCase();
 }
 
 function CreateSchool({ onCreated }: { onCreated: (c: Created) => void }) {
@@ -214,9 +484,13 @@ function CreateSchool({ onCreated }: { onCreated: (c: Created) => void }) {
   }
 
   return (
-    <Card>
-      <SectionTitle>Create a school</SectionTitle>
-      <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+    <Card className="shadow-md shadow-slate-900/5">
+      <PanelTitle
+        icon="plus"
+        title="Create a school"
+        subtitle="Its first admin gets a sign-in"
+      />
+      <form onSubmit={submit} className="grid gap-4">
         <Field
           label="School name"
           value={name}
@@ -243,8 +517,8 @@ function CreateSchool({ onCreated }: { onCreated: (c: Created) => void }) {
           type="email"
           required
         />
-        <div className="flex items-center gap-3 sm:col-span-2">
-          <Button type="submit" disabled={busy}>
+        <div className="flex flex-col gap-2">
+          <Button type="submit" disabled={busy} className="w-full">
             {busy ? 'Creating…' : 'Create school'}
           </Button>
           <ErrorText>{error}</ErrorText>
@@ -290,17 +564,31 @@ function SchoolRow({
   }
 
   return (
-    <li className="flex flex-col gap-3 py-4">
+    <li
+      className={`flex flex-col gap-3 rounded-xl border p-4 transition-colors ${suspended ? 'border-amber-200 bg-amber-50/40' : 'border-line hover:border-brand/30 hover:bg-blue-50/30'}`}
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="font-medium">
-            {school.name}{' '}
-            {suspended ? <Badge tone="warn">Suspended</Badge> : null}
-          </p>
-          <p className="text-sm text-muted">
-            {school.slug} · {school.memberCount} people · since{' '}
-            {formatDate(school.createdAt.slice(0, 10))}
-          </p>
+        <div className="flex min-w-0 items-center gap-3">
+          <span
+            aria-hidden="true"
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br text-sm font-semibold text-white shadow-sm ${schoolTone(school.slug)} ${suspended ? 'grayscale' : ''}`}
+          >
+            {schoolInitials(school.name)}
+          </span>
+          <div className="min-w-0">
+            <p className="flex flex-wrap items-center gap-2 font-medium">
+              {school.name}
+              {suspended ? (
+                <Badge tone="warn">Suspended</Badge>
+              ) : (
+                <Badge tone="good">Active</Badge>
+              )}
+            </p>
+            <p className="text-sm text-muted">
+              {school.slug} · {school.memberCount} people · since{' '}
+              {formatDate(school.createdAt.slice(0, 10))}
+            </p>
+          </div>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button
@@ -460,13 +748,16 @@ function SupportTeam() {
   }
 
   return (
-    <Card>
-      <SectionTitle>Support team</SectionTitle>
-      <p className="mb-4 text-sm text-muted">
-        Support staff can open any active school and see everything. Tick what
-        else each person may do; changes apply on their next click.
-      </p>
-      <form onSubmit={add} className="grid gap-4 sm:grid-cols-[1fr_1fr_auto]">
+    <Card className="shadow-md shadow-slate-900/5">
+      <PanelTitle
+        icon="headset"
+        title="Support team"
+        subtitle="Support staff can open any active school and see everything. Tick what else each person may do; changes apply on their next click."
+      />
+      <form
+        onSubmit={add}
+        className="grid gap-4 rounded-xl bg-canvas p-4 sm:grid-cols-[1fr_1fr_auto]"
+      >
         <Field label="Name" name="name" required />
         <Field label="Email" name="email" type="email" required />
         <fieldset className="flex flex-wrap gap-x-5 gap-y-2 text-sm sm:col-span-3">
@@ -515,9 +806,12 @@ function SupportTeam() {
               key={person.userId}
               className="flex flex-wrap items-center justify-between gap-3 py-3"
             >
-              <div>
-                <p className="font-medium">{person.name}</p>
-                <p className="text-sm text-muted">{person.email}</p>
+              <div className="flex min-w-0 items-center gap-3">
+                <Avatar name={person.name} image={null} />
+                <div className="min-w-0">
+                  <p className="font-medium">{person.name}</p>
+                  <p className="truncate text-sm text-muted">{person.email}</p>
+                </div>
               </div>
               <AccessTicks person={person} onSaved={load} />
               <Button
