@@ -19,23 +19,27 @@ The operator needs support staff who can look inside any school to help users, w
 
 ## Alternatives Considered
 
-| Alternative | Pros | Cons | Why Not |
-| --- | --- | --- | --- |
+| Alternative                                               | Pros                              | Cons                                                         | Why Not                                                |
+| --------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------ |
 | `platform_role` enum column replacing `is_platform_admin` | One column for all operator roles | Migrates an existing column, touches every super admin check | Two flags are enough for two roles; revisit at a third |
-| Support as a school role granted per school | Fits memberships | A row per school, backfill for new schools | Support must reach every school, like the super admin |
-| Our own password endpoint | Full control, easy to audit | Re-implements hashing and session revocation | Better Auth already does it correctly |
+| Support as a school role granted per school               | Fits memberships                  | A row per school, backfill for new schools                   | Support must reach every school, like the super admin  |
+| Our own password endpoint                                 | Full control, easy to audit       | Re-implements hashing and session revocation                 | Better Auth already does it correctly                  |
 
 ## Consequences
 
 ### Positive
+
 - Support reads exactly what a school-wide reader sees, through the same guards and scopes; any new `*.read` permission reaches them automatically.
 
 ### Negative
+
 - Support staff can read every active school's data, including fee and marks records. That is the job; it is limited to reading and to one school per request.
 
 ### Risks
+
 - A support account is a wide read credential. Mitigation: only the super admin (or seed) creates them, removal signs them out, S1 (second factor) in status.md now covers support staff too.
 - Password changes are not in our audit log (Better Auth handles them). Acceptable: not money, marks, admissions or roles.
 
 ## Dependencies
+
 - ADR-003 (auth and permissions), ADR-008 (super admin virtual role).

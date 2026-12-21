@@ -1,7 +1,7 @@
 # Status
 
 **Feature:** profile-and-support-team
-**Phase:** 3 Planning Complete
+**Phase:** 6 Delivery Complete (awaiting PR review)
 
 | Phase            | State | Notes                                                                            |
 | ---------------- | ----- | -------------------------------------------------------------------------------- |
@@ -9,19 +9,19 @@
 | 1 Strategy       | Done  | decisions/cto, decisions/product-manager                                         |
 | 2 Design         | Done  | ADR-009                                                                          |
 | 3 Planning       | Done  | decisions/engineering-manager, decisions/senior-engineer                         |
-| 4 Implementation | To do |                                                                                  |
-| 5 Verification   | To do |                                                                                  |
-| 6 Delivery       | To do |                                                                                  |
+| 4 Implementation | Done  | decisions/sde, decisions/dba                                                     |
+| 5 Verification   | Done  | reviews/2026-12-21-profile-and-support-*                                         |
+| 6 Delivery       | Done  | decisions/devops, decisions/sre                                                  |
 
 ## Tasks
 
-- [ ] Types, permissions, validation
-- [ ] Migration, Prisma, auth field
-- [ ] Guard, platform support-staff routes, PATCH /me
-- [ ] Integration tests
-- [ ] Web profile page and console support section
-- [ ] Mobile profile screen
-- [ ] Seed support users, README, reviews
+- [x] Types, permissions, validation
+- [x] Migration, Prisma, auth field
+- [x] Guard, platform support-staff routes, PATCH /me
+- [x] Integration tests
+- [x] Web profile page and console support section
+- [x] Mobile profile screen
+- [x] Seed support users, README, reviews
 
 ## Earlier: super admin and school settings
 

@@ -74,6 +74,11 @@ export default function Schools() {
           </Pressable>
         )}
       />
+      <Button
+        variant="ghost"
+        title="My profile"
+        onPress={() => router.push('/profile')}
+      />
       <Button variant="ghost" title="Sign out" onPress={signOut} />
     </Screen>
   );
