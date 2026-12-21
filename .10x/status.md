@@ -1,22 +1,22 @@
 # Status
 
-**Feature:** session-security
+**Feature:** password-reset-and-avatar
 **Phase:** 6 Delivery Complete (awaiting PR review)
 
-| Phase            | State | Notes                                       |
-| ---------------- | ----- | ------------------------------------------- |
-| 0 Brainstorming  | Done  | specs/2026-12-21-session-security-design.md |
-| 2 Design         | Done  | ADR-011                                     |
-| 4 Implementation | Done  | decisions/sde                               |
-| 5 Verification   | Done  | decisions/qa, decisions/security            |
+| Phase            | State | Notes                                                |
+| ---------------- | ----- | ---------------------------------------------------- |
+| 0 Brainstorming  | Done  | specs/2026-12-21-password-reset-and-avatar-design.md |
+| 2 Design         | Done  | ADR-012                                              |
+| 4 Implementation | Done  | decisions/sde                                        |
+| 5 Verification   | Done  | decisions/qa, decisions/security                     |
 
-## Tasks
+## Open
 
-- [x] One active sign-in per person
-- [x] Server idle expiry
-- [x] Web idle and lock sign-out
-- [x] Mobile idle and lock sign-out
-- [x] Tests and checks
+- [ ] Connect an email provider so reset links reach people in production
+
+## Earlier: session security
+
+Delivered (PR 15).
 
 ## Earlier: support capabilities
 

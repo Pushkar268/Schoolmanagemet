@@ -1,5 +1,6 @@
 'use client';
 
+import { ProfileLink } from '@/components/avatar';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -9,7 +10,6 @@ import {
   areasFor,
   type SchoolContextResponse,
 } from '@school/types';
-import { SignOutButton } from '@/components/sign-out-button';
 import {
   ApiError,
   apiFetch,
@@ -71,13 +71,7 @@ export default function DashboardPage() {
                   ? 'Support console'
                   : 'Switch school'}
             </Link>
-            <Link
-              href="/profile"
-              className="rounded-lg px-3 py-2 text-brand hover:bg-brand/5"
-            >
-              My profile
-            </Link>
-            <SignOutButton />
+            <ProfileLink />
           </nav>
         </div>
       </header>

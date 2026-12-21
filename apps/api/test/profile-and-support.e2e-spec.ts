@@ -14,12 +14,14 @@ import {
   signInWithPhone,
   slug,
 } from './helpers.js';
+import type { DevMailSender } from '../src/auth/mail-sender.js';
 import type { DevOtpSender } from '../src/auth/otp-sender.js';
 
 /** ADR-009: everyone's profile and password change; the support team. */
 describe('profile and support team', () => {
   let app: INestApplication;
   let otp: DevOtpSender;
+  let mail: DevMailSender;
   let owner: PrismaClient;
   const S = slug('prof');
   const O = slug('prof-other');
@@ -55,7 +57,7 @@ describe('profile and support team', () => {
       { key: 'otherAdmin', login: email('admin', O), role: 'school_admin' },
     ]);
     await createSuperAdmin(owner, email('super', S));
-    ({ app, otp } = await createTestApp());
+    ({ app, otp, mail } = await createTestApp());
     for (const key of ['admin', 'teacher', 'super']) {
       cookies[key] = await signInWithEmail(app, email(key, S));
     }
@@ -89,7 +91,7 @@ describe('profile and support team', () => {
         .patch('/me')
         .send({ name: '  Meera Iyer  ' })
         .expect(200);
-      expect(res.body).toEqual({ name: 'Meera Iyer' });
+      expect(res.body).toEqual({ name: 'Meera Iyer', image: null });
       const me = (await as('teacher').get('/me').expect(200))
         .body as MeResponse;
       expect(me.user.name).toBe('Meera Iyer');
@@ -129,6 +131,80 @@ describe('profile and support team', () => {
       const before = cookies.admin;
       cookies.admin = await signInWithEmail(app, login, 'N3w-pass!');
       await request(server()).get('/api/me').set('Cookie', before).expect(401);
+    });
+  });
+
+  describe('profile photo', () => {
+    it('is saved, shown on /me and removed', async () => {
+      const png = 'data:image/png;base64,iVBORw0KGgo=';
+      await as('teacher')
+        .patch('/me')
+        .send({ image: 'javascript:alert(1)' })
+        .expect(400);
+      const res = await as('teacher')
+        .patch('/me')
+        .send({ image: png })
+        .expect(200);
+      expect(res.body.image).toBe(png);
+      let me = (await as('teacher').get('/me').expect(200)).body as MeResponse;
+      expect(me.user.image).toBe(png);
+      await as('teacher').patch('/me').send({ image: null }).expect(200);
+      me = (await as('teacher').get('/me').expect(200)).body as MeResponse;
+      expect(me.user.image).toBeNull();
+    });
+  });
+
+  describe('forgot password', () => {
+    const login = () => email('reset', S);
+
+    beforeAll(async () => {
+      await createSchool(owner, slug('prof-reset'), [
+        { key: 'reset', login: login(), role: 'teacher' },
+      ]);
+    });
+
+    it('answers the same for unknown addresses and sends nothing', async () => {
+      const unknown = email('nobody', S);
+      await request(server())
+        .post('/api/auth/request-password-reset')
+        .set('Origin', ORIGIN)
+        .send({ email: unknown, redirectTo: '/reset-password' })
+        .expect(200);
+      expect(mail.lastResetLinks.has(unknown)).toBe(false);
+    });
+
+    it('resets with the emailed link and signs out other sessions', async () => {
+      const old = await signInWithEmail(app, login());
+      await request(server())
+        .post('/api/auth/request-password-reset')
+        .set('Origin', ORIGIN)
+        .send({ email: login(), redirectTo: '/reset-password' })
+        .expect(200);
+      const link = mail.lastResetLinks.get(login());
+      expect(link).toBeDefined();
+      const token = new URL(link!).pathname.split('/').pop()!;
+
+      // The link sends the browser to the web page with the token.
+      const follow = await request(server())
+        .get(new URL(link!).pathname + new URL(link!).search)
+        .expect(302);
+      expect(follow.headers.location).toContain(
+        `/reset-password?token=${token}`,
+      );
+
+      await request(server())
+        .post('/api/auth/reset-password')
+        .set('Origin', ORIGIN)
+        .send({ token, newPassword: 'Reset-pass-1' })
+        .expect(200);
+      await request(server()).get('/api/me').set('Cookie', old).expect(401);
+      await signInWithEmail(app, login(), 'Reset-pass-1');
+      // A link works once.
+      await request(server())
+        .post('/api/auth/reset-password')
+        .set('Origin', ORIGIN)
+        .send({ token, newPassword: 'Another-pass-2' })
+        .expect(400);
     });
   });
 

@@ -1,10 +1,10 @@
 'use client';
 
+import { ProfileLink } from '@/components/avatar';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { ROLE_LABELS, areasFor, isAreaReady } from '@school/types';
-import { SignOutButton } from '@/components/sign-out-button';
 import { SchoolProvider, useSchool } from '@/lib/use-school';
 
 function Header() {
@@ -53,13 +53,7 @@ function Header() {
                 ? 'Support console'
                 : 'Switch school'}
           </Link>
-          <Link
-            href="/profile"
-            className="rounded-lg px-3 py-2 text-brand hover:bg-brand/5"
-          >
-            My profile
-          </Link>
-          <SignOutButton />
+          <ProfileLink />
         </div>
       </div>
     </header>

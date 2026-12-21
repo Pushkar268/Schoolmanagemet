@@ -14,6 +14,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { ProfileButton } from '@/components/profile-button';
 import { Button, Card, ErrorText, Muted, Screen } from '@/components/ui';
 import { ApiError, apiFetch } from '@/lib/api';
 import { getSelectedSchool, setSelectedSchool } from '@/lib/school';
@@ -66,7 +67,12 @@ export default function Home() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: ctx.school.name }} />
+      <Stack.Screen
+        options={{
+          title: ctx.school.name,
+          headerRight: () => <ProfileButton />,
+        }}
+      />
       <Muted>{ctx.roles.map((r) => ROLE_LABELS[r]).join(', ')}</Muted>
       <FlatList
         data={areasFor(ctx.permissions)}
@@ -113,11 +119,6 @@ export default function Home() {
             card
           );
         }}
-      />
-      <Button
-        variant="ghost"
-        title="My profile"
-        onPress={() => router.push('/profile')}
       />
       <Button
         variant="ghost"

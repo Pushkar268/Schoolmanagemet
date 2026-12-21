@@ -22,6 +22,8 @@ export interface MeResponse {
     name: string;
     email: string | null;
     phoneNumber: string | null;
+    /** Profile photo as a data URL, or null for initials. */
+    image: string | null;
     isPlatformAdmin: boolean;
     /** On the operator's support team (ADR-009): reads any active school. */
     isSupportStaff: boolean;

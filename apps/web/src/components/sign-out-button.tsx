@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui';
 import { setSelectedSchool } from '@/lib/api';
 import { authClient } from '@/lib/auth-client';
+import { setMe } from '@/lib/use-me';
 
 export function SignOutButton() {
   const router = useRouter();
@@ -13,6 +14,7 @@ export function SignOutButton() {
       onClick={async () => {
         await authClient.signOut();
         setSelectedSchool(null);
+        setMe(null);
         router.replace('/login');
       }}
     >

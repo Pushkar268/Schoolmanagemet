@@ -4,7 +4,8 @@ import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/app.setup.js';
-import { OTP_SENDER } from '../src/auth/auth.js';
+import { MAIL_SENDER, OTP_SENDER } from '../src/auth/auth.js';
+import type { DevMailSender } from '../src/auth/mail-sender.js';
 import type { DevOtpSender } from '../src/auth/otp-sender.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 
@@ -23,6 +24,7 @@ export async function createTestApp(
   return {
     app,
     otp: app.get<DevOtpSender>(OTP_SENDER),
+    mail: app.get<DevMailSender>(MAIL_SENDER),
   };
 }
 

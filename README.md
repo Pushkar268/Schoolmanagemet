@@ -97,7 +97,9 @@ The support team opens the same console: they can open any active school and see
 
 Sign-in rules for every role: one active sign-in per person (signing in elsewhere signs the other device out), signed out after 2 minutes without activity or 30 seconds after the screen is locked, and sessions end on the server after 30 minutes unused. The numbers are in `packages/types/src/session.ts`.
 
-Everyone has **My profile** (`/profile` on the web, in the mobile app's menu) to change their name and, for password sign-ins, their password. Changing the password signs out their other devices.
+Forgot a password? Staff click **Forgot password?** on the sign-in page; locally the reset link is printed in the API log (`docker compose logs api`). From a terminal: `pnpm --filter api password:reset you@example.com`, or in the Docker stack `docker compose --profile app run --rm migrate pnpm --filter api password:reset you@example.com` (prints a temporary password).
+
+Everyone has **My profile** (the photo or initials in the top corner) to add a photo, change their name and, for password sign-ins, their password, and to sign out. Changing the password signs out their other devices.
 
 Each school's own policy (Front office, Administration, Academics) is at `/settings` inside the school.
 
